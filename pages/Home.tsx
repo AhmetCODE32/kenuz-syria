@@ -1,0 +1,457 @@
+import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  Landmark, Sparkles, History,
+  ArrowLeft, ArrowRight, Compass,
+  Utensils, Globe, Play, Zap, Shield,
+  BookOpen, Star, MapPin, Camera,
+  Users, Globe2, Languages, ArrowUpRight
+} from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { placesData } from '../data/placesData';
+import { Helmet } from 'react-helmet-async';
+
+const Home: React.FC = () => {
+  const { t, language, dir } = useLanguage();
+
+  const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+
+  const featuredPlaces = useMemo(() => {
+    // Pick places based on the number of days since epoch, ensuring true daily rotation across all items
+    const epochDays = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+    return [
+      placesData[epochDays % placesData.length],
+      placesData[(epochDays + 5) % placesData.length],
+      placesData[(epochDays + 10) % placesData.length]
+    ];
+  }, []);
+
+  const treasureOfTheDay = featuredPlaces[0];
+  const tName = treasureOfTheDay.nameEn && language === 'en' ? treasureOfTheDay.nameEn : (treasureOfTheDay.nameTr && language === 'tr' ? treasureOfTheDay.nameTr : treasureOfTheDay.name);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className={`flex flex-col min-h-screen mesh-gradient dark:bg-stone-950 text-slate-900 dark:text-stone-100 ${language === 'ar' ? "font-['Cairo']" : ""}`}
+      dir={dir}
+    >
+      <Helmet>
+        <title>{language === 'ar' ? 'الرئيسية | كنوز سوريا' : language === 'tr' ? 'Ana Sayfa | Kenuz Syria' : 'Home | Kenuz Syria'}</title>
+        <meta name="description" content={t.hero_subtitle} />
+      </Helmet>
+
+      {/* 1. Immersive Hero Section */}
+      <section className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <motion.div
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.3, 0.5, 0.3]
+            }}
+            transition={{ duration: 10, repeat: Infinity }}
+            className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/20 rounded-full blur-[100px]"
+          />
+          <motion.div
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.2, 0.4, 0.2]
+            }}
+            transition={{ duration: 15, repeat: Infinity, delay: 2 }}
+            className="absolute top-1/2 -left-24 w-80 h-80 bg-orange-400/10 rounded-full blur-[100px]"
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
+          <div className="flex flex-col items-center text-center">
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 glass dark:glass-dark px-4 py-2 rounded-full mb-8 shadow-sm group hover:scale-105 transition-transform"
+            >
+              <Zap size={16} className="text-orange-500 fill-orange-500 animate-pulse" />
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-400">
+                {t.presents}
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-6xl md:text-[110px] font-black leading-[0.9] text-slate-900 dark:text-white mb-8 tracking-tighter"
+            >
+              {t.hero_title_p1} <span className="text-gradient-emerald">{t.hero_title_p2}</span> <br />
+              {t.hero_title_p3} <span className="text-orange-500 dark:text-orange-400 font-serif italic font-normal">{t.hero_title_p4}</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="text-xl md:text-2xl text-slate-500 dark:text-stone-400 max-w-3xl mb-12 font-medium leading-relaxed"
+            >
+              {t.hero_subtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="flex flex-col sm:flex-row gap-6 mb-20"
+            >
+              <Link to="/explore" className="group relative bg-emerald-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-emerald-700 transition-all shadow-2xl shadow-emerald-600/30 flex items-center justify-center gap-3 overflow-hidden">
+                <span className="relative z-10 flex items-center gap-3">
+                  {t.explore}
+                  <Arrow size={24} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-transparent opacity-0 group-hover:opacity-20 transition-opacity" />
+              </Link>
+              <Link to="/time-machine" className="group relative bg-amber-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-amber-700 transition-all shadow-2xl shadow-amber-600/30 flex items-center justify-center gap-3 overflow-hidden">
+                <span className="relative z-10 flex items-center gap-3">
+                  {language === 'ar' ? 'آلة الزمن' : language === 'tr' ? 'Zaman Makinesi' : 'Time Machine'}
+                  <History size={24} className="group-hover:rotate-12 transition-transform" />
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-400 to-transparent opacity-0 group-hover:opacity-20 transition-opacity" />
+              </Link>
+              <Link to="/plan" className="glass dark:glass-dark text-slate-900 dark:text-white px-10 py-5 md:px-12 md:py-6 rounded-2xl font-black text-xl hover:scale-[1.02] transition-all shadow-xl flex items-center justify-center gap-3 border border-white/20 hidden md:flex">
+                <Compass size={24} className="text-orange-500" />
+                {t.plan}
+              </Link>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Stats Ribbon */}
+      <section className="py-12 bg-white dark:bg-stone-900 border-y border-slate-100 dark:border-stone-800">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: Landmark, label: language === 'ar' ? 'معلم تاريخي' : 'Landmarks', value: '140+', color: 'text-emerald-600' },
+              { icon: Globe2, label: language === 'ar' ? 'مواقع اليونسكو' : 'UNESCO Sites', value: '6', color: 'text-blue-600' },
+              { icon: Languages, label: language === 'ar' ? 'لغات متوفرة' : 'Languages', value: '3', color: 'text-orange-500' },
+              { icon: Users, label: language === 'ar' ? 'زوار سنويًا' : 'Virtual Explorers', value: '50K+', color: 'text-purple-600' }
+            ].map((stat, i) => (
+              <div key={i} className="flex flex-col items-center text-center group">
+                <div className={`mb-3 p-3 rounded-2xl bg-slate-50 dark:bg-stone-800 group-hover:scale-110 transition-transform duration-300`}>
+                  <stat.icon size={24} className={stat.color} />
+                </div>
+                <p className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-1">{stat.value}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Featured Discovery (Editorial Style) */}
+      <section className="py-24 md:py-40 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-16 md:gap-24">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="w-full lg:w-1/2 relative"
+            >
+              <div className="relative z-10">
+                <img
+                  src={treasureOfTheDay.imageUrl}
+                  alt={treasureOfTheDay.name}
+                  className="w-full aspect-[4/5] object-cover rounded-[3rem] shadow-2xl border-4 border-white dark:border-stone-800"
+                />
+                <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-orange-500 rounded-[3rem] -z-10" />
+              </div>
+              <div className="absolute top-1/2 -left-12 -translate-y-1/2 w-24 h-24 glass dark:glass-dark rounded-full flex items-center justify-center shadow-2xl z-20 hidden md:flex">
+                <Camera size={32} className="text-emerald-500" />
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="w-full lg:w-1/2"
+            >
+              <div className="inline-flex items-center gap-2 bg-orange-500 text-white px-5 py-2 rounded-full mb-8 font-black uppercase tracking-widest text-[10px]">
+                <Star size={16} className="fill-current" />
+                {language === 'ar' ? 'اكتشاف اليوم' : language === 'tr' ? 'GÜNÜN KEŞFİ' : 'DISCOVERY OF THE DAY'}
+              </div>
+              <h2 className="text-5xl md:text-7xl font-black mb-8 leading-[0.95] text-slate-900 dark:text-white tracking-tighter">
+                {tName}
+              </h2>
+              <p className="text-slate-500 dark:text-stone-400 text-xl md:text-2xl font-medium leading-relaxed mb-10 italic">
+                "{language === 'ar' ? treasureOfTheDay.description : (language === 'tr' ? treasureOfTheDay.descriptionTr : treasureOfTheDay.descriptionEn)}"
+              </p>
+              <div className="flex flex-wrap gap-4 mb-12">
+                {['UNESCO', 'History', 'Cultural Heritage'].map((tag, i) => (
+                  <span key={i} className="px-4 py-2 bg-slate-100 dark:bg-stone-800 rounded-full text-xs font-black uppercase tracking-widest text-slate-500 dark:text-stone-400">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <Link to={`/place/${treasureOfTheDay.id}`} className="inline-flex items-center justify-center gap-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-10 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-all shadow-xl">
+                {t.details} <ArrowUpRight size={24} />
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Hover Expand Accordion Gallery */}
+      <section className="py-24 md:py-32 relative">
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="mb-16 md:mb-24 flex flex-col items-center text-center">
+            <h2 className="text-5xl md:text-7xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
+              {language === 'ar' ? <>عصور <span className="text-gradient-emerald">الحضارة</span></> : language === 'tr' ? <>Uygarlık <span className="text-gradient-emerald">Çağları</span></> : <>Ages of <span className="text-gradient-emerald">Civilization</span></>}
+            </h2>
+            <p className="text-slate-500 dark:text-stone-400 text-lg md:text-xl font-medium max-w-2xl">{t.categories_title}</p>
+          </div>
+
+          <div className="flex flex-col md:flex-row w-full h-[800px] md:h-[600px] gap-4">
+            {[
+              {
+                id: 'History',
+                title: t.cat_history,
+                desc: t.cat_history_desc,
+                icon: History,
+                color: 'text-emerald-400',
+                bg: 'bg-emerald-500/20',
+                img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1200'
+              },
+              {
+                id: 'Museum',
+                title: t.cat_museum,
+                desc: t.cat_museum_desc,
+                icon: Landmark,
+                color: 'text-orange-400',
+                bg: 'bg-orange-500/20',
+                img: 'https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=800'
+              },
+              {
+                id: 'Nature',
+                title: t.cat_nature,
+                desc: language === 'ar' ? 'جمال الطبيعة الساحر' : 'Natural Beauty',
+                icon: Globe,
+                color: 'text-blue-400',
+                bg: 'bg-blue-500/20',
+                img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=800'
+              },
+              {
+                id: 'City',
+                title: language === 'ar' ? 'أقدم المدن' : 'Ancient Cities',
+                desc: language === 'ar' ? 'روح المدن الخالدة' : 'Spirit of Eternal Cities',
+                icon: MapPin,
+                color: 'text-amber-400',
+                bg: 'bg-amber-500/20',
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800'
+              }
+            ].map((cat, idx) => (
+              <Link
+                key={idx}
+                to={`/explore?category=${cat.id}`}
+                className="group relative flex-1 md:hover:flex-[2.5] transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] rounded-[2.5rem] overflow-hidden shadow-2xl min-h-[150px] md:min-h-full cursor-pointer flex flex-col justify-end border border-white/10 dark:border-white/5"
+              >
+                <img
+                  src={cat.img}
+                  alt={cat.title}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s] ease-out opacity-70 group-hover:opacity-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent md:from-black/90 md:via-black/20" />
+
+                <div className="relative z-20 p-6 md:p-8 flex flex-col items-start h-full justify-end">
+                  <div className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-4 ${cat.bg} backdrop-blur-md border border-white/10 group-hover:border-emerald-500/30 transition-colors`}>
+                    <cat.icon size={28} className={cat.color} />
+                  </div>
+
+                  <h3 className="text-3xl md:text-5xl font-black text-white mb-2 tracking-tight leading-none transform group-hover:translate-x-2 transition-transform duration-500">
+                    {cat.title}
+                  </h3>
+
+                  <div className="md:max-h-0 md:opacity-0 md:group-hover:max-h-[200px] md:group-hover:opacity-100 transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden md:max-w-md">
+                    <p className="text-stone-300 text-sm md:text-base mb-6 mt-2 line-clamp-2 md:line-clamp-3">
+                      {cat.desc}
+                    </p>
+                    <div className="inline-flex items-center gap-2 bg-white text-stone-900 px-5 py-2.5 rounded-xl font-bold text-sm hover:scale-105 transition-transform">
+                      {t.view_all} <Arrow size={16} className={language === 'ar' ? 'rotate-180' : ''} />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Restaurants Section (Premium Design) */}
+      <section className="py-24 md:py-32 relative bg-stone-50 dark:bg-stone-900/40 overflow-hidden">
+        {/* Subtle Background Glow for the Section */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/5 dark:bg-orange-500/10 rounded-full blur-[120px] pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
+            <div className="max-w-3xl">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="inline-flex items-center gap-3 bg-white dark:bg-stone-800/50 backdrop-blur-md border border-orange-100 dark:border-orange-900/30 px-5 py-2.5 rounded-full mb-8 shadow-sm"
+              >
+                <div className="p-1.5 bg-orange-100 dark:bg-orange-500/20 rounded-full text-orange-600 dark:text-orange-400">
+                  <Utensils size={20} />
+                </div>
+                <span className="text-sm font-black uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
+                  {t.cat_restaurant}
+                </span>
+              </motion.div>
+              
+              <motion.h2
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1, duration: 0.8, ease: "easeOut" }}
+                className="text-5xl md:text-[80px] font-black text-slate-900 dark:text-white leading-[1.1] tracking-tighter"
+              >
+                {t.home_food_title}
+              </motion.h2>
+              <motion.div 
+                initial={{ width: 0 }}
+                whileInView={{ width: "100px" }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="h-2 bg-gradient-to-r from-orange-500 to-amber-300 mt-8 rounded-full"
+              />
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <Link to="/restaurants" className="group relative inline-flex items-center gap-4 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 px-8 py-4 rounded-2xl font-black text-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors border border-emerald-200 dark:border-emerald-800/50">
+                {t.view_all} 
+                <div className="w-8 h-8 rounded-full bg-emerald-200 dark:bg-emerald-800/80 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Arrow size={18} />
+                </div>
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {placesData.filter(p => p.category === 'Restaurant').slice(0, 2).map((restaurant, i) => (
+              <Link
+                key={restaurant.id}
+                to={`/restaurant/${restaurant.id}`}
+                className="group relative h-[450px] rounded-[3.5rem] overflow-hidden shadow-2xl border border-white dark:border-stone-800"
+              >
+                <img
+                  src={restaurant.imageUrl}
+                  alt={restaurant.name}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                  <div className="flex items-center gap-3 text-orange-400 mb-4 font-black uppercase tracking-[0.2em] text-xs">
+                    <MapPin size={16} />
+                    {language === 'ar' ? restaurant.location : (language === 'tr' ? restaurant.locationTr : restaurant.locationEn)}
+                  </div>
+                  <h3 className="text-4xl md:text-6xl font-black text-white mb-4 leading-[0.9] tracking-tight">
+                    {language === 'ar' ? restaurant.name : (language === 'tr' ? restaurant.nameTr : restaurant.nameEn)}
+                  </h3>
+                  <p className="text-stone-300 line-clamp-2 max-w-lg mb-8 text-lg">
+                    {language === 'ar' ? restaurant.description : (language === 'tr' ? restaurant.descriptionTr : restaurant.descriptionEn)}
+                  </p>
+                  <div className="inline-flex items-center gap-3 text-white font-black text-lg group-hover:gap-5 transition-all">
+                    {t.details} <Arrow size={24} />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. AI Guide Experience */}
+      <section className="py-24 md:py-48 relative overflow-hidden bg-stone-950 border-t border-stone-800/50">
+        {/* Subtle Emerald Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] pointer-events-none" />
+        </div>
+
+        <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="w-24 h-24 bg-emerald-500 rounded-full mx-auto mb-12 flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.5)]"
+          >
+            <Play size={40} className="text-white fill-current ml-2" />
+          </motion.div>
+
+          <h2 className="text-5xl md:text-8xl font-black text-white mb-12 leading-[0.9] tracking-tighter">
+            {language === 'ar' ? <>تحدث مع <span className="text-gradient-emerald">التاريخ.</span></> : language === 'tr' ? <>Tarihle <span className="text-gradient-emerald">Konuşun.</span></> : <>Talk to <span className="text-gradient-emerald">History.</span></>}
+          </h2>
+          <p className="text-slate-400 text-xl md:text-3xl mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
+            {t.chat_desc}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+            <Link to="/plan" className="group bg-white text-slate-900 px-12 py-6 rounded-2xl font-black text-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-2xl flex items-center gap-4">
+              {t.start_exploring}
+              <Zap size={28} className="text-orange-500 group-hover:scale-125 transition-transform" />
+            </Link>
+            <div className="flex items-center gap-4 text-slate-500">
+              <Shield size={24} className="text-emerald-500" />
+              <span className="font-bold tracking-widest text-sm uppercase">AI Powered Guide</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Android App Teaser */}
+      <section className="py-12 bg-emerald-600 dark:bg-emerald-900 text-white relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/3"></div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6">
+            <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center shrink-0 border border-white/20 shadow-lg">
+              <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.523 15.3414C17.3061 15.3414 17.1303 15.1656 17.1303 14.9487C17.1303 14.7317 17.3061 14.556 17.523 14.556C17.74 14.556 17.9157 14.7317 17.9157 14.9487C17.9157 15.1656 17.74 15.3414 17.523 15.3414ZM6.477 15.3414C6.26006 15.3414 6.08432 15.1656 6.08432 14.9487C6.08432 14.7317 6.26006 14.556 6.477 14.556C6.69394 14.556 6.86968 14.7317 6.86968 14.9487C6.86968 15.1656 6.69394 15.3414 6.477 15.3414ZM17.726 10.3703L19.3402 7.57502C19.421 7.43534 19.3732 7.25624 19.2335 7.1755C19.0938 7.09476 18.9147 7.14251 18.834 7.28221L17.1895 10.1304C15.6563 9.43403 13.8887 9.03052 12 9.03052C10.1113 9.03052 8.34371 9.43403 6.81052 10.1304L5.16595 7.28221C5.08523 7.14251 4.90614 7.09476 4.76646 7.1755C4.62675 7.25624 4.57899 7.43534 4.65975 7.57502L6.27398 10.3703C2.7145 12.3364 0.316886 16.0375 0 20.4079H24C23.6831 16.0375 21.2855 12.3364 17.726 10.3703Z"/>
+              </svg>
+            </div>
+            <div className={dir === 'rtl' ? 'text-right' : 'text-left'}>
+              <h3 className="text-2xl md:text-3xl font-black mb-1">
+                {language === 'ar' ? 'تطبيق الأندرويد قريباً' : language === 'tr' ? 'Android Uygulaması Çok Yakında' : 'Android App Coming Soon'}
+              </h3>
+              <p className="text-emerald-100 font-medium">
+                {language === 'ar' ? 'أعمل على تطوير تطبيق مخصص لتجربة أسرع وأفضل. ابقوا معي!' : language === 'tr' ? 'Daha hızlı ve iyi bir deneyim için özel bir uygulama geliştiriyorum. Beklemede kalın!' : 'I am developing a dedicated app for a faster and better experience. Stay tuned!'}
+              </p>
+            </div>
+          </div>
+          <div className="shrink-0 mt-4 md:mt-0">
+            <span className="inline-flex items-center gap-2 bg-black/20 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-sm hover:bg-black/30 transition-colors cursor-pointer">
+              <Sparkles size={18} className="text-orange-300" />
+              {language === 'ar' ? 'قيد التطوير 🚀' : language === 'tr' ? 'Geliştirme Aşamasında 🚀' : 'In Development 🚀'}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer Decoration */}
+      <div className="h-2 bg-gradient-to-r from-emerald-600 via-orange-500 to-blue-600" />
+    </motion.div>
+  );
+};
+
+export default Home;

@@ -1,0 +1,7 @@
+{
+  "name": "Kenuz Syria - كنوز سوريا",
+  "description": "A modern tourism platform for Syria showcasing historical sites, museums, and nature with AI-powered guides.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

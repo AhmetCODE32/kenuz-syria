@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كنوز سوريا | الميثاق التقني والوظيفي المتكامل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --emerald: #10b981;
+            --dark: #000000;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass:hover {
+            border-color: var(--emerald);
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .pillar-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden selection:bg-emerald-500/30">
+
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-1/4 -right-1/4 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+
+        <!-- Header -->
+        <header class="text-center mb-32">
+            <div
+                class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-6 py-2 rounded-full mb-8">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                <span class="text-xs font-black text-emerald-400">العرض التقني والوظيفي المتكامل للمشروع</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight">
+                كنوز سوريا <br>
+                <span class="text-gradient">الهوية الرقمية</span>
+            </h1>
+            <p class="text-stone-400 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
+                التوثيق الشامل للبنية التحتية، الأدوات، والمميزات المتقدمة لخدمة التراث الرقمي السوري.
+            </p>
+        </header>
+
+        <!-- New Project State -->
+        <section class="mb-40">
+            <div class="flex items-center gap-4 mb-16">
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+                <h2 class="text-2xl font-black text-emerald-500 uppercase tracking-widest">الوضع الحالي للمشروع</h2>
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-[2.5rem] border-emerald-500/10">
+                    <i data-lucide="refresh-cw" class="text-emerald-500 w-8 h-8 mb-6"></i>
+                    <h4 class="text-xl font-black mb-4">نظام ديناميكي متكامل</h4>
+                    <p class="text-stone-500 text-sm leading-relaxed">التحول من البيانات الثابتة إلى نظام سحابي حي يربط
+                        كافة المعالم بقاعدة بيانات فورية.</p>
+                </div>
+                <div class="glass p-8 rounded-[2.5rem] border-emerald-500/10">
+                    <i data-lucide="layout-dashboard" class="text-emerald-500 w-8 h-8 mb-6"></i>
+                    <h4 class="text-xl font-black mb-4">لوحة تحكم إدارية</h4>
+                    <p class="text-stone-500 text-sm leading-relaxed">إضافة واجهة متطورة للمدراء تسمح بتعديل وإضافة
+                        المحتوى فورياً دون تدخل برمجى.</p>
+                </div>
+                <div class="glass p-8 rounded-[2.5rem] border-emerald-500/10">
+                    <i data-lucide="sparkles" class="text-emerald-500 w-8 h-8 mb-6"></i>
+                    <h4 class="text-xl font-black mb-4">تصميم عصري فاخر</h4>
+                    <p class="text-stone-500 text-sm leading-relaxed">تحديث كامل للهوية البصرية لتعكس عراقة سوريا بلمسة
+                        تكنولوجية مستقبلية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functional Pillars -->
+        <section class="mb-40">
+            <div class="flex items-center gap-4 mb-16">
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+                <h2 class="text-2xl font-black text-emerald-500 uppercase tracking-widest">المميزات الوظيفية والمحتوى
+                </h2>
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- AI Guide -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="bot" class="w-10 h-10 text-emerald-500"></i>
+                        <h3 class="text-2xl font-black">المرشد الذكي AI</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">وكيل سفر شخصي مدعوم بذكاء Google Gemini.</p>
+                    <ul class="space-y-4 text-stone-500 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> خطط رحلات مخصصة من 1 إلى 7 أيام.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> أسئلة وأجوبة تاريخية فورية
+                            ودقيقة.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 140+ Destinations -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="landmark" class="w-10 h-10 text-emerald-500"></i>
+                        <h3 class="text-2xl font-black">أكثر من 140 وجهة مسجلة</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">توثيق شامل في جميع المحافظات الـ 14 بدقة GPS متناهية.</p>
+                    <ul class="space-y-4 text-stone-500 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div> مواقع اليونسكو والقلاع والمتاحف
+                            التاريخية.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Gastronomy -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="soup" class="w-10 h-10 text-orange-500"></i>
+                        <h3 class="text-2xl font-black">التراث الغذائي (Gastronomy)</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">مكتبة رقمية توثق النكهات السورية التقليدية كجزء من التراث اللامادي.
+                    </p>
+                    <ul class="space-y-4 text-stone-500 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-orange-500 rounded-full"></div> توثيق الأطباق الشهيرة (كبة، فتة،
+                            حلويات شرقية).
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-orange-500 rounded-full"></div> سرد القصص التاريخية المرتبطة بكل
+                            طبق.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Restaurants -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="utensils" class="w-10 h-10 text-blue-500"></i>
+                        <h3 class="text-2xl font-black">دليل المطاعم الفاخرة</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">قائمة منسقة لأرقى وجهات الطعام في سوريا مع نظام تقييم متكامل.</p>
+                    <ul class="space-y-4 text-stone-500 text-sm">
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div> تكامل مع الخرائط للوصول السهل
+                            للمواقع.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 bg-blue-500 rounded-full"></div> تقييمات ومراجعات حقيقية من
+                            المستخدمين.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- GIS Maps -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="map-pin" class="w-10 h-10 text-emerald-500"></i>
+                        <h3 class="text-2xl font-black">خرائط تفاعلية GIS</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">اكتشاف المعالم فورياً باستخدام تقنيات البحث الجغرافي القريب.</p>
+                </div>
+
+                <!-- Offline Mode -->
+                <div class="glass p-10 rounded-[3rem]">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i data-lucide="wifi-off" class="w-10 h-10 text-emerald-500"></i>
+                        <h3 class="text-2xl font-black">العمل بدون اتصال</h3>
+                    </div>
+                    <p class="text-stone-400 mb-6">مبني بتقنيات Capacitor لضمان الوصول في المناطق الضعيفة التغطية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Grid (The Stack) -->
+        <section class="mb-40">
+            <div class="flex items-center gap-4 mb-16">
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+                <h2 class="text-2xl font-black text-emerald-500 uppercase tracking-widest">الأدوات والتقنيات المستخدمة
+                </h2>
+                <div class="h-px bg-emerald-500/20 flex-grow"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="atom" class="w-10 h-10 text-blue-400 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">React 18</h5>
+                        <p class="text-[10px] text-stone-500">مكتبة بناء واجهات مستخدم تفاعلية وسريعة.</p>
+                    </div>
+                </div>
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="zap" class="w-10 h-10 text-orange-400 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">Vite</h5>
+                        <p class="text-[10px] text-stone-500">بيئة تطوير فائقة السرعة لبناء المواقع الحديثة.</p>
+                    </div>
+                </div>
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="database" class="w-10 h-10 text-amber-500 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">Firebase</h5>
+                        <p class="text-[10px] text-stone-500">قاعدة بيانات سحابية للمزامنة الفورية والأمان.</p>
+                    </div>
+                </div>
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="brain-circuit" class="w-10 h-10 text-purple-400 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">Gemini AI</h5>
+                        <p class="text-[10px] text-stone-500">محرك ذكاء اصطناعي لتوليد المحتوى والأدلة الصوتية.</p>
+                    </div>
+                </div>
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="smartphone" class="w-10 h-10 text-emerald-500 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">Capacitor</h5>
+                        <p class="text-[10px] text-stone-500">تقنية لتحويل الموقع إلى تطبيق جوال يعمل بدون إنترنت.</p>
+                    </div>
+                </div>
+                <div class="pillar-card p-6 rounded-2xl flex items-center gap-4">
+                    <i data-lucide="palette" class="w-10 h-10 text-pink-500 shrink-0"></i>
+                    <div>
+                        <h5 class="font-black text-sm">Tailwind CSS</h5>
+                        <p class="text-[10px] text-stone-500">نظام تصميم متطور لضمان واجهة فاخرة وعصرية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-20 border-t border-white/5">
+            <h2 class="text-5xl font-black text-white mb-6">أحمد سيجري</h2>
+            <p class="text-emerald-500 font-black uppercase tracking-[0.4em] text-xs mb-10">المطور الرئيسي وحارس التراث
+                الرقمي</p>
+            <a href="mailto:abilisimsin9@gmail.com"
+                class="px-12 py-4 bg-white text-black rounded-2xl font-black hover:bg-emerald-500 transition-all">تواصل
+                معي</a>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

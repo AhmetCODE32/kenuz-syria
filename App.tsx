@@ -1,0 +1,161 @@
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { HashRouter, BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import OfflineBanner from './components/OfflineBanner';
+import LanguageSplash from './components/LanguageSplash';
+import ScrollToTop from './components/ScrollToTop';
+import BackButtonHandler from './components/BackButtonHandler';
+import AndroidBottomNav from './components/AndroidBottomNav';
+import DonationButton from './components/DonationButton';
+import CookieConsent from './components/CookieConsent';
+import { Capacitor } from '@capacitor/core';
+import { AuthProvider } from './contexts/AuthContext';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { PlacesProvider } from './contexts/PlacesContext';
+import { Loader2 } from 'lucide-react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+      retry: 2,
+    },
+  },
+});
+
+// Lazy load pages for better performance
+const Home = lazy(() => import('./pages/Home'));
+const Explore = lazy(() => import('./pages/Explore'));
+import PlaceDetail from './pages/PlaceDetail';
+const PlanTrip = lazy(() => import('./pages/PlanTrip'));
+const About = lazy(() => import('./pages/About'));
+const Favorites = lazy(() => import('./pages/Favorites'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Profile = lazy(() => import('./pages/Profile'));
+const Restaurants = lazy(() => import('./pages/Restaurants'));
+import RestaurantDetail from './pages/RestaurantDetail';
+const Gastronomy = lazy(() => import('./pages/Gastronomy'));
+const TimeMachine = lazy(() => import('./pages/TimeMachine'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+import ProtectedRoute from './components/ProtectedRoute';
+
+// Loading fallback component
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-[60vh]">
+    <Loader2 className="w-10 h-10 animate-spin text-emerald-600" />
+  </div>
+);
+
+const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }> = ({ showSplash, onLanguageSelect }) => {
+  const { dir } = useLanguage();
+  const location = useLocation();
+  
+  const isAndroid = Capacitor.getPlatform() === 'android';
+
+  return (
+    <>
+      <ScrollToTop />
+      <BackButtonHandler />
+      {showSplash && <LanguageSplash onSelect={onLanguageSelect} />}
+      <div className={`flex flex-col min-h-screen font-sans overflow-x-hidden ${showSplash ? 'hidden' : ''}`} dir={dir}>
+        <OfflineBanner />
+        <Navbar />
+        <main className={`flex-grow overflow-hidden ${isAndroid ? 'pb-20' : ''}`}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Suspense fallback={<PageLoader />}>
+                <Routes location={location}>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/explore" element={<Explore />} />
+                  <Route path="/restaurants" element={<Restaurants />} />
+                  <Route path="/gastronomy" element={<Gastronomy />} />
+                  <Route path="/time-machine" element={<TimeMachine />} />
+                  <Route path="/restaurant/:id" element={<RestaurantDetail />} />
+                  <Route path="/place/:id" element={<PlaceDetail />} />
+                  <Route path="/plan" element={<PlanTrip />} />
+                  <Route path="/favorites" element={
+                    <ProtectedRoute>
+                      <Favorites />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/profile" element={
+                    <ProtectedRoute>
+                      <Profile />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
+          <CookieConsent />
+        </main>
+        {!isAndroid && <Footer />}
+        {isAndroid && <AndroidBottomNav />}
+        <DonationButton />
+      </div>
+    </>
+  );
+};
+
+import ErrorBoundary from './components/ErrorBoundary';
+
+const App: React.FC = () => {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const visited = localStorage.getItem('kenuz_visited');
+    if (visited) {
+      setShowSplash(false);
+    }
+  }, []);
+
+  const handleLanguageSelect = () => {
+    localStorage.setItem('kenuz_visited', 'true');
+    setShowSplash(false);
+  };
+
+  const AppRouter = Capacitor.getPlatform() === 'web' ? BrowserRouter : HashRouter;
+
+  return (
+    <HelmetProvider>
+      <Helmet>
+        <title>Kenuz Syria | مهد الحضارات</title>
+        <meta
+          name="description"
+          content="استكشف المعالم التاريخية والمتاحف في سوريا مع دليلنا الذكي."
+        />
+      </Helmet>
+      <ErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <AppRouter>
+            <LanguageProvider>
+              <ThemeProvider>
+                <PlacesProvider>
+                  <AuthProvider>
+                    <AppContent showSplash={showSplash} onLanguageSelect={handleLanguageSelect} />
+                  </AuthProvider>
+                </PlacesProvider>
+              </ThemeProvider>
+            </LanguageProvider>
+          </AppRouter>
+        </QueryClientProvider>
+      </ErrorBoundary>
+    </HelmetProvider>
+  );
+};
+
+export default App;
