@@ -38,3 +38,4 @@ mcp_apply_payload.json
 android/build/
 android/.gradle/
 android/app/build/
+android/app/google-services.json
