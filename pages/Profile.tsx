@@ -9,8 +9,9 @@ import { collection, query, where, orderBy, getDocs } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { Review } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTravelStats } from '../hooks/useTravelStats';
 // seedingService is loaded dynamically to avoid bundling ~900KB of seed data
-import { Database, Loader2, CheckCircle2, Map as MapIcon, Utensils } from 'lucide-react';
+import { Database, Loader2, CheckCircle2, Map as MapIcon, Utensils, PieChart } from 'lucide-react';
 
 const Profile: React.FC = () => {
    const { user, updateProfile, logout } = useAuth();
@@ -22,6 +23,7 @@ const Profile: React.FC = () => {
       location: '',
    });
    const [isSaving, setIsSaving] = useState(false);
+   const { stats, totalViews, getPersona } = useTravelStats();
    
    // Reviews state
    const [userReviews, setUserReviews] = useState<Review[]>([]);
@@ -156,7 +158,20 @@ const Profile: React.FC = () => {
                      </div>
 
                      <h2 className="text-xl font-black text-stone-900 dark:text-white mb-1">{user.name}</h2>
-                     <p className="text-sm text-stone-500 dark:text-stone-400 font-bold mb-6">{user.email}</p>
+                     <p className="text-sm text-stone-500 dark:text-stone-400 font-bold mb-4">{user.email}</p>
+
+                     {user.location && (
+                        <div className="flex items-center justify-center gap-1 text-stone-500 dark:text-stone-400 text-sm font-bold mb-4">
+                           <MapPin size={14} className="text-emerald-500" />
+                           {user.location}
+                        </div>
+                     )}
+
+                     {user.bio && (
+                        <div className="bg-stone-50 dark:bg-stone-800/50 rounded-2xl p-4 mb-6 border border-stone-100 dark:border-stone-800">
+                           <p className="text-sm font-medium text-stone-600 dark:text-stone-300 italic">"{user.bio}"</p>
+                        </div>
+                     )}
 
                      <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl p-4 text-emerald-800 dark:text-emerald-400 text-sm font-bold">
                         {t.member_since} {user.joinDate || '2024'}
@@ -166,7 +181,7 @@ const Profile: React.FC = () => {
 
                {/* Form Section */}
                <div className="md:col-span-2">
-                  <form onSubmit={handleSubmit} className="bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800">
+                  <form onSubmit={handleSubmit} className="bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800 hover:shadow-2xl hover:shadow-stone-200/60 dark:hover:shadow-black/60 transition-all duration-500">
 
                      <div className="space-y-8">
                         {/* Name Input */}
@@ -179,7 +194,8 @@ const Profile: React.FC = () => {
                               type="text"
                               value={formData.name}
                               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                              className={`w-full bg-stone-50 dark:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 rounded-2xl px-6 py-4 font-bold text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-0 transition-all ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                              placeholder={language === 'ar' ? 'مثال: مستكشف كنوز' : language === 'tr' ? 'Örn: Kenuz Gezgini' : 'e.g. Kenuz Explorer'}
+                              className={`w-full bg-stone-50 hover:bg-white dark:bg-stone-800/80 dark:hover:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 hover:border-stone-200 dark:hover:border-stone-600 rounded-2xl px-6 py-4 font-bold text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:shadow-xl focus:shadow-emerald-500/10 transition-all duration-300 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
                            />
                         </div>
 
@@ -193,7 +209,8 @@ const Profile: React.FC = () => {
                               rows={4}
                               value={formData.bio}
                               onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                              className={`w-full bg-stone-50 dark:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 rounded-2xl px-6 py-4 font-medium text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-0 transition-all resize-none ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                              placeholder={language === 'ar' ? 'أخبرنا عن رحلاتك ومغامراتك...' : language === 'tr' ? 'Bize yolculuklarından ve maceralarından bahset...' : 'Tell us about your travels and adventures...'}
+                              className={`w-full bg-stone-50 hover:bg-white dark:bg-stone-800/80 dark:hover:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 hover:border-stone-200 dark:hover:border-stone-600 rounded-2xl px-6 py-4 font-medium text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:shadow-xl focus:shadow-emerald-500/10 transition-all duration-300 resize-none ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
                            />
                         </div>
 
@@ -207,7 +224,8 @@ const Profile: React.FC = () => {
                               type="text"
                               value={formData.location}
                               onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                              className={`w-full bg-stone-50 dark:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 rounded-2xl px-6 py-4 font-bold text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-0 transition-all ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                              placeholder={language === 'ar' ? 'مثال: دمشق، سوريا' : language === 'tr' ? 'Örn: Şam, Suriye' : 'e.g. Damascus, Syria'}
+                              className={`w-full bg-stone-50 hover:bg-white dark:bg-stone-800/80 dark:hover:bg-stone-800 border-2 border-stone-100 dark:border-stone-700 hover:border-stone-200 dark:hover:border-stone-600 rounded-2xl px-6 py-4 font-bold text-stone-800 dark:text-stone-100 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-500 focus:shadow-xl focus:shadow-emerald-500/10 transition-all duration-300 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
                            />
                         </div>
 
@@ -230,7 +248,7 @@ const Profile: React.FC = () => {
                         <button
                            type="submit"
                            disabled={isSaving}
-                           className="bg-emerald-600 text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 flex items-center gap-3 disabled:opacity-70 disabled:cursor-wait"
+                           className="bg-emerald-600 text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-emerald-700 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/30 active:scale-95 transition-all duration-300 flex items-center gap-3 disabled:opacity-70 disabled:cursor-wait"
                         >
                            {isSaving ? (dir === 'rtl' ? 'جاري الحفظ...' : 'Saving...') : (
                               <>
@@ -267,9 +285,71 @@ const Profile: React.FC = () => {
                         </div>
                      </button>
                   </div>
+               </div>
+            </div>
 
-                  {/* Badges Section */}
-                  <div className="mt-8 bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800">
+            {/* Dashboard Row: Analytics & Badges */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+               {/* Travel Analytics Section */}
+               <div className="bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800 hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
+                     <div className="flex items-center gap-3 mb-6 pb-6 border-b border-stone-100 dark:border-stone-800">
+                        <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center">
+                           <PieChart size={20} />
+                        </div>
+                        <h2 className="text-2xl font-black text-stone-900 dark:text-white">
+                           {language === 'ar' ? 'تحليل السفر الخاص بك' : (language === 'tr' ? 'Gezgin Analizin' : 'Your Travel Analytics')}
+                        </h2>
+                     </div>
+
+                     <div className="mb-8 bg-stone-50 dark:bg-stone-800/50 rounded-2xl p-6 border border-stone-100 dark:border-stone-800 text-center">
+                        <p className="text-sm font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-2">
+                           {language === 'ar' ? 'لقبك' : (language === 'tr' ? 'Senin Unvanın' : 'Your Persona')}
+                        </p>
+                        <h3 className="text-3xl font-black text-emerald-600 dark:text-emerald-400">
+                           {getPersona(language)}
+                        </h3>
+                     </div>
+
+                     {totalViews === 0 ? (
+                        <p className="text-center text-stone-500 dark:text-stone-400 font-medium py-4">
+                           {language === 'ar' ? 'قم بزيارة بعض الأماكن لترى إحصائياتك!' : (language === 'tr' ? 'İstatistiklerini görmek için bazı mekanları ziyaret et!' : 'Visit some places to see your stats!')}
+                        </p>
+                     ) : (
+                        <div className="space-y-5">
+                           {Object.entries(stats)
+                              .filter(([_, val]) => val > 0)
+                              .sort((a, b) => b[1] - a[1])
+                              .map(([category, count]) => {
+                                 const percentage = Math.round((count / totalViews) * 100);
+                                 return (
+                                    <div key={category} className="group">
+                                       <div className="flex justify-between items-end mb-2">
+                                          <span className="font-bold text-stone-700 dark:text-stone-300">
+                                             {category === 'Religious' && (language === 'ar' ? 'ديني' : language === 'tr' ? 'Dini' : 'Religious')}
+                                             {category === 'History' && (language === 'ar' ? 'تاريخي' : language === 'tr' ? 'Tarih' : 'History')}
+                                             {category === 'Nature' && (language === 'ar' ? 'طبيعة' : language === 'tr' ? 'Doğa' : 'Nature')}
+                                             {category === 'Fortress' && (language === 'ar' ? 'قلاع' : language === 'tr' ? 'Kale' : 'Fortress')}
+                                             {category === 'City' && (language === 'ar' ? 'مدينة' : language === 'tr' ? 'Şehir' : 'City')}
+                                             {category === 'Museum' && (language === 'ar' ? 'متحف' : language === 'tr' ? 'Müze' : 'Museum')}
+                                             {category === 'Restaurant' && (language === 'ar' ? 'مطعم' : language === 'tr' ? 'Restoran' : 'Restaurant')}
+                                          </span>
+                                          <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">{percentage}%</span>
+                                       </div>
+                                       <div className="h-3 w-full bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+                                          <div 
+                                             className="h-full bg-emerald-500 dark:bg-emerald-400 rounded-full transition-all duration-1000 ease-out"
+                                             style={{ width: `${percentage}%` }}
+                                          />
+                                       </div>
+                                    </div>
+                                 );
+                              })}
+                        </div>
+                     )}
+               </div>
+
+               {/* Badges Section */}
+               <div className="bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800 hover:-translate-y-1 hover:shadow-2xl transition-all duration-500">
                      <div className="flex items-center gap-3 mb-6 pb-6 border-b border-stone-100 dark:border-stone-800">
                         <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center">
                            <Award size={20} />
@@ -320,6 +400,7 @@ const Profile: React.FC = () => {
                         </div>
                      </div>
                   </div>
+            </div>
 
                   {/* My Reviews Section */}
                   <div className="mt-8 bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 md:p-12 shadow-xl shadow-stone-200/50 dark:shadow-black/50 border border-stone-100 dark:border-stone-800">
@@ -395,9 +476,6 @@ const Profile: React.FC = () => {
                         {(t as any).logout || 'Çıkış Yap / Log Out'}
                      </button>
                   </div>
-
-               </div>
-            </div>
 
          </div>
       </motion.div>

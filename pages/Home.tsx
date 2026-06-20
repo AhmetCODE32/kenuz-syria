@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Landmark, Sparkles, History,
@@ -30,12 +30,64 @@ const Home: React.FC = () => {
   const treasureOfTheDay = featuredPlaces[0];
   const tName = treasureOfTheDay.nameEn && language === 'en' ? treasureOfTheDay.nameEn : (treasureOfTheDay.nameTr && language === 'tr' ? treasureOfTheDay.nameTr : treasureOfTheDay.name);
 
+  // Parallax scroll effects
+  const { scrollY } = useScroll();
+  const backgroundY = useTransform(scrollY, [0, 3000], [0, -800]); // Move constellation up
+  const starsY = useTransform(scrollY, [0, 3000], [0, -400]); // Move stars up slightly slower
+  // Generate dynamic full-screen constellation (No Repetition)
+  const constellationData = useMemo(() => {
+    // We want a deterministic but random-looking layout so it doesn't change on every render.
+    // Using a simple pseudo-random generator to ensure hydration matches and consistency.
+    let seed = 12345;
+    const random = () => {
+      const x = Math.sin(seed++) * 10000;
+      return x - Math.floor(x);
+    };
+
+    const nodes: { id: number; x: number; y: number; r: number; color: string }[] = [];
+    const numNodes = 100; // Large number to cover the whole scrolling area
+    const colors = ['rgba(251, 146, 60, 0.7)', 'rgba(52, 211, 153, 0.5)', 'rgba(255, 255, 255, 0.3)'];
+    
+    for (let i = 0; i < numNodes; i++) {
+      nodes.push({
+        id: i,
+        x: random() * 100, // % width
+        y: random() * 100, // % height (over 200vh)
+        r: random() * 2 + 1,
+        color: colors[Math.floor(random() * colors.length)]
+      });
+    }
+
+    const edges: { id: string; x1: number; y1: number; x2: number; y2: number; color: string }[] = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        // Adjust dy distance because the height is much larger than width (200% vh)
+        const dy = (nodes[i].y - nodes[j].y) * 2; 
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        
+        // Connect if close enough
+        if (dist < 12) {
+          edges.push({
+            id: `${i}-${j}`,
+            x1: nodes[i].x,
+            y1: nodes[i].y,
+            x2: nodes[j].x,
+            y2: nodes[j].y,
+            color: nodes[i].color.replace('0.7', '0.04').replace('0.5', '0.04').replace('0.3', '0.04')
+          });
+        }
+      }
+    }
+    return { nodes, edges };
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`flex flex-col min-h-screen mesh-gradient dark:bg-stone-950 text-slate-900 dark:text-stone-100 ${language === 'ar' ? "font-['Cairo']" : ""}`}
+      className={`flex flex-col min-h-screen relative bg-gradient-to-br from-[#120d0a] via-[#09120e] to-[#050b10] text-white ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
       <Helmet>
@@ -43,28 +95,70 @@ const Home: React.FC = () => {
         <meta name="description" content={t.hero_subtitle} />
       </Helmet>
 
-      {/* 1. Immersive Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div
-            animate={{
-              scale: [1, 1.1, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{ duration: 10, repeat: Infinity }}
-            className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/20 rounded-full blur-[100px]"
-          />
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.2, 0.4, 0.2]
-            }}
-            transition={{ duration: 15, repeat: Infinity, delay: 2 }}
-            className="absolute top-1/2 -left-24 w-80 h-80 bg-orange-400/10 rounded-full blur-[100px]"
-          />
-        </div>
+      {/* Global Constellation Network Background (Fixed) */}
+      <motion.div 
+        className="fixed inset-0 z-0 opacity-60 pointer-events-none"
+        style={{ y: backgroundY }}
+      >
+        <svg className="absolute w-full h-[200%]" xmlns="http://www.w3.org/2000/svg">
+          {constellationData.edges.map(edge => (
+            <line 
+              key={edge.id} 
+              x1={`${edge.x1}%`} 
+              y1={`${edge.y1}%`} 
+              x2={`${edge.x2}%`} 
+              y2={`${edge.y2}%`} 
+              stroke={edge.color} 
+              strokeWidth="1" 
+            />
+          ))}
+          {constellationData.nodes.map(node => (
+            <circle 
+              key={node.id} 
+              cx={`${node.x}%`} 
+              cy={`${node.y}%`} 
+              r={node.r} 
+              fill={node.color} 
+            />
+          ))}
+        </svg>
 
+        {/* 4-Pointed Stars (Diamond Sparkles) */}
+        <motion.div 
+          className="absolute top-[80vh] right-[10%] w-24 h-24 text-stone-500/20 animate-pulse"
+          style={{ y: starsY }}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
+          </svg>
+        </motion.div>
+        <motion.div 
+          className="absolute top-[25vh] right-[5%] w-12 h-12 text-orange-400/20"
+          style={{ y: starsY }}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
+          </svg>
+        </motion.div>
+      </motion.div>
+
+      {/* Global Ambient Glowing Orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px]"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
+          transition={{ duration: 15, repeat: Infinity, delay: 2, ease: "easeInOut" }}
+          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px]"
+        />
+        <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[120px]" />
+      </div>
+
+      {/* 1. Immersive Hero Section (Gemini Premium Constellation Design) */}
+      <section id="section-hero" className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden bg-transparent">
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
           <div className="flex flex-col items-center text-center">
 
@@ -105,14 +199,14 @@ const Home: React.FC = () => {
               transition={{ duration: 1, delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-6 mb-20"
             >
-              <Link to="/explore" className="group relative bg-emerald-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-emerald-700 transition-all shadow-2xl shadow-emerald-600/30 flex items-center justify-center gap-3 overflow-hidden">
+              <Link to="/explore" className="group relative bg-emerald-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-emerald-500 transition-all shadow-[0_0_40px_rgba(16,185,129,0.4)] flex items-center justify-center gap-3 overflow-hidden border border-emerald-400/30">
                 <span className="relative z-10 flex items-center gap-3">
                   {t.explore}
                   <Arrow size={24} className="group-hover:translate-x-1 transition-transform" />
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-transparent opacity-0 group-hover:opacity-20 transition-opacity" />
               </Link>
-              <Link to="/time-machine" className="group relative bg-amber-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-amber-700 transition-all shadow-2xl shadow-amber-600/30 flex items-center justify-center gap-3 overflow-hidden">
+              <Link to="/time-machine" className="group relative bg-[#ff8c00] text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-[#ff9c2a] transition-all shadow-[0_0_40px_rgba(255,140,0,0.4)] flex items-center justify-center gap-3 overflow-hidden border border-orange-400/30">
                 <span className="relative z-10 flex items-center gap-3">
                   {language === 'ar' ? 'آلة الزمن' : language === 'tr' ? 'Zaman Makinesi' : 'Time Machine'}
                   <History size={24} className="group-hover:rotate-12 transition-transform" />
@@ -129,22 +223,22 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Stats Ribbon */}
-      <section className="py-12 bg-white dark:bg-stone-900 border-y border-slate-100 dark:border-stone-800">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* 2. Stats Ribbon (Premium Icon Design) */}
+      <section id="section-stats" className="py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 relative">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: Landmark, label: language === 'ar' ? 'معلم تاريخي' : 'Landmarks', value: '140+', color: 'text-emerald-600' },
-              { icon: Globe2, label: language === 'ar' ? 'مواقع اليونسكو' : 'UNESCO Sites', value: '6', color: 'text-blue-600' },
-              { icon: Languages, label: language === 'ar' ? 'لغات متوفرة' : 'Languages', value: '3', color: 'text-orange-500' },
-              { icon: Users, label: language === 'ar' ? 'زوار سنويًا' : 'Virtual Explorers', value: '50K+', color: 'text-purple-600' }
+              { icon: Landmark, label: language === 'ar' ? 'معلم تاريخي' : 'Landmarks', value: '140+', color: 'text-emerald-400', glow: 'shadow-[0_0_30px_rgba(52,211,153,0.2)]', bg: 'bg-emerald-500/10' },
+              { icon: Globe2, label: language === 'ar' ? 'مواقع اليونسكو' : 'UNESCO Sites', value: '6', color: 'text-blue-400', glow: 'shadow-[0_0_30px_rgba(96,165,250,0.2)]', bg: 'bg-blue-500/10' },
+              { icon: Languages, label: language === 'ar' ? 'لغات متوفرة' : 'Languages', value: '3', color: 'text-orange-400', glow: 'shadow-[0_0_30px_rgba(251,146,60,0.2)]', bg: 'bg-orange-500/10' },
+              { icon: Users, label: language === 'ar' ? 'زوار سنويًا' : 'Virtual Explorers', value: '50K+', color: 'text-purple-400', glow: 'shadow-[0_0_30px_rgba(192,132,252,0.2)]', bg: 'bg-purple-500/10' }
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center text-center group">
-                <div className={`mb-3 p-3 rounded-2xl bg-slate-50 dark:bg-stone-800 group-hover:scale-110 transition-transform duration-300`}>
-                  <stat.icon size={24} className={stat.color} />
+              <div key={i} className="flex flex-col items-center justify-center text-center group bg-stone-900/30 backdrop-blur-xl border border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 hover:bg-stone-800/40">
+                <div className={`mb-6 w-16 h-16 rounded-2xl ${stat.bg} flex items-center justify-center ${stat.glow} group-hover:scale-110 transition-transform duration-300`}>
+                  <stat.icon size={32} className={stat.color} />
                 </div>
-                <p className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-1">{stat.value}</p>
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{stat.label}</p>
+                <p className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tighter drop-shadow-lg">{stat.value}</p>
+                <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400 group-hover:text-white transition-colors">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -152,7 +246,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* 3. Featured Discovery (Editorial Style) */}
-      <section className="py-24 md:py-40 relative">
+      <section id="section-discovery" className="py-24 md:py-40 relative">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row items-center gap-16 md:gap-24">
             <motion.div
@@ -165,9 +259,9 @@ const Home: React.FC = () => {
                 <img
                   src={treasureOfTheDay.imageUrl}
                   alt={treasureOfTheDay.name}
-                  className="w-full aspect-[4/5] object-cover rounded-[3rem] shadow-2xl border-4 border-white dark:border-stone-800"
+                  className="w-full aspect-[4/5] object-cover rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] border-4 border-white/5 dark:border-stone-800/50"
                 />
-                <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-orange-500 rounded-[3rem] -z-10" />
+                <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-orange-500/20 rounded-full blur-[80px] -z-10" />
               </div>
               <div className="absolute top-1/2 -left-12 -translate-y-1/2 w-24 h-24 glass dark:glass-dark rounded-full flex items-center justify-center shadow-2xl z-20 hidden md:flex">
                 <Camera size={32} className="text-emerald-500" />
@@ -206,13 +300,21 @@ const Home: React.FC = () => {
       </section>
 
       {/* 4. Hover Expand Accordion Gallery */}
-      <section className="py-24 md:py-32 relative">
+      <section id="section-ages" className="py-24 md:py-32 relative">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="mb-16 md:mb-24 flex flex-col items-center text-center">
-            <h2 className="text-5xl md:text-7xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
-              {language === 'ar' ? <>عصور <span className="text-gradient-emerald">الحضارة</span></> : language === 'tr' ? <>Uygarlık <span className="text-gradient-emerald">Çağları</span></> : <>Ages of <span className="text-gradient-emerald">Civilization</span></>}
-            </h2>
-            <p className="text-slate-500 dark:text-stone-400 text-lg md:text-xl font-medium max-w-2xl">{t.categories_title}</p>
+          <div className="mb-16 md:mb-24 flex flex-col md:flex-row items-center md:items-end justify-between gap-6">
+            <div className="text-center md:text-left">
+              <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 text-orange-500 px-4 py-1.5 rounded-full mb-6 font-bold text-sm">
+                <Star size={14} className="fill-current" />
+                Discovery of the Day
+              </div>
+              <h2 className="text-5xl md:text-7xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
+                {language === 'ar' ? <>عصور <span className="text-gradient-emerald">الحضارة</span></> : language === 'tr' ? <>Uygarlık <span className="text-gradient-emerald">Çağları</span></> : <>Ages of <span className="text-gradient-emerald">Civilization</span></>}
+              </h2>
+            </div>
+            <Link to="/explore" className="inline-flex items-center gap-2 border border-white/20 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">
+              View All <Arrow size={16} />
+            </Link>
           </div>
 
           <div className="flex flex-col md:flex-row w-full h-[800px] md:h-[600px] gap-4">
@@ -257,7 +359,7 @@ const Home: React.FC = () => {
               <Link
                 key={idx}
                 to={`/explore?category=${cat.id}`}
-                className="group relative flex-1 md:hover:flex-[2.5] transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] rounded-[2.5rem] overflow-hidden shadow-2xl min-h-[150px] md:min-h-full cursor-pointer flex flex-col justify-end border border-white/10 dark:border-white/5"
+                className="group relative flex-1 md:hover:flex-[2.5] transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] rounded-[2.5rem] overflow-hidden shadow-2xl min-h-[150px] md:min-h-full cursor-pointer flex flex-col justify-end border-2 border-white/10 dark:border-white/5 md:hover:border-emerald-400/80 md:hover:shadow-[0_0_40px_rgba(52,211,153,0.4)]"
               >
                 <img
                   src={cat.img}
@@ -267,31 +369,45 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent md:from-black/90 md:via-black/20" />
 
                 <div className="relative z-20 p-6 md:p-8 flex flex-col items-start h-full justify-end">
-                  <div className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl flex items-center justify-center mb-4 ${cat.bg} backdrop-blur-md border border-white/10 group-hover:border-emerald-500/30 transition-colors`}>
-                    <cat.icon size={28} className={cat.color} />
-                  </div>
-
-                  <h3 className="text-3xl md:text-5xl font-black text-white mb-2 tracking-tight leading-none transform group-hover:translate-x-2 transition-transform duration-500">
+                  
+                  <h3 className="text-3xl md:text-5xl font-black text-white mb-2 tracking-tight leading-none transform group-hover:-translate-y-2 transition-transform duration-500">
                     {cat.title}
                   </h3>
 
-                  <div className="md:max-h-0 md:opacity-0 md:group-hover:max-h-[200px] md:group-hover:opacity-100 transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden md:max-w-md">
+                  <div className="md:max-h-0 md:opacity-0 md:group-hover:max-h-[200px] md:group-hover:opacity-100 transition-all duration-[0.8s] ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden md:max-w-md w-full">
                     <p className="text-stone-300 text-sm md:text-base mb-6 mt-2 line-clamp-2 md:line-clamp-3">
                       {cat.desc}
                     </p>
-                    <div className="inline-flex items-center gap-2 bg-white text-stone-900 px-5 py-2.5 rounded-xl font-bold text-sm hover:scale-105 transition-transform">
-                      {t.view_all} <Arrow size={16} className={language === 'ar' ? 'rotate-180' : ''} />
+                    
+                    {/* Small Icon Badges at the bottom */}
+                    <div className="flex items-center gap-3 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center">
+                        <MapPin size={20} className="text-white" />
+                      </div>
+                      <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center">
+                        <History size={20} className="text-white" />
+                      </div>
+                      <div className="w-10 h-10 rounded-xl bg-stone-700 flex items-center justify-center">
+                        <Globe size={20} className="text-white" />
+                      </div>
                     </div>
                   </div>
                 </div>
               </Link>
             ))}
           </div>
+
+          {/* Carousel Dots */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            <div className="w-8 h-1.5 rounded-full bg-white"></div>
+            <div className="w-8 h-1.5 rounded-full bg-white/20"></div>
+            <div className="w-8 h-1.5 rounded-full bg-white/20"></div>
+          </div>
         </div>
       </section>
 
       {/* 5. Restaurants Section (Premium Design) */}
-      <section className="py-24 md:py-32 relative bg-stone-50 dark:bg-stone-900/40 overflow-hidden">
+      <section id="section-restaurants" className="py-24 md:py-32 relative bg-stone-50 dark:bg-black/50 overflow-hidden">
         {/* Subtle Background Glow for the Section */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/5 dark:bg-orange-500/10 rounded-full blur-[120px] pointer-events-none" />
         
@@ -323,10 +439,11 @@ const Home: React.FC = () => {
               </motion.h2>
               <motion.div 
                 initial={{ width: 0 }}
-                whileInView={{ width: "100px" }}
+                whileInView={{ width: "200px" }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="h-2 bg-gradient-to-r from-orange-500 to-amber-300 mt-8 rounded-full"
+                className="h-3 bg-orange-500 mt-4 rounded-full"
+                style={{ clipPath: "polygon(0 0, 100% 10%, 95% 100%, 0% 100%)" }}
               />
             </div>
 
@@ -336,9 +453,9 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <Link to="/restaurants" className="group relative inline-flex items-center gap-4 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 px-8 py-4 rounded-2xl font-black text-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors border border-emerald-200 dark:border-emerald-800/50">
-                {t.view_all} 
-                <div className="w-8 h-8 rounded-full bg-emerald-200 dark:bg-emerald-800/80 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Link to="/restaurants" className="group relative inline-flex items-center gap-4 bg-gradient-to-r from-orange-500 to-emerald-500 text-white px-8 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-all shadow-[0_0_30px_rgba(251,146,60,0.4)]">
+                View All Treasures
+                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
                   <Arrow size={18} />
                 </div>
               </Link>
@@ -380,39 +497,36 @@ const Home: React.FC = () => {
       </section>
 
       {/* 6. AI Guide Experience */}
-      <section className="py-24 md:py-48 relative overflow-hidden bg-stone-950 border-t border-stone-800/50">
+      <section id="section-ai" className="py-24 md:py-48 relative overflow-hidden bg-transparent">
         {/* Subtle Emerald Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] pointer-events-none" />
-        </div>
-
         <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="w-24 h-24 bg-emerald-500 rounded-full mx-auto mb-12 flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.5)]"
-          >
-            <Play size={40} className="text-white fill-current ml-2" />
-          </motion.div>
+          <div className="bg-stone-900/40 backdrop-blur-2xl border border-white/5 rounded-[3rem] p-12 md:p-24 shadow-2xl relative overflow-hidden">
+            {/* Inner Glow for the Glass Card */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
 
-          <h2 className="text-5xl md:text-8xl font-black text-white mb-12 leading-[0.9] tracking-tighter">
-            {language === 'ar' ? <>تحدث مع <span className="text-gradient-emerald">التاريخ.</span></> : language === 'tr' ? <>Tarihle <span className="text-gradient-emerald">Konuşun.</span></> : <>Talk to <span className="text-gradient-emerald">History.</span></>}
-          </h2>
-          <p className="text-slate-400 text-xl md:text-3xl mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
-            {t.chat_desc}
-          </p>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="w-24 h-24 bg-emerald-500 rounded-full mx-auto mb-12 flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.5)] border-4 border-emerald-400/30"
+            >
+              <Play size={40} className="text-white fill-current ml-2" />
+            </motion.div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-            <Link to="/plan" className="group bg-white text-slate-900 px-12 py-6 rounded-2xl font-black text-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-2xl flex items-center gap-4">
-              {t.start_exploring}
-              <Zap size={28} className="text-orange-500 group-hover:scale-125 transition-transform" />
-            </Link>
-            <div className="flex items-center gap-4 text-slate-500">
-              <Shield size={24} className="text-emerald-500" />
-              <span className="font-bold tracking-widest text-sm uppercase">AI Powered Guide</span>
+            <h2 className="text-5xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tighter">
+              {language === 'ar' ? <>تحدث مع <span className="text-gradient-emerald">التاريخ.</span></> : language === 'tr' ? <>Tarihle <span className="text-gradient-emerald">Konuşun.</span></> : <>Talk to <span className="text-gradient-emerald">History.</span></>}
+            </h2>
+            <p className="text-slate-300 text-xl md:text-2xl mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
+              {t.chat_desc}
+            </p>
+
+            <div className="flex items-center justify-center">
+              <Link to="/plan" className="group bg-white text-slate-900 px-12 py-5 rounded-2xl font-black text-2xl hover:scale-105 transition-transform shadow-xl flex items-center gap-3">
+                <Zap size={28} className="text-orange-500 fill-orange-500" />
+                Start Journey Now
+              </Link>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { Clock, Calendar, Info, MapPin, Tag, ArrowRight, ArrowLeft, Loader2, Ale
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { usePlaces } from '../contexts/PlacesContext';
+import { useTravelStats } from '../hooks/useTravelStats';
 import { placesData } from '../data/placesData';
 import Skeleton from '../components/Skeleton';
 import Reviews from '../components/Reviews';
@@ -23,6 +24,7 @@ const PlaceDetail: React.FC = () => {
   const { t, language, dir } = useLanguage();
   const { user, toggleFavoritePlace } = useAuth();
   const { stats } = usePlaces();
+  const { recordPlaceView } = useTravelStats();
 
   const nameFromUrl = searchParams.get('name');
   const locationImage = locationState.state?.image;
@@ -42,6 +44,13 @@ const PlaceDetail: React.FC = () => {
   // AI Feature States
   const [isStoryOpen, setIsStoryOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+
+  // Record place view for analytics
+  useEffect(() => {
+    if (place) {
+      recordPlaceView(place.id, place.category);
+    }
+  }, [place]);
 
   const handleToggleFavorite = async () => {
     if (!user) {

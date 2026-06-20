@@ -29,22 +29,24 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const userRef = doc(db, 'users', firebaseUser.uid);
         const userSnap = await getDoc(userRef);
 
+        let userData: any = {};
         let favorites: string[] = [];
         if (userSnap.exists()) {
-          favorites = userSnap.data().favorites || [];
+          userData = userSnap.data();
+          favorites = userData.favorites || [];
         } else {
           // Create initial document
-          await setDoc(userRef, { favorites: [] }, { merge: true });
+          await setDoc(userRef, { favorites: [], joinDate: new Date().toLocaleDateString() }, { merge: true });
         }
 
         setUser({
           id: firebaseUser.uid,
-          name: firebaseUser.displayName || 'Explorer',
+          name: userData.name || firebaseUser.displayName || 'Explorer',
           email: firebaseUser.email || '',
           avatar: firebaseUser.photoURL || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200',
-          bio: '',
-          location: '',
-          joinDate: new Date().toLocaleDateString(),
+          bio: userData.bio || '',
+          location: userData.location || '',
+          joinDate: userData.joinDate || new Date().toLocaleDateString(),
           favorites
         });
       } else {
