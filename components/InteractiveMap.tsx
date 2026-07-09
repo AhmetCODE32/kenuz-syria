@@ -41,7 +41,7 @@ const createCustomIcon = (category: string) => {
   if (category === 'City') colorClass = 'bg-blue-500';
   if (category === 'Restaurant') colorClass = 'bg-orange-500';
 
-  return L.divIcon({
+  const icon = L.divIcon({
     className: 'custom-leaflet-icon',
     html: `
       <div class="relative flex items-center justify-center w-8 h-8 group">
@@ -216,7 +216,7 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
                     </div>
                     <button className="w-full bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1 hover:bg-emerald-100 transition-colors">
                       <Navigation size={12} />
-                      {t.view_details || 'View Details'}
+                      {t.details || 'View Details'}
                     </button>
                   </div>
                 </Link>
