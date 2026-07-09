@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { Place } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import { MapPin, Navigation, Crosshair, Loader2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 // Custom Map Updater Component to handle flyTo when city or places change
 const MapUpdater: React.FC<{ places: Place[]; selectedCity: string }> = ({ places, selectedCity }) => {
@@ -118,7 +118,6 @@ interface InteractiveMapProps {
 
 const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity }) => {
   const { t, language, dir } = useLanguage();
-  const navigate = useNavigate();
   const [isDarkMode, setIsDarkMode] = useState(false);
   
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
@@ -198,9 +197,9 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
               icon={createCustomIcon(place.category)}
             >
               <Popup className="custom-popup" closeButton={false}>
-                <div 
-                  className="w-48 overflow-hidden rounded-xl bg-white dark:bg-stone-900 shadow-xl cursor-pointer"
-                  onClick={() => navigate(`/place/${place.id}`)}
+                <Link 
+                  to={`/place/${place.id}`}
+                  className="block w-48 overflow-hidden rounded-xl bg-white dark:bg-stone-900 shadow-xl cursor-pointer outline-none"
                   dir={dir}
                 >
                   <div className="h-24 w-full relative">
@@ -220,7 +219,7 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
                       {t.view_details || 'View Details'}
                     </button>
                   </div>
-                </div>
+                </Link>
               </Popup>
             </Marker>
           );

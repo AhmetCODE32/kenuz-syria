@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Heart, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { Place } from '../types';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { usePlaces } from '../contexts/PlacesContext';
@@ -14,7 +14,6 @@ interface PlaceCardProps {
 }
 
 const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
-  const navigate = useNavigate();
   const { t, language, dir } = useLanguage();
   const { user, toggleFavoritePlace } = useAuth();
   const { stats } = usePlaces();
@@ -71,9 +70,9 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
   const Arrow = dir === 'rtl' ? ChevronLeft : ChevronRight;
 
   return (
-    <motion.div
-      onClick={() => navigate(`/${place.category === 'Restaurant' ? 'restaurant' : 'place'}/${place.id}?name=${encodeURIComponent(displayName)}`)}
-      initial={{ opacity: 0, scale: 0.95 }}
+    <Link to={`/${place.category === 'Restaurant' ? 'restaurant' : 'place'}/${place.id}`} className="block h-full outline-none">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       whileHover={{ y: -12, scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
@@ -122,7 +121,8 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+      </motion.div>
+    </Link>
   );
 };
 

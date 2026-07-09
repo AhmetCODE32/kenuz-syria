@@ -121,6 +121,16 @@ async function run() {
     let newHtml = baseHtml.replace(/<title>.*?<\/title>/, '');
     newHtml = newHtml.replace('</head>', `${metaTags}\n  </head>`);
     
+    // Inject content directly into the body for Googlebot to read without JS
+    const seoContent = `
+      <div id="seo-content" style="display: none;">
+        <h1>${title}</h1>
+        <p>${item.description}</p>
+        <img src="${fullImageUrl}" alt="${title}" />
+      </div>
+    `;
+    newHtml = newHtml.replace('<div id="root"></div>', `<div id="root">${seoContent}</div>`);
+    
     fs.writeFileSync(targetHtmlPath, newHtml);
     generatedPages++;
   }
