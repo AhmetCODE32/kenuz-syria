@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Compass, Map, User, LogIn, Landmark, Utensils, Coffee, History } from 'lucide-react';
+import { Home, Compass, Map, User, LogIn, Landmark, Utensils, Coffee, History, Settings as SettingsIcon } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -44,6 +44,11 @@ const AndroidBottomNav: React.FC = () => {
       name: user ? t.profile : t.login,
       path: '/profile',
       icon: user ? <User size={24} /> : <LogIn size={24} />,
+    },
+    {
+      name: language === 'ar' ? 'الإعدادات' : (language === 'tr' ? 'Ayarlar' : 'Settings'),
+      path: '/settings',
+      icon: <SettingsIcon size={24} />,
     },
   ];
 
@@ -137,25 +142,6 @@ const AndroidBottomNav: React.FC = () => {
             </div>
           </Link>
           
-          <div className="h-px bg-stone-100 dark:bg-stone-800 mx-4 my-1"></div>
-          
-          <Link
-            to="/time-machine"
-            onClick={() => setShowExploreMenu(false)}
-            className="flex items-center gap-4 p-4 rounded-2xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors"
-          >
-            <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center">
-              <History size={24} />
-            </div>
-            <div>
-              <h3 className="font-black text-stone-900 dark:text-white text-lg">
-                {language === 'ar' ? 'آلة الزمن' : language === 'tr' ? 'Zaman Makinesi' : 'Time Machine'}
-              </h3>
-              <p className="text-stone-500 dark:text-stone-400 text-xs font-bold">
-                {language === 'ar' ? 'سافر عبر العصور' : language === 'tr' ? 'Çağlar arası yolculuk yapın' : 'Travel through eras'}
-              </p>
-            </div>
-          </Link>
         </div>
       )}
 

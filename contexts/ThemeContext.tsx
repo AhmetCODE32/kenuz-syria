@@ -1,61 +1,63 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark' | 'system';
-type ActualTheme = 'light' | 'dark';
+type Theme = 'dark' | 'light' | 'system';
 
 interface ThemeContextType {
-    theme: Theme;
-    setTheme: (theme: Theme) => void;
-    actualTheme: ActualTheme;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [theme, setTheme] = useState<Theme>(() => {
-        const stored = localStorage.getItem('theme') as Theme;
-        if (stored) return stored;
-        return 'system';
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const savedTheme = localStorage.getItem('kenuz_theme') as Theme;
+    if (savedTheme === 'dark' || savedTheme === 'light' || savedTheme === 'system') {
+      return savedTheme;
+    }
+    return 'dark'; // default to dark
+  });
+
+  useEffect(() => {
+    localStorage.setItem('kenuz_theme', theme);
+    
+    const applyTheme = (currentTheme: Theme) => {
+      const root = window.document.documentElement;
+      root.classList.remove('light', 'dark');
+      
+      if (currentTheme === 'system') {
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.classList.add(systemTheme);
+      } else {
+        root.classList.add(currentTheme);
+      }
+    };
+
+    applyTheme(theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => {
+      if (prev === 'dark') return 'light';
+      if (prev === 'light') return 'dark';
+      // if system, toggle based on current actual
+      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return isSystemDark ? 'light' : 'dark';
     });
+  };
 
-    const [actualTheme, setActualTheme] = useState<ActualTheme>('light');
-
-    useEffect(() => {
-        localStorage.setItem('theme', theme);
-        
-        const applyTheme = (isDark: boolean) => {
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-                setActualTheme('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                setActualTheme('light');
-            }
-        };
-
-        if (theme === 'system') {
-            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            applyTheme(mediaQuery.matches);
-            
-            const handler = (e: MediaQueryListEvent) => applyTheme(e.matches);
-            mediaQuery.addEventListener('change', handler);
-            return () => mediaQuery.removeEventListener('change', handler);
-        } else {
-            applyTheme(theme === 'dark');
-        }
-    }, [theme]);
-
-    return (
-        <ThemeContext.Provider value={{ theme, setTheme, actualTheme }}>
-            {children}
-        </ThemeContext.Provider>
-    );
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
 export const useTheme = () => {
-    const context = useContext(ThemeContext);
-    if (context === undefined) {
-        throw new Error('useTheme must be used within a ThemeProvider');
-    }
-    return context;
+  const context = useContext(ThemeContext);
+  if (context === undefined) {
+    throw new Error('useTheme must be used within a ThemeProvider');
+  }
+  return context;
 };

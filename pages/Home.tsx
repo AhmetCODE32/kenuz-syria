@@ -8,12 +8,19 @@ import {
   BookOpen, Star, MapPin, Camera,
   Users, Globe2, Languages, ArrowUpRight
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import MobileHome from '../components/MobileHome';
 import { useLanguage } from '../contexts/LanguageContext';
 import { placesData } from '../data/placesData';
 import { Helmet } from 'react-helmet-async';
 
 const Home: React.FC = () => {
+  const isNative = Capacitor.isNativePlatform();
   const { t, language, dir } = useLanguage();
+
+  if (isNative) {
+    return <MobileHome />;
+  }
 
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
 

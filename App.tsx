@@ -37,6 +37,7 @@ const About = lazy(() => import('./pages/About'));
 const Favorites = lazy(() => import('./pages/Favorites'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Profile = lazy(() => import('./pages/Profile'));
+const Settings = lazy(() => import('./pages/Settings'));
 const Restaurants = lazy(() => import('./pages/Restaurants'));
 import RestaurantDetail from './pages/RestaurantDetail';
 const Gastronomy = lazy(() => import('./pages/Gastronomy'));
@@ -62,17 +63,17 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
       <ScrollToTop />
       <BackButtonHandler />
       {showSplash && <LanguageSplash onSelect={onLanguageSelect} />}
-      <div className={`flex flex-col min-h-screen font-sans overflow-x-hidden ${showSplash ? 'hidden' : ''}`} dir={dir}>
+      <div className={`flex flex-col min-h-screen font-sans w-full overflow-x-clip ${showSplash ? 'hidden' : ''}`} dir={dir}>
         <OfflineBanner />
-        <Navbar />
+        {!(isAndroid && location.pathname === '/') && <Navbar />}
         <main className={`flex-grow overflow-hidden ${isAndroid ? 'pb-20' : ''}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, x: 20 }}
+              initial={isAndroid ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.3 }}
+              exit={isAndroid ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+              transition={{ duration: isAndroid ? 0 : 0.3 }}
             >
               <Suspense fallback={<PageLoader />}>
                 <Routes location={location}>
@@ -91,6 +92,7 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
                   } />
                   <Route path="/about" element={<About />} />
                   <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/settings" element={<Settings />} />
                   <Route path="/profile" element={
                     <ProtectedRoute>
                       <Profile />

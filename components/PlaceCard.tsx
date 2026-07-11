@@ -71,14 +71,8 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
 
   return (
     <Link to={`/${place.category === 'Restaurant' ? 'restaurant' : 'place'}/${place.id}`} className="block h-full outline-none">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      whileHover={{ y: -12, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      viewport={{ once: true }}
-      className="group bg-white dark:bg-stone-900 rounded-[2rem] overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.15)] dark:hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.1)] transition-all duration-[0.6s] ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer flex flex-col h-full hover:border-emerald-500/30"
-    >
+      <div className="group bg-white dark:bg-stone-900 rounded-[2rem] overflow-hidden border border-stone-200 dark:border-stone-800 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.15)] dark:hover:shadow-[0_20px_40px_-15px_rgba(16,185,129,0.1)] transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer flex flex-col h-full hover:border-emerald-500/30 hover:-translate-y-2 lg:hover:scale-[1.02] active:scale-95">
+
       <div className="relative aspect-video overflow-hidden bg-stone-100 dark:bg-stone-800">
         {!imageLoaded && (
           <Skeleton className="absolute inset-0 !rounded-none" />
@@ -86,17 +80,18 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
         <img
           src={place.imageUrl}
           alt={displayName}
+          loading="lazy"
           onLoad={() => setImageLoaded(true)}
           className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
         />
         <div className={`absolute top-3 md:top-4 ${dir === 'rtl' ? 'right-3 md:right-4' : 'left-3 md:left-4'} z-10`}>
-          <div className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border backdrop-blur-xl ${getCategoryStyles()}`}>
+          <div className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border bg-white/95 dark:bg-stone-900/95 ${getCategoryStyles()}`}>
             {getCategoryLabel()}
           </div>
         </div>
         <button
           onClick={handleToggleFavorite}
-          className={`absolute top-3 md:top-4 ${dir === 'rtl' ? 'left-3 md:left-4' : 'right-3 md:right-4'} z-10 px-2.5 md:px-3 h-8 md:h-10 bg-white/90 dark:bg-black/60 backdrop-blur-md rounded-full flex items-center gap-1.5 shadow-md dark:shadow-none transition-all hover:bg-white dark:hover:bg-black`}
+          className={`absolute top-3 md:top-4 ${dir === 'rtl' ? 'left-3 md:left-4' : 'right-3 md:right-4'} z-10 px-2.5 md:px-3 h-8 md:h-10 bg-white dark:bg-stone-900 rounded-full flex items-center gap-1.5 shadow-md transition-all hover:scale-105`}
         >
           <Heart size={16} className={`${isFavorite ? 'fill-red-500 text-red-500' : 'text-stone-400 dark:text-stone-400 group-hover:text-stone-600 dark:group-hover:text-stone-200'}`} />
           <span className="text-[10px] md:text-xs font-bold text-stone-700 dark:text-stone-200">
@@ -104,24 +99,24 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
           </span>
         </button>
       </div>
-      <div className={`p-5 md:p-6 flex flex-col flex-grow ${dir === 'rtl' ? 'text-right' : 'text-left'}`}>
+      <div className={`p-3 md:p-6 flex flex-col flex-grow ${dir === 'rtl' ? 'text-right' : 'text-left'}`}>
         <div className="flex items-center gap-1.5 text-stone-400 dark:text-stone-500 mb-2.5">
           <MapPin size={12} className="text-emerald-500" />
           <span className="text-[10px] font-black uppercase tracking-[0.2em]">{displayLocation}</span>
         </div>
-        <h3 className="text-xl md:text-2xl font-black text-stone-900 dark:text-white mb-2 line-clamp-1 tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{displayName}</h3>
-        <p className="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-6 line-clamp-2 font-medium">{displayDescription}</p>
+        <h3 className="text-sm md:text-2xl font-black text-stone-900 dark:text-white mb-1.5 md:mb-2 line-clamp-1 tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{displayName}</h3>
+        <p className="text-stone-500 dark:text-stone-400 text-xs md:text-sm leading-snug md:leading-relaxed mb-3 md:mb-6 line-clamp-2 font-medium">{displayDescription}</p>
         <div className="mt-auto pt-4 border-t border-stone-100 dark:border-stone-800/50 flex items-center justify-between group-hover:border-emerald-100 dark:group-hover:border-emerald-900/30 transition-colors">
-          <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-500">
+          <div className="hidden md:flex items-center gap-1 text-emerald-600 dark:text-emerald-500">
             <Sparkles size={12} />
             <span className="text-[9px] font-black uppercase tracking-widest">{t.recommended}</span>
           </div>
-          <div className="flex items-center gap-1 text-stone-900 dark:text-stone-300 font-bold text-[10px] uppercase">
+          <div className="flex items-center gap-1 text-stone-900 dark:text-stone-300 font-bold text-[9px] md:text-[10px] uppercase w-full md:w-auto justify-end">
             {t.details} <Arrow size={14} />
           </div>
         </div>
       </div>
-      </motion.div>
+      </div>
     </Link>
   );
 };

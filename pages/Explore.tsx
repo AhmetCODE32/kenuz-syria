@@ -89,11 +89,8 @@ const Explore: React.FC = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen py-12 px-4 pb-24 ${language === 'ar' ? "font-['Cairo']" : ""}`}
+    <div
+      className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen py-12 px-4 pb-24 animate-fade-in ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
       <Helmet>
@@ -103,39 +100,18 @@ const Explore: React.FC = () => {
       <div className="max-w-7xl mx-auto pt-20">
         <div className={`mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}>
           <div>
-          <motion.div 
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: {
-                  staggerChildren: 0.1
-                }
-              }
-            }}
-          >
-            <motion.div 
-              variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}
-              className="flex items-center gap-2 text-emerald-600 dark:text-emerald-500 mb-4"
-            >
+          <div className="animate-fade-in-up">
+            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-500 mb-4">
               <LayoutGrid size={20} />
               <span className="text-xs font-black uppercase tracking-[0.2em]">{t.explore}</span>
-            </motion.div>
-            <motion.h1 
-              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-              className="text-4xl md:text-5xl font-black text-stone-900 dark:text-white mb-4"
-            >
+            </div>
+            <h1 className="text-4xl md:text-5xl font-black text-stone-900 dark:text-white mb-4">
               {t.explore_title}
-            </motion.h1>
-            <motion.p 
-              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-              className="text-stone-500 dark:text-stone-400 max-w-2xl text-lg"
-            >
+            </h1>
+            <p className="text-stone-500 dark:text-stone-400 max-w-2xl text-lg">
               {t.explore_subtitle_p1} {placesData.length} {t.explore_subtitle_p2}
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
           </div>
 
 
@@ -237,24 +213,17 @@ const Explore: React.FC = () => {
         </div>
 
         {viewMode === 'map' && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="w-full relative mb-16 bg-stone-50 dark:bg-stone-900/40 rounded-[2.5rem] overflow-hidden shadow-2xl border border-stone-100 dark:border-stone-800 p-2"
-          >
+          <div className="w-full relative mb-16 bg-stone-50 dark:bg-stone-900/40 rounded-[2.5rem] overflow-hidden shadow-2xl border border-stone-100 dark:border-stone-800 p-2 animate-fade-in-up">
             <InteractiveMap 
               places={filteredPlaces}
               selectedCity={cityFilter}
             />
-          </motion.div>
+          </div>
         )}
 
         {viewMode === 'grid' && currentPlaces.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <div className="animate-fade-in">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8 mb-16">
               {currentPlaces.map((place) => (
                 <PlaceCard key={place.id} place={place} />
               ))}
@@ -309,7 +278,7 @@ const Explore: React.FC = () => {
                 </p>
               </div>
             )}
-          </motion.div>
+          </div>
         )}
         
         {viewMode === 'grid' && currentPlaces.length === 0 && (
@@ -358,7 +327,7 @@ const Explore: React.FC = () => {
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
-    </motion.div>
+    </div>
   );
 };
 
