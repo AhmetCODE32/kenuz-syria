@@ -45,7 +45,8 @@ const Home: React.FC = () => {
     };
 
     const nodes: { id: number; x: number; y: number; r: number; color: string }[] = [];
-    const numNodes = 100; // Large number to cover the whole scrolling area
+    // Performans için node sayısını azalttık (Özellikle mobil cihazlarda kasmayı önlemek için)
+    const numNodes = 40; 
     const colors = ['rgba(251, 146, 60, 0.7)', 'rgba(52, 211, 153, 0.5)', 'rgba(255, 255, 255, 0.3)'];
     
     for (let i = 0; i < numNodes; i++) {
@@ -95,10 +96,10 @@ const Home: React.FC = () => {
         <meta name="description" content={t.hero_subtitle} />
       </Helmet>
 
-      {/* Global Constellation Network Background (Fixed) */}
+      {/* Global Constellation Network Background (Fixed) - Mobilde gizlendi */}
       <motion.div 
-        className="fixed inset-0 z-0 opacity-60 pointer-events-none"
-        style={{ y: backgroundY }}
+        className="fixed inset-0 z-0 opacity-60 pointer-events-none hidden md:block"
+        style={{ y: backgroundY, willChange: 'transform' }}
       >
         <svg className="absolute w-full h-[200%]" xmlns="http://www.w3.org/2000/svg">
           {constellationData.edges.map(edge => (
@@ -126,7 +127,7 @@ const Home: React.FC = () => {
         {/* 4-Pointed Stars (Diamond Sparkles) */}
         <motion.div 
           className="absolute top-[80vh] right-[10%] w-24 h-24 text-stone-500/20 animate-pulse"
-          style={{ y: starsY }}
+          style={{ y: starsY, willChange: 'transform' }}
         >
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
@@ -134,7 +135,7 @@ const Home: React.FC = () => {
         </motion.div>
         <motion.div 
           className="absolute top-[25vh] right-[5%] w-12 h-12 text-orange-400/20"
-          style={{ y: starsY }}
+          style={{ y: starsY, willChange: 'transform' }}
         >
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
@@ -142,23 +143,23 @@ const Home: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Global Ambient Glowing Orbs */}
+      {/* Global Ambient Glowing Orbs - Mobilde Ağır Efektler Kapatıldı */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px]"
+          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] hidden md:block"
         />
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
           transition={{ duration: 15, repeat: Infinity, delay: 2, ease: "easeInOut" }}
-          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px]"
+          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px] hidden md:block"
         />
-        <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-10 right-1/4 w-[200px] h-[200px] bg-amber-500/10 rounded-full blur-[60px] md:w-[400px] md:h-[400px] md:blur-[120px]" />
       </div>
 
       {/* 1. Immersive Hero Section (Gemini Premium Constellation Design) */}
-      <section id="section-hero" className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden bg-transparent">
+      <section id="section-hero" className="relative min-h-screen flex items-center pt-20 pb-12 overflow-hidden bg-transparent transform-gpu">
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
           <div className="flex flex-col items-center text-center">
 
