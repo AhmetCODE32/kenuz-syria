@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import MobileHome from '../components/MobileHome';
+import HomeWeatherWidget from '../components/HomeWeatherWidget';
 import { useLanguage } from '../contexts/LanguageContext';
 import { placesData } from '../data/placesData';
 import { Helmet } from 'react-helmet-async';
@@ -225,6 +226,20 @@ const Home: React.FC = () => {
                 <Compass size={24} className="text-orange-500" />
                 {t.plan}
               </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.6 }}
+              className="flex justify-center w-full mt-12"
+            >
+              <div className="w-full hidden md:block">
+                <HomeWeatherWidget variant="web" />
+              </div>
+              <div className="w-full md:hidden">
+                <HomeWeatherWidget variant="mobile" />
+              </div>
             </motion.div>
 
           </div>

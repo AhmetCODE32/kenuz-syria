@@ -96,13 +96,13 @@ export default defineConfig(({ mode }) => {
               }
             },
             {
-              urlPattern: /^https:\/\/tile\.openstreetmap\.org\/.*/i,
+              urlPattern: /^https:\/\/[a-z]\.basemaps\.cartocdn\.com\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'leaflet-map-cache',
+                cacheName: 'cartodb-map-cache',
                 expiration: {
-                  maxEntries: 100,
-                  maxAgeSeconds: 60 * 60 * 24 * 30
+                  maxEntries: 1000,
+                  maxAgeSeconds: 60 * 60 * 24 * 90 // 90 Days
                 },
                 cacheableResponse: {
                   statuses: [0, 200]

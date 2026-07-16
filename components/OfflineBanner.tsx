@@ -45,17 +45,24 @@ const OfflineBanner: React.FC = () => {
   if (!isOffline) return null;
 
   const messages = {
-    en: 'No internet connection. You are viewing cached data.',
-    tr: 'İnternet bağlantısı yok. Çevrimdışı moda geçildi.',
-    ar: 'لا يوجد اتصال بالإنترنت. أنت تستخدم وضع عدم الاتصال.',
+    en: { title: 'Offline Mode Active', desc: 'You are currently using Kenuz without an internet connection. Most maps and places are still available from your cache.' },
+    tr: { title: 'Çevrimdışı Mod Aktif', desc: 'Şu anda internet bağlantınız yok. Haritalar ve mekanlar önbellekten yüklenmeye devam ediyor.' },
+    ar: { title: 'وضع عدم الاتصال نشط', desc: 'أنت حالياً لا تتصل بالإنترنت. معظم الخرائط والأماكن لا تزال متاحة من الذاكرة المؤقتة.' },
   };
 
-  const message = messages[language as keyof typeof messages] || messages.en;
+  const content = messages[language as keyof typeof messages] || messages.en;
 
   return (
-    <div className="bg-orange-500/90 backdrop-blur text-white px-4 py-3 flex items-center justify-center gap-3 text-sm font-bold z-[1000] sticky top-0 drop-shadow-md animate-fade-in-down w-full">
-      <WifiOff size={18} className="animate-pulse" />
-      <span>{message}</span>
+    <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white px-5 py-4 w-full z-[1000] sticky top-0 shadow-lg animate-fade-in-down border-b border-orange-400/30">
+      <div className="max-w-7xl mx-auto flex items-start sm:items-center gap-4">
+        <div className="p-2 bg-white/20 rounded-full shrink-0">
+          <WifiOff size={24} className="animate-pulse" />
+        </div>
+        <div className="flex-1">
+          <h4 className="font-black text-sm md:text-base leading-tight mb-1">{content.title}</h4>
+          <p className="text-xs md:text-sm text-white/90 font-medium leading-snug">{content.desc}</p>
+        </div>
+      </div>
     </div>
   );
 };

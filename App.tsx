@@ -12,6 +12,7 @@ import AndroidBottomNav from './components/AndroidBottomNav';
 import DonationButton from './components/DonationButton';
 import CookieConsent from './components/CookieConsent';
 import { Capacitor } from '@capacitor/core';
+import { PushNotifications } from '@capacitor/push-notifications';
 import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -40,6 +41,7 @@ const Profile = lazy(() => import('./pages/Profile'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Restaurants = lazy(() => import('./pages/Restaurants'));
 import RestaurantDetail from './pages/RestaurantDetail';
+import FoodDetail from './pages/FoodDetail';
 const Gastronomy = lazy(() => import('./pages/Gastronomy'));
 const TimeMachine = lazy(() => import('./pages/TimeMachine'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -55,8 +57,9 @@ const PageLoader = () => (
 const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }> = ({ showSplash, onLanguageSelect }) => {
   const { dir } = useLanguage();
   const location = useLocation();
-  
   const isAndroid = Capacitor.getPlatform() === 'android';
+  const isPlaceDetail = location.pathname.startsWith('/place/');
+  const hideNavs = isAndroid && isPlaceDetail;
 
   return (
     <>
@@ -65,8 +68,8 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
       {showSplash && <LanguageSplash onSelect={onLanguageSelect} />}
       <div className={`flex flex-col min-h-screen font-sans w-full overflow-x-clip ${showSplash ? 'hidden' : ''}`} dir={dir}>
         <OfflineBanner />
-        {!(isAndroid && location.pathname === '/') && <Navbar />}
-        <main className={`flex-grow overflow-hidden ${isAndroid ? 'pb-20' : ''}`}>
+        {!(isAndroid && location.pathname === '/') && !hideNavs && <Navbar />}
+        <main className={`flex-grow overflow-hidden ${isAndroid && !hideNavs ? 'pb-20' : ''}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
@@ -84,6 +87,7 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
                   <Route path="/time-machine" element={<TimeMachine />} />
                   <Route path="/restaurant/:id" element={<RestaurantDetail />} />
                   <Route path="/place/:id" element={<PlaceDetail />} />
+                  <Route path="/food/:id" element={<FoodDetail />} />
                   <Route path="/plan" element={<PlanTrip />} />
                   <Route path="/favorites" element={
                     <ProtectedRoute>
@@ -105,8 +109,8 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
           </AnimatePresence>
           <CookieConsent />
         </main>
-        {!isAndroid && <Footer />}
-        {isAndroid && <AndroidBottomNav />}
+        {!isAndroid && !hideNavs && <Footer />}
+        {isAndroid && !hideNavs && <AndroidBottomNav />}
         <DonationButton />
       </div>
     </>
@@ -122,6 +126,21 @@ const App: React.FC = () => {
     const visited = localStorage.getItem('kenuz_visited');
     if (visited) {
       setShowSplash(false);
+    }
+
+    if (Capacitor.isNativePlatform()) {
+      PushNotifications.addListener('registration', (token) => {
+        console.log('Push registration success, token: ' + token.value);
+      });
+      PushNotifications.addListener('registrationError', (error: any) => {
+        console.error('Error on registration: ' + JSON.stringify(error));
+      });
+      PushNotifications.addListener('pushNotificationReceived', (notification) => {
+        console.log('Push received: ' + JSON.stringify(notification));
+      });
+      PushNotifications.addListener('pushNotificationActionPerformed', (notification) => {
+        console.log('Push action performed: ' + JSON.stringify(notification));
+      });
     }
   }, []);
 

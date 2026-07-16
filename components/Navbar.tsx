@@ -8,6 +8,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import SyriaFlag from './SyriaFlag';
 import TurkeyFlag from './TurkeyFlag';
 import EnglishFlag from './EnglishFlag';
+import PlaceWeather from './PlaceWeather';
 import { Capacitor } from '@capacitor/core';
 
 const Navbar: React.FC = () => {
@@ -182,6 +183,9 @@ const Navbar: React.FC = () => {
             )}
 
             <div className="flex flex-1 justify-end items-center gap-1.5 md:gap-2 lg:gap-3 shrink-0">
+              <div className="hidden lg:block">
+                <PlaceWeather locationName="Şam" />
+              </div>
               {/* Theme Dropdown */}
               <div className="relative hidden lg:block" ref={themeMenuRef}>
                 <button

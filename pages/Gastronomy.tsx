@@ -5,6 +5,8 @@ import { Helmet } from 'react-helmet-async';
 import { Utensils, History, MapPin, X, Info, Search, ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { foodData, Food } from '../data/foodData';
+import { useNavigate } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 
 const Gastronomy: React.FC = () => {
   const { language, t, dir } = useLanguage();
@@ -13,6 +15,15 @@ const Gastronomy: React.FC = () => {
   const [filter, setFilter] = useState<'All' | 'Main' | 'Sweet'>('All');
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 12;
+  const navigate = useNavigate();
+
+  const handleFoodClick = (food: Food) => {
+    if (Capacitor.isNativePlatform()) {
+      navigate(`/food/${food.id}`);
+    } else {
+      setSelectedFood(food);
+    }
+  };
 
   const filteredFood = foodData.filter(food => {
     const s = searchTerm.toLowerCase();
@@ -114,7 +125,7 @@ const Gastronomy: React.FC = () => {
               <motion.div
                 key={food.id}
                 layoutId={`food-${food.id}`}
-                onClick={() => setSelectedFood(food)}
+                onClick={() => handleFoodClick(food)}
                 className="group cursor-pointer bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border border-stone-100 dark:border-stone-800 shadow-xl shadow-stone-200/50 dark:shadow-black/20 hover:shadow-2xl transition-all"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">

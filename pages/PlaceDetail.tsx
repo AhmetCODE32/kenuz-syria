@@ -13,9 +13,12 @@ import Skeleton from '../components/Skeleton';
 import Reviews from '../components/Reviews';
 import PlaceStory from '../components/PlaceStory';
 import ShareCardModal from '../components/ShareCardModal';
+import PlaceWeather from '../components/PlaceWeather';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { getCityTheme } from '../utils/themeUtils';
+import { Capacitor } from '@capacitor/core';
+import MobilePlaceDetail from '../components/MobilePlaceDetail';
 
 const PlaceDetail: React.FC = () => {
   const { id } = useParams();
@@ -140,6 +143,41 @@ const PlaceDetail: React.FC = () => {
     : `https://www.google.com/maps/search/${encodeURIComponent(place.name + ' ' + place.location)}`;
 
   const cityTheme = getCityTheme(place.location);
+  const isAndroid = Capacitor.getPlatform() === 'android';
+
+  if (isAndroid) {
+    return (
+      <>
+        <AnimatePresence>
+          {isStoryOpen && (
+            <PlaceStory place={place} language={language} onClose={() => setIsStoryOpen(false)} />
+          )}
+          {isShareModalOpen && (
+            <ShareCardModal placeName={place.name} location={displayLocation} imageUrl={getHeaderImage()} onClose={() => setIsShareModalOpen(false)} />
+          )}
+        </AnimatePresence>
+        <Helmet>
+          <title>{place.name} | Kenuz Syria</title>
+        </Helmet>
+        <MobilePlaceDetail 
+          place={place}
+          headerImage={getHeaderImage()}
+          isFavorite={isFavorite}
+          onToggleFavorite={handleToggleFavorite}
+          onOpenStory={() => setIsStoryOpen(true)}
+          onOpenShare={() => setIsShareModalOpen(true)}
+          formatAiContent={formatAiContent}
+          displayLocation={displayLocation}
+          googleMapsUrl={googleMapsUrl}
+          cityTheme={cityTheme}
+          t={t}
+          language={language}
+          dir={dir}
+          stats={stats}
+        />
+      </>
+    );
+  }
 
   return (
     <div
@@ -203,6 +241,9 @@ const PlaceDetail: React.FC = () => {
             >
               <Share2 size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} text-stone-500 dark:text-stone-400`} />
             </button>
+            <div className="flex items-center bg-white/80 dark:bg-black/60 backdrop-blur-md px-4 rounded-3xl border border-white dark:border-stone-800 shadow-lg hover:scale-105 transition-transform">
+              <PlaceWeather locationName={place.location} />
+            </div>
             <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center text-white text-xl font-black ${cityTheme.button} px-8 py-4 rounded-3xl shadow-lg transition-all`}>
               <MapIcon size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'}`} />
               {language === 'ar' ? 'الموقع' : 'LOCATION'}
@@ -294,6 +335,7 @@ const PlaceDetail: React.FC = () => {
 
           {/* Sidebar */}
           <div className="lg:col-span-4">
+            <PlaceWeather locationName={place.location} variant="card" />
             <div className="bg-white dark:bg-stone-900 p-8 rounded-[3rem] shadow-xl border border-stone-100 dark:border-stone-800 sticky top-32">
               <h3 className="text-xl font-black text-stone-900 dark:text-white mb-8 border-b pb-4">{t.visit_info}</h3>
               <div className="space-y-6">

@@ -4,6 +4,8 @@ import { Search, MapPin, History, Landmark, Globe, Utensils, Compass, ArrowRight
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { placesData } from '../data/placesData';
+import PlaceWeather from './PlaceWeather';
+import HomeWeatherWidget from './HomeWeatherWidget';
 
 const MobileHome: React.FC = () => {
   const { t, language, dir } = useLanguage();
@@ -59,7 +61,7 @@ const MobileHome: React.FC = () => {
             </h1>
           </div>
           <div className="flex items-center gap-3">
-            {/* Settings moved to bottom nav */}
+            <PlaceWeather locationName="Şam" />
           </div>
         </div>
 
@@ -105,6 +107,10 @@ const MobileHome: React.FC = () => {
         </Link>
       </div>
 
+      <div className="px-5 mb-8">
+        <HomeWeatherWidget />
+      </div>
+
       {/* Quick Actions (New Section) */}
       <div className="px-5 mb-10 flex gap-4">
         <div className="flex-1 bg-gradient-to-br from-green-500 to-emerald-600 rounded-3xl p-4 shadow-[0_8px_20px_rgba(22,163,74,0.2)] text-white relative overflow-hidden active:scale-95 transition-transform">
@@ -113,12 +119,12 @@ const MobileHome: React.FC = () => {
            <h4 className="font-black text-sm mb-1">{language === 'ar' ? 'التعرف الذكي' : language === 'tr' ? 'Akıllı Tarama' : 'Smart Scan'}</h4>
            <p className="text-[10px] text-white/80 font-medium">{language === 'ar' ? 'امسح الآثار بالكاميرا' : language === 'tr' ? 'Kamerayla Tanı' : 'Scan via Camera'}</p>
         </div>
-        <div className="flex-1 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl p-4 shadow-[0_8px_20px_rgba(249,115,22,0.2)] text-white relative overflow-hidden active:scale-95 transition-transform">
+        <Link to="/explore?mode=map&nearMe=true" className="flex-1 bg-gradient-to-br from-orange-400 to-orange-500 rounded-3xl p-4 shadow-[0_8px_20px_rgba(249,115,22,0.2)] text-white relative overflow-hidden active:scale-95 transition-transform block">
            <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-white/10 rounded-full blur-xl" />
            <Navigation size={24} className="mb-3 opacity-90" />
            <h4 className="font-black text-sm mb-1">{language === 'ar' ? 'خريطتي' : language === 'tr' ? 'Haritam' : 'My Map'}</h4>
            <p className="text-[10px] text-white/80 font-medium">{language === 'ar' ? 'الأماكن القريبة مني' : language === 'tr' ? 'Yakınımdakiler' : 'Places Near Me'}</p>
-        </div>
+        </Link>
       </div>
 
       {/* 2. Premium Categories */}

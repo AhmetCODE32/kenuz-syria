@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet-async';
 import PlaceCard from '../components/PlaceCard';
 import InteractiveMap from '../components/InteractiveMap';
 import { useLanguage } from '../contexts/LanguageContext';
+import { usePlaces } from '../contexts/PlacesContext';
 import { placesData } from '../data/placesData';
 
 const CITIES_LIST_KEY = "all";
@@ -13,6 +14,7 @@ const ITEMS_PER_PAGE = 12;
 
 const Explore: React.FC = () => {
   const { t, language, dir } = useLanguage();
+  const { userLocation, requestLocation, isRequestingLocation, calculateDistance, locationError } = usePlaces();
   const [searchParams] = useSearchParams();
   const scrollRefCats = React.useRef<HTMLDivElement>(null);
   const scrollRefCities = React.useRef<HTMLDivElement>(null);
@@ -33,6 +35,8 @@ const Explore: React.FC = () => {
 
   const cityKeys = Object.keys(t.cities);
 
+  const isNearMe = searchParams.get('nearMe') === 'true';
+
   useEffect(() => {
     const categoryParam = searchParams.get('category');
     if (categoryParam) {
@@ -42,7 +46,11 @@ const Explore: React.FC = () => {
         setFilter('All');
       }
     }
-  }, [searchParams]);
+    
+    if (isNearMe && !userLocation && !isRequestingLocation && !locationError) {
+      requestLocation();
+    }
+  }, [searchParams, isNearMe, userLocation, isRequestingLocation, locationError, requestLocation]);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -66,6 +74,26 @@ const Explore: React.FC = () => {
 
     return matchesSearch && matchesFilter && matchesCity;
   });
+
+  if (isNearMe && userLocation) {
+    filteredPlaces.sort((a, b) => {
+      // Fallback to Infinity if lat/lng is missing so they appear at the bottom
+      const latA = a.lat !== undefined ? a.lat : Infinity;
+      const lngA = a.lng !== undefined ? a.lng : Infinity;
+      const latB = b.lat !== undefined ? b.lat : Infinity;
+      const lngB = b.lng !== undefined ? b.lng : Infinity;
+      
+      if (latA === Infinity || latB === Infinity) {
+         if (latA === Infinity && latB !== Infinity) return 1;
+         if (latA !== Infinity && latB === Infinity) return -1;
+         return 0;
+      }
+
+      const distA = calculateDistance(userLocation.latitude, userLocation.longitude, latA, lngA);
+      const distB = calculateDistance(userLocation.latitude, userLocation.longitude, latB, lngB);
+      return distA - distB;
+    });
+  }
 
   const totalPages = Math.ceil(filteredPlaces.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -116,6 +144,18 @@ const Explore: React.FC = () => {
 
 
         </div>
+
+        {isRequestingLocation && (
+          <div className="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400 p-4 rounded-2xl mb-8 flex items-center justify-center gap-3 animate-pulse shadow-sm">
+            <MapPin className="animate-bounce" />
+            <span className="font-bold">{language === 'ar' ? 'جاري تحديد موقعك...' : language === 'tr' ? 'Konumunuz bulunuyor...' : 'Finding your location...'}</span>
+          </div>
+        )}
+        {locationError && isNearMe && (
+          <div className="bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400 p-4 rounded-2xl mb-8 flex items-center justify-center gap-3 shadow-sm">
+            <span className="font-bold">{locationError}</span>
+          </div>
+        )}
 
         <div className="bg-white dark:bg-stone-900 p-6 rounded-[2.5rem] shadow-xl shadow-stone-200/40 dark:shadow-black/20 border border-stone-100 dark:border-stone-800 mb-12">
           <div className="flex flex-col lg:flex-row gap-6 items-center">

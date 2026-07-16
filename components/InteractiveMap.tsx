@@ -7,6 +7,7 @@ import { Place } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import { MapPin, Navigation, Crosshair, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { usePlaces } from '../contexts/PlacesContext';
 
 // Custom Map Updater Component to handle flyTo when city or places change
 const MapUpdater: React.FC<{ places: Place[]; selectedCity: string }> = ({ places, selectedCity }) => {
@@ -80,10 +81,12 @@ const UserLocationMarker: React.FC<{
   const map = useMap();
 
   useEffect(() => {
-    if (triggerLocate > 0) {
+    if (userLocation) {
+      map.flyTo(userLocation, 12, { duration: 1.5 });
+    } else if (triggerLocate > 0) {
       map.locate({ setView: false, enableHighAccuracy: true });
     }
-  }, [triggerLocate, map]);
+  }, [triggerLocate, map, userLocation]);
 
   useEffect(() => {
     const onFound = (e: L.LocationEvent) => {
@@ -120,36 +123,26 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
   const { t, language, dir } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
   
-  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const { userLocation: globalLocation, requestLocation, isRequestingLocation } = usePlaces();
+  const [localLocation, setLocalLocation] = useState<[number, number] | null>(null);
   const [triggerLocate, setTriggerLocate] = useState(0);
-  const [isLocating, setIsLocating] = useState(false);
+
+  const activeLocation = globalLocation ? [globalLocation.latitude, globalLocation.longitude] as [number, number] : localLocation;
 
   const handleLocateClick = async () => {
-    setIsLocating(true);
-    
-    try {
-      // First, request native permissions via Capacitor
-      const permission = await Geolocation.requestPermissions();
-      if (permission.location !== 'granted') {
-        throw new Error('Permission denied');
-      }
-      
-      // If native permission is granted, we trigger Leaflet's HTML5 geolocation
-      setTriggerLocate(prev => prev + 1);
-    } catch (e) {
-      setIsLocating(false);
-      alert(language === 'tr' ? 'GPS izni reddedildi. Lütfen cihaz ayarlarından uygulamaya konum izni verin.' : language === 'ar' ? 'تم رفض إذن GPS. يرجى منح إذن الموقع للتطبيق من إعدادات الجهاز.' : 'GPS permission denied. Please grant location permission to the app from device settings.');
-    }
+    requestLocation();
+    setTriggerLocate(prev => prev + 1);
   };
 
   const handleLocationFound = (lat: number, lng: number) => {
-    setUserLocation([lat, lng]);
-    setIsLocating(false);
+    setLocalLocation([lat, lng]);
   };
 
   const handleLocationError = () => {
-    setIsLocating(false);
-    alert(language === 'tr' ? 'Konumunuz bulunamadı. Lütfen GPS izinlerinizi kontrol edin.' : language === 'ar' ? 'تعذر العثور على موقعك. يرجى التحقق من أذونات GPS.' : 'Could not find your location. Please check GPS permissions.');
+    // Only alert if global location also failed
+    if (!globalLocation) {
+      alert(language === 'tr' ? 'Konumunuz bulunamadı. Lütfen GPS izinlerinizi kontrol edin.' : language === 'ar' ? 'تعذر العثور على موقعك. يرجى التحقق من أذونات GPS.' : 'Could not find your location. Please check GPS permissions.');
+    }
   };
 
   useEffect(() => {
@@ -226,7 +219,7 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
         })}
         
         <UserLocationMarker 
-          userLocation={userLocation} 
+          userLocation={activeLocation} 
           triggerLocate={triggerLocate} 
           onLocationFound={handleLocationFound} 
           onError={handleLocationError} 
@@ -237,14 +230,14 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({ places, selectedCity })
       <div className={`absolute bottom-6 ${dir === 'rtl' ? 'left-6' : 'right-6'} z-[400]`}>
         <button
           onClick={handleLocateClick}
-          disabled={isLocating}
+          disabled={isRequestingLocation}
           className="bg-white dark:bg-stone-800 text-stone-900 dark:text-white p-4 rounded-full shadow-2xl hover:bg-stone-50 dark:hover:bg-stone-700 transition-all focus:outline-none border border-stone-200 dark:border-stone-700 group"
           title="Find My Location"
         >
-          {isLocating ? (
+          {isRequestingLocation ? (
             <Loader2 size={24} className="animate-spin text-blue-500" />
           ) : (
-            <Crosshair size={24} className={`${userLocation ? 'text-blue-500' : 'text-stone-500 dark:text-stone-400'} group-hover:scale-110 transition-transform`} />
+            <Crosshair size={24} className={`${activeLocation ? 'text-blue-500' : 'text-stone-500 dark:text-stone-400'} group-hover:scale-110 transition-transform`} />
           )}
         </button>
       </div>
