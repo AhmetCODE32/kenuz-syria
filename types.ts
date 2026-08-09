@@ -61,6 +61,9 @@ export interface PlaceDetails extends Place {
   ticketPrice?: string;
   nearby?: string[];
   localFood?: string[];
+  culturalSignificance?: string;
+  legendOrSecret?: string;
+  localFoodDescription?: string;
   translations: {
     [langCode: string]: {
       name: string;

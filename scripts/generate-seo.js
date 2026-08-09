@@ -95,7 +95,7 @@ async function run() {
     
     // Replace meta tags in HTML
     // We are looking for <title> and Open Graph tags. Since Vite default doesn't have all OG tags, we'll inject them before </head>
-    const title = `${item.name} | Kenuz Syria`;
+    const title = `${item.name} | كنوز سوريا - Kenuz Syria`;
     const fullImageUrl = item.imageUrl.startsWith('http') ? item.imageUrl : `https://kenuzsyria.com${item.imageUrl}`;
     
     const metaTags = `

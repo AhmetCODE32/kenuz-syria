@@ -141,7 +141,6 @@ const AndroidBottomNav: React.FC = () => {
               </p>
             </div>
           </Link>
-          
         </div>
       )}
 

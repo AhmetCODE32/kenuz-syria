@@ -6,6 +6,7 @@ interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
+  actualTheme: 'dark' | 'light';
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -19,6 +20,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return 'dark'; // default to dark
   });
 
+  const [actualTheme, setActualTheme] = useState<'dark' | 'light'>('dark');
+
   useEffect(() => {
     localStorage.setItem('kenuz_theme', theme);
     
@@ -26,15 +29,32 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const root = window.document.documentElement;
       root.classList.remove('light', 'dark');
       
+      let resolvedTheme: 'dark' | 'light' = 'dark';
       if (currentTheme === 'system') {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        root.classList.add(systemTheme);
+        resolvedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } else {
-        root.classList.add(currentTheme);
+        resolvedTheme = currentTheme;
       }
+      
+      root.classList.add(resolvedTheme);
+      setActualTheme(resolvedTheme);
     };
 
     applyTheme(theme);
+
+    // If set to system, listen to media query changes
+    if (theme === 'system') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const handler = (e: MediaQueryListEvent) => {
+        const root = window.document.documentElement;
+        root.classList.remove('light', 'dark');
+        const nextTheme = e.matches ? 'dark' : 'light';
+        root.classList.add(nextTheme);
+        setActualTheme(nextTheme);
+      };
+      mediaQuery.addEventListener('change', handler);
+      return () => mediaQuery.removeEventListener('change', handler);
+    }
   }, [theme]);
 
   const toggleTheme = () => {
@@ -48,7 +68,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, actualTheme }}>
       {children}
     </ThemeContext.Provider>
   );

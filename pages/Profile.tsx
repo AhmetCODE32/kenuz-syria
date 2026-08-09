@@ -307,7 +307,7 @@ const Profile: React.FC = () => {
                               </div>
                               <div>
                                  <p className="text-[10px] font-black uppercase text-stone-400 tracking-widest">{language === 'ar' ? 'إنجازات' : (language === 'tr' ? 'Başarımlar' : 'Achievements')}</p>
-                                 <h3 className="text-2xl font-black text-amber-600 dark:text-amber-400">{language === 'ar' ? 'شاراتي' : (language === 'tr' ? 'Rozetlerim' : 'My Badges')}</h3>
+                                 <h3 className="text-2xl font-black text-amber-600 dark:text-amber-400">{language === 'ar' ? 'شاراتي' : (language === 'tr' ? 'Şereflerim' : 'My Badges')}</h3>
                               </div>
                            </div>
 
