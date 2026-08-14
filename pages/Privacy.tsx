@@ -8,7 +8,8 @@ import { useLanguage } from '../contexts/LanguageContext';
 const Privacy: React.FC = () => {
     const { t, language, dir } = useLanguage();
 
-    const formattedDate = new Date().toLocaleDateString(language === 'ar' ? 'ar-SY' : 'en-GB');
+    // Stable privacy policy update date (No manual maintenance required)
+    const formattedDate = '01/07/2026';
 
     return (
         <motion.div
