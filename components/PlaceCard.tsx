@@ -82,10 +82,6 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
           alt={displayName}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = 'https://raw.githubusercontent.com/AhmetCODE32/kenuz-syria-images/main/p1.jpg';
-            setImageLoaded(true);
-          }}
           className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
         />
         <div className={`absolute top-3 md:top-4 ${dir === 'rtl' ? 'right-3 md:right-4' : 'left-3 md:left-4'} z-10`}>
