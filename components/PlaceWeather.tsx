@@ -94,9 +94,16 @@ const PlaceWeather: React.FC<PlaceWeatherProps> = ({ locationName, variant = 'pi
 
     const fetchWeather = async () => {
       try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current_weather=true`);
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m`);
         const data = await res.json();
-        if (data.current_weather) {
+        if (data.current) {
+          setWeather({
+            temp: Math.round(data.current.temperature_2m),
+            code: data.current.weather_code,
+            isDay: data.current.is_day,
+            wind: Math.round(data.current.wind_speed_10m)
+          });
+        } else if (data.current_weather) {
           setWeather({
             temp: Math.round(data.current_weather.temperature),
             code: data.current_weather.weathercode,

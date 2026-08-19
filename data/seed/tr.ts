@@ -32,7 +32,7 @@ export const trSeedData: Record<string, any> = {
   p4: {
     name: "Buzuriye Hanı",
     fullDescription: "Buzuriye Hanı (Baharatçılar Hanı), Şam'ın en estetik ve en huzurlu yapılarından biridir. Çarşının gürültüsünden içeri adım attığınızda, devasa kubbelerin altındaki serinlik sizi anında sakinleştirir. Bu han, İpek Yolu'nun Şam'daki en önemli duraklarından biriydi.",
-    history: "1744 yılında Şam'ın ünlü valisi Esad Paşa el-Azem tarafından yaptırılmıştır. Vali, bu hanı Şam'ın ticaretini canlandırmak ve tüccarlara güvenli bir liman sağlamak amacıyla inşa ettirmiştir.",
+    history: "1744 yılında Şam'ın ünlü valisi Azem Paşa tarafından yaptırılmıştır. Vali, bu hanı Şam'ın ticaretini canlandırmak ve tüccarlara güvenli bir liman sağlamak amacıyla inşa ettirmiştir.",
     architecture: "Mimari olarak 'Ablaq' tekniğinin (siyah bazalt ve beyaz kireçtaşı dizimi) en zarif örneklerinden biridir. Hanın ortasındaki geniş avluyu örten iki devasa kubbe, mimarlık tarihinde o dönem için devrim niteliğindedir.",
     culturalSignificance: "Buzuriye Hanı, Şam'ın ekonomik tarihinin yaşayan bir parçasıdır. Geleneksel ticaret kültürünün ve 'Esnaf' ahlakının hala devam ettiği bir yerdir.",
     legendOrSecret: "Hanın avlusundaki serinliğin sırrı, sadece taşların kalınlığında değil, aynı zamanda yer altından geçen su kanallarındadır.",
@@ -42,10 +42,10 @@ export const trSeedData: Record<string, any> = {
   p5: {
     name: "Azem Sarayı",
     fullDescription: "Azem Sarayı, Şam'ın eski şehir surları içindeki en zarif, en huzurlu ve en lüks sivil mimarlık örneğidir. Şehrin dar sokaklarından geçip sarayın kapısından içeri girdiğinizde, sanki bir cennet bahçesine adım atmış gibi hissedersiniz.",
-    history: "1749-1752 yılları arasında Şam Valisi Esad Paşa el-Azem tarafından yaptırılmıştır. Sarayın inşasında 800'den fazla usta çalışmış ve Şam'ın en iyi malzemeleri kullanılmıştır. 1925 yılındaki Suriye isyanı sırasında Fransız bombardımanında büyük hasar görmüş, ancak daha sonra büyük bir titizlikle restore edilerek eski görkemine kavuşturulmuştur.",
+    history: "1749-1752 yılları arasında Şam Valisi Azem Paşa tarafından yaptırılmıştır. Sarayın inşasında 800'den fazla usta çalışmış ve Şam'ın en iyi malzemeleri kullanılmıştır. 1925 yılındaki Suriye isyanı sırasında Fransız bombardımanında büyük hasar görmüş, ancak daha sonra büyük bir titizlikle restore edilerek eski görkemine kavuşturulmuştur.",
     architecture: "Klasik bir Şam Evi (Bait Shami) planının en büyük ölçekli uygulamasıdır. Saray iki ana bölüme ayrılır: Aile hayatının geçtiği 'Harem' ve misafirlerin ağırlandığı 'Selamlık'. Yapının dış cephesi sadeyken, iç avluya bakan kısımlar siyah, beyaz ve sarı taşlarla yapılmış 'Ablaq' süslemeleriyle doludur.",
     culturalSignificance: "Azem Sarayı, Suriye'nin aristokratik tarihini ve geleneksel el sanatlarını temsil eden en önemli kültür merkezidir. Suriye mirasının korunması ve tanıtılması açısından paha biçilemez bir değerdedir.",
-    legendOrSecret: "Efsaneye göre, Vali Esad Paşa sarayı o kadar kısa sürede bitirtmek istemiştir ki, Şam'daki diğer tüm inşaatları durdurmuş ve en iyi ustaları buraya zorunlu olarak çağırmıştır.",
+    legendOrSecret: "Efsaneye göre, Vali Azem Paşa sarayı o kadar kısa sürede bitirtmek istemiştir ki, Şam'daki diğer tüm inşaatları durdurmuş ve en iyi ustaları buraya zorunlu olarak çağırmıştır.",
     tips: ["Avluya oturup fıskiye sesini dinleyin", "Tavan süslemelerini görmek için başınızı yukarı kaldırmayı unutmayın"],
     localFoodDescription: "Saray yakınındaki kafelerde meşhur Şam 'Fatteh'sini ve doğu tatlılarını deneyebilirsiniz."
   },
@@ -1239,17 +1239,17 @@ export const trSeedData: Record<string, any> = {
   },
   p108: {
     name: "Caber Kalesi (Qal'at Ja'bar)",
-    fullDescription: "Kuzey Suriye'de çarpıcı bir İslami kale olan Caber Kalesi, Esad Gölü'nün mavi sularından yüzen bir serap gibi dramatik bir şekilde yükseliyor. Başlangıçta Fırat'a bakan bir tepenin üzerinde yer alan bir kale olan Tabka Barajı'nın 1970'lerde inşa edilmesi, çevredeki vadiyi sular altında bırakarak tepeyi bir adaya dönüştürdü. Tamamen pişmiş tuğladan inşa edilen kalenin yüksek minaresi ve heybetli duvarları, Zengi ve Eyyubi dönemlerinin mimari dehasını yansıtıyor.",
+    fullDescription: "Kuzey Suriye'de çarpıcı bir İslami kale olan Caber Kalesi, Fırat Gölü'nün mavi sularından yüzen bir serap gibi dramatik bir şekilde yükseliyor. Başlangıçta Fırat'a bakan bir tepenin üzerinde yer alan bir kale olan Tabka Barajı'nın 1970'lerde inşa edilmesi, çevredeki vadiyi sular altında bırakarak tepeyi bir adaya dönüştürdü. Tamamen pişmiş tuğladan inşa edilen kalenin yüksek minaresi ve heybetli duvarları, Zengi ve Eyyubi dönemlerinin mimari dehasını yansıtıyor.",
     history: "Kalenin kökenleri İslam öncesi dönemlere dayanır, ancak Haçlı Seferleri sırasında büyük bir stratejik önem kazandı. 1168'de Selçuklu lideri Nureddin Zengi tarafından fethedilmesiyle ünlüdür. Tarihsel olarak, daha sonra taşınan Süleyman Şah'ın (Osmanlı İmparatorluğu'nun kurucusunun büyükbabası) türbesine de ev sahipliği yapmıştır. Kale, Fırat ticaret yollarının aşılmaz bir koruyucusu olarak duruyordu.",
     architecture: "Batı Suriye'nin taş kalelerinden farklı olarak, Caber Kalesi Mezopotamya mimarisinin bir özelliği olan kerpiç ve pişmiş tuğladan inşa edilmiştir. 35 kulesi, derin bir kuru hendeği (şimdi göl suyuyla dolu) ve merkezinde tamamen sağlam kalan, güzel Kufi tuğla yazıtlarla süslenmiş yüksek silindirik bir tuğla minaresi vardır.",
     culturalSignificance: "Kale, Arap-İslam askeri mimarisinin bir şaheseridir. Bugün, benzersiz ada konumu, onu Suriye'deki en pitoresk simge yapılardan biri yapıyor, dayanıklılığı ve insan mühendisliği ile doğanın uyumlu, tesadüfi de olsa karışımını simgeliyor.",
     legendOrSecret: "Yerel efsaneler, gizli bir su altı tünelinin bir zamanlar kalenin en derin mahzenlerini Fırat'ın karşı kıyısına bağladığını ve böylece savunanların uzun kuşatmalar sırasında erzak sağlamasına olanak tanıdığını öne sürüyor.",
     tips: [
       "Devasa tuğla duvarlarını sudan takdir etmek için kalenin etrafında tekne turuna çıkın",
-      "Esad Gölü'nün 360 derecelik manzarası için merkezi minarenin tabanına tırmanın",
+      "Fırat Gölü'nün 360 derecelik manzarası için merkezi minarenin tabanına tırmanın",
       "Batan güneşin tuğla duvarları ateşli bir turuncuya çevirdiği öğleden sonra geç saatlerde ziyaret edin"
     ],
-    localFoodDescription: "Yakındaki Rakka şehri, eşsiz Bedevi tarzı yemekleri ve doğrudan Esad Gölü'nden yakalanan taze göl balıklarıyla bilinir."
+    localFoodDescription: "Yakındaki Rakka şehri, eşsiz Bedevi tarzı yemekleri ve doğrudan Fırat Gölü'nden yakalanan taze göl balıklarıyla bilinir."
   },
   p109: {
     name: "Resafa",

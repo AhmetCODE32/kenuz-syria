@@ -27,7 +27,7 @@ export const seedPlacesToFirebase = async (data: any[]) => {
       await setDoc(docRef, {
         ...item,
         updatedAt: new Date().toISOString()
-      }, { merge: true });
+      });
       console.log(`Seeded: ${item.id}`);
     } catch (error) {
       console.error(`Error seeding ${item.id}:`, error);

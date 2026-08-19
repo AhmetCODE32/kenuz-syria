@@ -96,7 +96,7 @@ const Home: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`flex flex-col min-h-screen relative bg-gradient-to-br from-[#120d0a] via-[#09120e] to-[#050b10] text-white ${language === 'ar' ? "font-['Cairo']" : ""}`}
+      className={`flex flex-col min-h-screen relative bg-stone-100 dark:bg-gradient-to-br dark:from-[#120d0a] dark:via-[#09120e] dark:to-[#050b10] text-stone-900 dark:text-white transition-colors duration-300 ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
       <Helmet>
@@ -106,7 +106,7 @@ const Home: React.FC = () => {
 
       {/* Global Constellation Network Background (Fixed) - Mobilde gizlendi */}
       <motion.div 
-        className="fixed inset-0 z-0 opacity-60 pointer-events-none hidden md:block"
+        className="fixed inset-0 z-0 opacity-20 dark:opacity-60 pointer-events-none hidden md:block"
         style={{ y: backgroundY, willChange: 'transform' }}
       >
         <svg className="absolute w-full h-[200%]" xmlns="http://www.w3.org/2000/svg">
@@ -256,12 +256,12 @@ const Home: React.FC = () => {
               { icon: Languages, label: language === 'ar' ? 'لغات متوفرة' : 'Languages', value: '3', color: 'text-orange-400', glow: 'shadow-[0_0_30px_rgba(251,146,60,0.2)]', bg: 'bg-orange-500/10' },
               { icon: Users, label: language === 'ar' ? 'زوار سنويًا' : 'Virtual Explorers', value: '50K+', color: 'text-purple-400', glow: 'shadow-[0_0_30px_rgba(192,132,252,0.2)]', bg: 'bg-purple-500/10' }
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col items-center justify-center text-center group bg-stone-900/30 backdrop-blur-xl border border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 hover:bg-stone-800/40">
+              <div key={i} className="flex flex-col items-center justify-center text-center group bg-white/70 dark:bg-stone-900/30 backdrop-blur-xl border border-stone-200/80 dark:border-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-all duration-300 hover:bg-white dark:hover:bg-stone-800/40 shadow-sm dark:shadow-none">
                 <div className={`mb-6 w-16 h-16 rounded-2xl ${stat.bg} flex items-center justify-center ${stat.glow} group-hover:scale-110 transition-transform duration-300`}>
                   <stat.icon size={32} className={stat.color} />
                 </div>
-                <p className="text-4xl md:text-5xl font-black text-white mb-2 tracking-tighter drop-shadow-lg">{stat.value}</p>
-                <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-slate-400 group-hover:text-white transition-colors">{stat.label}</p>
+                <p className="text-4xl md:text-5xl font-black text-stone-900 dark:text-white mb-2 tracking-tighter drop-shadow-lg">{stat.value}</p>
+                <p className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-stone-500 dark:text-slate-400 group-hover:text-stone-900 dark:group-hover:text-white transition-colors">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -525,9 +525,9 @@ const Home: React.FC = () => {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-          <div className="bg-stone-900/40 backdrop-blur-2xl border border-white/5 rounded-[3rem] p-12 md:p-24 shadow-2xl relative overflow-hidden">
+          <div className="bg-white/80 dark:bg-stone-900/40 backdrop-blur-2xl border border-stone-200 dark:border-white/5 rounded-[3rem] p-12 md:p-24 shadow-xl dark:shadow-2xl relative overflow-hidden">
             {/* Inner Glow for the Glass Card */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-gradient-to-b from-emerald-500/5 dark:from-white/5 to-transparent pointer-events-none" />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -538,10 +538,10 @@ const Home: React.FC = () => {
               <Play size={40} className="text-white fill-current ml-2" />
             </motion.div>
 
-            <h2 className="text-5xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tighter">
+            <h2 className="text-5xl md:text-8xl font-black text-stone-900 dark:text-white mb-8 leading-[0.9] tracking-tighter">
               {language === 'ar' ? <>تحدث مع <span className="text-gradient-emerald">التاريخ.</span></> : language === 'tr' ? <>Tarihle <span className="text-gradient-emerald">Konuşun.</span></> : <>Talk to <span className="text-gradient-emerald">History.</span></>}
             </h2>
-            <p className="text-slate-300 text-xl md:text-2xl mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
+            <p className="text-stone-600 dark:text-slate-300 text-xl md:text-2xl mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
               {t.chat_desc}
             </p>
 

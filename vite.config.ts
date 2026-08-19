@@ -12,6 +12,22 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       headers: {
         'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
+      },
+      watch: {
+        ignored: ['**/node_modules/**', '**/dist/**', '**/android/**']
+      }
+    },
+    build: {
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+            'vendor-icons': ['lucide-react'],
+            'vendor-leaflet': ['leaflet', 'react-leaflet']
+          }
+        }
       }
     },
     plugins: [

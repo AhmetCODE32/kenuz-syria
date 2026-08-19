@@ -305,13 +305,13 @@ const ERAS: Era[] = [
         titleTr: 'Azam Sarayı\'nın İnşası',
         descAr: 'شيد والي دمشق أسعد باشا العظم تحفة في العمارة الدمشقية المتطورة بنظام الأبلق والبحيرات والنباتات العطرية.',
         descEn: 'As\'ad Pasha constructed the Azem Palace, a supreme example of Damascene architecture featuring ablaq stone styling.',
-        descTr: 'Şam valisi Esad Paşa el-Azam tarafından geleneksel avlulu ablak taş mimarisiyle ünlü sarayın yapılması.'
+        descTr: 'Şam valisi Azem Paşa el-Azam tarafından geleneksel avlulu ablak taş mimarisiyle ünlü sarayın yapılması.'
       },
       {
         year: '1752 AD',
-        titleAr: 'تأسيس خان أسعد باشا',
-        titleEn: 'Inauguration of Khan Asad Pasha',
-        titleTr: 'Esad Paşa Hanı\'nın Açılışı',
+        titleAr: 'تأسيس خان العظم (البزورية)',
+        titleEn: 'Inauguration of Khan al-Azem',
+        titleTr: 'Azem Paşa Hanı\'nın Açılışı',
         descAr: 'بناء أكبر خان تجاري أثري في الشرق الأوسط يتميز بقبابه التسعة والرخام الأبيض والأسود الجذاب.',
         descEn: 'Opening of the largest commercial khan in the Levant, famous for its nine domes and black-and-white stripes.',
         descTr: 'Dokuz kubbesi ve özgün mimarisiyle Şam\'ın en büyük tarihi kervansarayının ticarete kazandırılması.'
@@ -370,9 +370,9 @@ const ERAS: Era[] = [
       },
       {
         year: '1983 AD',
-        titleAr: 'تأسيس مكتبة الأسد الوطنية',
-        titleEn: 'Founding of Al-Assad National Library',
-        titleTr: 'Esad Milli Kütüphanesi\'nin Kuruluşu',
+        titleAr: 'تأسيس المكتبة الوطنية بدمشق',
+        titleEn: 'Founding of the National Library of Damascus',
+        titleTr: 'Şam Milli Kütüphanesi\'nin Kuruluşu',
         descAr: 'افتتاح كبرى المكتبات الوطنية بدمشق لتكون حامية وراعية للتراث الثقافي والمخطوطات السورية القديمة.',
         descEn: 'Opening of the largest national library in Damascus to serve as the custodian of ancient manuscripts.',
         descTr: 'Şam\'da, antik el yazmalarının koruyucusu olarak hizmet verecek en büyük milli kütüphanenin açılışı.'
@@ -694,7 +694,7 @@ const TimeMachine: React.FC = () => {
   };
 
   return (
-    <div className={`relative min-h-screen bg-[#07080b] text-white overflow-hidden select-none pb-36 ${language === 'ar' ? "font-['Cairo']" : "font-['Outfit',sans-serif]"}`} dir={dir}>
+    <div className={`relative min-h-screen bg-stone-100 dark:bg-[#07080b] text-stone-900 dark:text-white overflow-hidden select-none pb-36 transition-colors duration-300 ${language === 'ar' ? "font-['Cairo']" : "font-['Outfit',sans-serif]"}`} dir={dir}>
       <Helmet>
         <title>{language === 'tr' ? 'Tarih Zaman Makinesi' : language === 'ar' ? 'آلة الزمن التاريخية' : 'Historical Time Machine'} | Kenuz Syria</title>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
@@ -713,15 +713,15 @@ const TimeMachine: React.FC = () => {
             style={{ backgroundImage: `url('${activeEra.image}')` }}
           >
             {/* Dark glassmorphic layer */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#07080b]/90 via-[#07080b]/50 to-[#07080b]" />
-            <div className="absolute inset-0 bg-radial-gradient from-transparent to-[#07080b]/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-stone-100/90 via-stone-100/60 to-stone-100 dark:from-[#07080b]/90 dark:via-[#07080b]/50 dark:to-[#07080b]" />
+            <div className="absolute inset-0 bg-radial-gradient from-transparent to-stone-100/90 dark:to-[#07080b]/90" />
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* ── TOP HUD NAVIGATION ── */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.06] pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200 dark:border-white/[0.06] pb-6">
           <motion.div
             key={`title-${activeEra.id}`}
             initial={{ opacity: 0, x: isRtl ? 30 : -30 }}
@@ -729,30 +729,30 @@ const TimeMachine: React.FC = () => {
             className="space-y-2 max-w-2xl text-left"
             dir={isRtl ? 'rtl' : 'ltr'}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <Clock size={12} className="text-amber-500 animate-spin" style={{ animationDuration: '6s' }} />
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-300">{activeEra.date}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 backdrop-blur-md">
+              <Clock size={12} className="text-amber-600 dark:text-amber-500 animate-spin" style={{ animationDuration: '6s' }} />
+              <span className="text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">{activeEra.date}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white uppercase drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-black tracking-tight text-stone-900 dark:text-white uppercase drop-shadow-sm">
               {getTranslation(activeEra, 'name')}
             </h1>
-            <p className="text-sm md:text-base text-white/60 leading-relaxed font-light font-sans">
+            <p className="text-sm md:text-base text-stone-600 dark:text-white/60 leading-relaxed font-light font-sans">
               {getTranslation(activeEra, 'desc')}
             </p>
           </motion.div>
 
           {/* Tab selectors */}
-          <div className="flex bg-stone-900/60 border border-white/[0.08] backdrop-blur-xl rounded-2xl p-1 shrink-0 self-start md:self-end">
+          <div className="flex bg-white/70 dark:bg-stone-900/60 border border-stone-200 dark:border-white/[0.08] backdrop-blur-xl rounded-2xl p-1 shrink-0 self-start md:self-end">
             <button
               onClick={() => setActiveTab('landmarks')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'landmarks' ? 'bg-white/10 text-white shadow-md' : 'text-white/40 hover:text-white/70'}`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'landmarks' ? 'bg-emerald-600 text-white shadow-md' : 'text-stone-500 dark:text-white/40 hover:text-stone-900 dark:hover:text-white/70'}`}
             >
               <Landmark size={14} />
               <span>{language === 'tr' ? 'Mekanlar' : language === 'ar' ? 'المعالم الأثرية' : 'Landmarks'}</span>
             </button>
             <button
               onClick={() => setActiveTab('cities')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'cities' ? 'bg-white/10 text-white shadow-md' : 'text-white/40 hover:text-white/70'}`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${activeTab === 'cities' ? 'bg-emerald-600 text-white shadow-md' : 'text-stone-500 dark:text-white/40 hover:text-stone-900 dark:hover:text-white/70'}`}
             >
               <MapPin size={14} />
               <span>{language === 'tr' ? 'Şehirler' : language === 'ar' ? 'المدن التاريخية' : 'Historical Cities'}</span>
@@ -768,7 +768,7 @@ const TimeMachine: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             {/* Landmarks Grid */}
             <div className="md:col-span-2 space-y-6">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/30 block">
+              <span className="text-[10px] font-black uppercase tracking-widest text-stone-500 dark:text-white/30 block">
                 {language === 'tr' ? 'Dönemin Öne Çıkan Mirasları' : language === 'ar' ? 'المعالم الأثرية البارزة' : 'Prominent Heritage Sites'}
               </span>
               <motion.div 
@@ -785,7 +785,7 @@ const TimeMachine: React.FC = () => {
                 ))}
 
                 {eraPlaces.length === 0 && (
-                  <div className="col-span-full bg-white/[0.02] border border-white/[0.04] rounded-3xl p-12 text-center text-white/40 text-xs">
+                  <div className="col-span-full bg-white/50 dark:bg-white/[0.02] border border-stone-200 dark:border-white/[0.04] rounded-3xl p-12 text-center text-stone-500 dark:text-white/40 text-xs">
                     {language === 'tr' ? 'Bu döneme ait tarihi yer kaydı bulunmuyor.' : language === 'ar' ? 'لم يتم العثور على معالم لهذا العصر.' : 'No landmarks found for this era.'}
                   </div>
                 )}
@@ -794,7 +794,7 @@ const TimeMachine: React.FC = () => {
 
             {/* Milestones Sidebar */}
             <div className="space-y-6">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/30 block">
+              <span className="text-[10px] font-black uppercase tracking-widest text-stone-500 dark:text-white/30 block">
                 {language === 'tr' ? 'Dönemin Büyük Milatları' : language === 'ar' ? 'محطات تاريخية مفصلية' : 'Key Historical Milestones'}
               </span>
               <div className="space-y-4">
@@ -803,15 +803,15 @@ const TimeMachine: React.FC = () => {
                     key={idx}
                     onClick={() => setSelectedMilestone(milestone)}
                     whileHover={{ scale: 1.02 }}
-                    className="p-5 bg-stone-900/40 border border-white/[0.06] backdrop-blur-md rounded-3xl cursor-pointer hover:border-white/20 transition-all flex items-start gap-4 text-left"
+                    className="p-5 bg-white/70 dark:bg-stone-900/40 border border-stone-200 dark:border-white/[0.06] backdrop-blur-md rounded-3xl cursor-pointer hover:border-amber-500/50 dark:hover:border-white/20 transition-all flex items-start gap-4 text-left shadow-sm dark:shadow-none"
                     dir={isRtl ? 'rtl' : 'ltr'}
                   >
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-amber-400 font-black text-xs shrink-0 border border-white/10">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500/10 dark:bg-white/5 flex items-center justify-center text-amber-600 dark:text-amber-400 font-black text-xs shrink-0 border border-amber-500/20 dark:border-white/10">
                       {milestone.year.split(' ')[0]}
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-sm font-black text-white line-clamp-1">{getTranslation(milestone, 'title')}</h3>
-                      <p className="text-[11px] text-white/40 line-clamp-2 leading-relaxed">{getTranslation(milestone, 'desc')}</p>
+                      <h3 className="text-sm font-black text-stone-900 dark:text-white line-clamp-1">{getTranslation(milestone, 'title')}</h3>
+                      <p className="text-[11px] text-stone-600 dark:text-white/40 line-clamp-2 leading-relaxed">{getTranslation(milestone, 'desc')}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -823,7 +823,7 @@ const TimeMachine: React.FC = () => {
         {/* Tab 2: Cities */}
         {activeTab === 'cities' && (
           <div className="space-y-6">
-            <span className="text-[10px] font-black uppercase tracking-widest text-white/30 block">
+            <span className="text-[10px] font-black uppercase tracking-widest text-stone-500 dark:text-white/30 block">
               {language === 'tr' ? 'Bu Dönem Aktif Olan Kadim Şehirler' : language === 'ar' ? 'المدن القديمة النشطة في هذا العصر' : 'Active Ancient Cities in this Era'}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -834,30 +834,30 @@ const TimeMachine: React.FC = () => {
                     key={city.id}
                     onClick={() => setSelectedCityHistory(city)}
                     whileHover={{ scale: 1.03 }}
-                    className="group bg-stone-900/40 border border-white/[0.06] backdrop-blur-md rounded-[2.5rem] overflow-hidden cursor-pointer hover:border-white/20 transition-all flex flex-col h-80 text-left"
+                    className="group bg-white/70 dark:bg-stone-900/40 border border-stone-200 dark:border-white/[0.06] backdrop-blur-md rounded-[2.5rem] overflow-hidden cursor-pointer hover:border-amber-500/50 dark:hover:border-white/20 transition-all flex flex-col h-80 text-left shadow-sm dark:shadow-none"
                     dir={isRtl ? 'rtl' : 'ltr'}
                   >
                     {/* City image wrapper */}
                     <div className="h-44 relative overflow-hidden">
                       <img src={city.image} alt={city.nameEn} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-stone-900 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white/90 dark:from-stone-900 to-transparent" />
                       {/* Floating pin */}
-                      <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-stone-950/60 border border-white/10 backdrop-blur-md flex items-center gap-1">
-                        <MapPin size={10} className="text-amber-500" />
-                        <span className="text-[8px] font-black uppercase text-white/80 tracking-widest">{city.id}</span>
+                      <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/80 dark:bg-stone-950/60 border border-stone-200 dark:border-white/10 backdrop-blur-md flex items-center gap-1">
+                        <MapPin size={10} className="text-amber-600 dark:text-amber-500" />
+                        <span className="text-[8px] font-black uppercase text-stone-800 dark:text-white/80 tracking-widest">{city.id}</span>
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="p-5 flex-1 flex flex-col justify-between">
                       <div>
-                        <h3 className="text-lg font-black text-white">{getTranslation(city, 'name')}</h3>
-                        <p className="text-[11px] text-white/40 line-clamp-3 leading-relaxed mt-1.5 font-sans">
+                        <h3 className="text-lg font-black text-stone-900 dark:text-white">{getTranslation(city, 'name')}</h3>
+                        <p className="text-[11px] text-stone-600 dark:text-white/40 line-clamp-3 leading-relaxed mt-1.5 font-sans">
                           {eraDetail ? getTranslation(eraDetail, 'desc') : ''}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1 text-[9px] font-black text-amber-500 uppercase tracking-widest mt-3">
+                      <div className="flex items-center gap-1 text-[9px] font-black text-amber-600 dark:text-amber-500 uppercase tracking-widest mt-3">
                         <span>{language === 'tr' ? 'Detaylı Tarih Portalı' : language === 'ar' ? 'بوابة التاريخ المفصلة' : 'View History Portal'}</span>
                         <Sparkles size={10} />
                       </div>
@@ -1042,8 +1042,8 @@ const TimeMachine: React.FC = () => {
       </AnimatePresence>
 
       {/* ── FLOATING TIME-NAVIGATION DOCK (BOTTOM) ── */}
-      <div className="fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-[#07080b] via-[#07080b]/90 to-transparent pt-12 pb-8 px-6">
-        <div className="max-w-4xl mx-auto bg-stone-900/40 border border-white/[0.06] backdrop-blur-2xl rounded-[2rem] p-5 shadow-2xl relative overflow-hidden">
+      <div className="fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-stone-100 via-stone-100/90 dark:from-[#07080b] dark:via-[#07080b]/90 to-transparent pt-12 pb-8 px-6">
+        <div className="max-w-4xl mx-auto bg-white/80 dark:bg-stone-900/40 border border-stone-200 dark:border-white/[0.06] backdrop-blur-2xl rounded-[2rem] p-5 shadow-2xl relative overflow-hidden">
           
           <motion.div 
             className="absolute -inset-10 opacity-[0.06] rounded-full blur-[40px] pointer-events-none"
@@ -1056,7 +1056,7 @@ const TimeMachine: React.FC = () => {
           <div className="flex items-center justify-between mb-5 relative z-10">
             <button 
               onClick={() => { setActiveEraIndex(prev => (prev === 0 ? ERAS.length - 1 : prev - 1)); setIsPlaying(false); setSelectedMilestone(null); }}
-              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/[0.08] flex items-center justify-center text-white/70 hover:text-white transition-colors"
+              className="w-10 h-10 rounded-full bg-stone-200/60 dark:bg-white/5 hover:bg-stone-300 dark:hover:bg-white/10 border border-stone-300/50 dark:border-white/[0.08] flex items-center justify-center text-stone-700 dark:text-white/70 hover:text-stone-900 dark:hover:text-white transition-colors"
             >
               {isRtl ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
             </button>
@@ -1079,7 +1079,7 @@ const TimeMachine: React.FC = () => {
 
             <button 
               onClick={() => { setActiveEraIndex(prev => (prev === ERAS.length - 1 ? 0 : prev + 1)); setIsPlaying(false); setSelectedMilestone(null); }}
-              className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/[0.08] flex items-center justify-center text-white/70 hover:text-white transition-colors"
+              className="w-10 h-10 rounded-full bg-stone-200/60 dark:bg-white/5 hover:bg-stone-300 dark:hover:bg-white/10 border border-stone-300/50 dark:border-white/[0.08] flex items-center justify-center text-stone-700 dark:text-white/70 hover:text-stone-900 dark:hover:text-white transition-colors"
             >
               {isRtl ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
             </button>

@@ -30,7 +30,7 @@ const showLandmarkDetailsFunction: FunctionDeclaration = {
 };
 
 export const getPlaceDetails = async (placeName: string, lang: 'ar' | 'en' | 'tr' = 'ar'): Promise<any> => {
-  const cacheKey = `place_details_v2_${placeName}_${lang}`;
+  const cacheKey = `place_details_v3_${placeName}_${lang}`;
   const cachedData = localStorage.getItem(cacheKey);
   
   if (cachedData) {

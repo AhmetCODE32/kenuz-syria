@@ -1223,17 +1223,17 @@ export const enSeedData: Record<string, any> = {
   },
   p108: {
     name: "Qal'at Ja'bar (Ja'bar Castle)",
-    fullDescription: "Rising dramatically from the blue waters of Lake Assad like a floating mirage, Qal'at Ja'bar is a visually stunning Islamic castle in northern Syria. Originally a hilltop fortress overlooking the Euphrates, the construction of the Tabqa Dam in the 1970s flooded the surrounding valley, transforming the hill into an island. Built entirely of baked bricks, the castle's towering minaret and imposing walls reflect the architectural genius of the Zengid and Ayyubid eras.",
+    fullDescription: "Rising dramatically from the blue waters of Lake Euphrates like a floating mirage, Qal'at Ja'bar is a visually stunning Islamic castle in northern Syria. Originally a hilltop fortress overlooking the Euphrates, the construction of the Tabqa Dam in the 1970s flooded the surrounding valley, transforming the hill into an island. Built entirely of baked bricks, the castle's towering minaret and imposing walls reflect the architectural genius of the Zengid and Ayyubid eras.",
     history: "The origins of the castle date back to pre-Islamic times, but it gained immense strategic importance during the Crusades. It was famously conquered by the Seljuk leader Nur ad-Din Zengi in 1168. Historically, it also held the tomb of Suleyman Shah (grandfather of the founder of the Ottoman Empire), which was later moved. The fortress stood as an impenetrable guardian of the Euphrates trade routes.",
     architecture: "Unlike the stone castles of western Syria, Qal'at Ja'bar is built from mud-brick and baked brick, characteristic of Mesopotamian architecture. It features 35 towers, a deep dry moat (now filled with lake water), and a soaring cylindrical brick minaret in its center that remains perfectly intact, adorned with beautiful Kufic brick inscriptions.",
     culturalSignificance: "The castle is a masterpiece of Arab-Islamic military architecture. Today, its unique island setting makes it one of the most picturesque landmarks in Syria, symbolizing resilience and the harmonious, though accidental, blending of human engineering and nature.",
     legendOrSecret: "Local lore suggests that a secret underwater tunnel once connected the castle's deepest cellars to the opposite bank of the Euphrates, allowing defenders to resupply during prolonged sieges.",
     tips: [
       "Take a boat ride around the castle to appreciate its massive brick walls from the water",
-      "Climb to the base of the central minaret for a 360-degree view of Lake Assad",
+      "Climb to the base of the central minaret for a 360-degree view of Lake Euphrates",
       "Visit during the late afternoon when the setting sun turns the brick walls a fiery orange"
     ],
-    localFoodDescription: "The nearby town of Raqqa is known for its unique Bedouin-style dishes and fresh lake fish caught directly from Lake Assad."
+    localFoodDescription: "The nearby town of Raqqa is known for its unique Bedouin-style dishes and fresh lake fish caught directly from Lake Euphrates."
   },
   p109: {
     name: "Resafa",
