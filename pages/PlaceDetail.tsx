@@ -222,26 +222,26 @@ const PlaceDetail: React.FC = () => {
               <Sparkles size={16} /> {language === 'tr' ? 'HİKAYEYİ İZLE' : language === 'ar' ? 'شاهد القصة' : 'WATCH STORY'}
             </button>
           </div>
-          <h1 className="text-4xl md:text-[80px] font-black text-stone-900 dark:text-white mb-4 leading-tight tracking-tighter drop-shadow-sm">{place.name}</h1>
+          <h1 className="text-4xl md:text-[80px] font-black text-white mb-4 leading-tight tracking-tighter drop-shadow-xl">{place.name}</h1>
           <div className="flex flex-wrap gap-4 mt-4">
-            <div className="flex items-center text-stone-700 dark:text-stone-200 text-xl font-black bg-white/80 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white dark:border-stone-800 shadow-lg">
+            <div className="flex items-center text-stone-900 dark:text-white text-xl font-black bg-white/90 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg">
               <MapPin size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} text-${cityTheme.primary}`} />
               {displayLocation}
             </div>
             <button
               onClick={handleToggleFavorite}
-              className="flex items-center text-stone-700 dark:text-stone-200 text-xl font-black bg-white/80 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white dark:border-stone-800 shadow-lg hover:scale-105 transition-transform"
+              className="flex items-center text-stone-900 dark:text-white text-xl font-black bg-white/90 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg hover:scale-105 transition-transform"
             >
-              <Heart size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} ${isFavorite ? 'fill-red-500 text-red-500' : 'text-stone-400'}`} />
+              <Heart size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} ${isFavorite ? 'fill-red-500 text-red-500' : 'text-stone-400 dark:text-stone-400'}`} />
               {stats[place.id]?.favoriteCount || 0}
             </button>
             <button
               onClick={() => setIsShareModalOpen(true)}
-              className="flex items-center text-stone-700 dark:text-stone-200 text-xl font-black bg-white/80 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white dark:border-stone-800 shadow-lg hover:scale-105 transition-transform"
+              className="flex items-center text-stone-900 dark:text-white text-xl font-black bg-white/90 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg hover:scale-105 transition-transform"
             >
-              <Share2 size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} text-stone-500 dark:text-stone-400`} />
+              <Share2 size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} text-stone-600 dark:text-stone-400`} />
             </button>
-            <div className="flex items-center bg-white/80 dark:bg-black/60 backdrop-blur-md px-4 rounded-3xl border border-white dark:border-stone-800 shadow-lg hover:scale-105 transition-transform">
+            <div className="flex items-center bg-white/90 dark:bg-black/60 backdrop-blur-md px-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg hover:scale-105 transition-transform">
               <PlaceWeather locationName={place.location} />
             </div>
             <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center text-white text-xl font-black ${cityTheme.button} px-8 py-4 rounded-3xl shadow-lg transition-all`}>
