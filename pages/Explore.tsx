@@ -15,7 +15,7 @@ const ITEMS_PER_PAGE = 12;
 const Explore: React.FC = () => {
   const { t, language, dir } = useLanguage();
   const { userLocation, requestLocation, isRequestingLocation, calculateDistance, locationError } = usePlaces();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const scrollRefCats = React.useRef<HTMLDivElement>(null);
   const scrollRefCities = React.useRef<HTMLDivElement>(null);
 
@@ -27,11 +27,16 @@ const Explore: React.FC = () => {
       ref.current.scrollBy({ left: scrollAmount * finalDirection, behavior: 'smooth' });
     }
   };
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filter, setFilter] = useState<'All' | 'History' | 'Museum' | 'Nature' | 'City' | 'Restaurant'>('All');
-  const [cityFilter, setCityFilter] = useState<string>(CITIES_LIST_KEY);
-  const [currentPage, setCurrentPage] = useState(1);
-
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('search') || '');
+  const [filter, setFilter] = useState<'All' | 'History' | 'Museum' | 'Nature' | 'City' | 'Restaurant'>(() => {
+    const cat = searchParams.get('category');
+    return ['History', 'Museum', 'Nature', 'City', 'Restaurant'].includes(cat || '') ? (cat as any) : 'All';
+  });
+  const [cityFilter, setCityFilter] = useState<string>(() => searchParams.get('city') || CITIES_LIST_KEY);
+  const [currentPage, setCurrentPage] = useState<number>(() => {
+    const p = parseInt(searchParams.get('page') || '1', 10);
+    return isNaN(p) || p < 1 ? 1 : p;
+  });
 
   const cityKeys = Object.keys(t.cities);
 
@@ -39,12 +44,13 @@ const Explore: React.FC = () => {
 
   useEffect(() => {
     const categoryParam = searchParams.get('category');
-    if (categoryParam) {
-      if (['History', 'Museum', 'Nature', 'City', 'Restaurant'].includes(categoryParam)) {
-        setFilter(categoryParam as any);
-      } else {
-        setFilter('All');
-      }
+    if (categoryParam && ['History', 'Museum', 'Nature', 'City', 'Restaurant'].includes(categoryParam)) {
+      setFilter(categoryParam as any);
+    }
+
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    if (!isNaN(pageParam) && pageParam >= 1) {
+      setCurrentPage(pageParam);
     }
     
     if (isNearMe && !userLocation && !isRequestingLocation && !locationError) {
@@ -52,8 +58,20 @@ const Explore: React.FC = () => {
     }
   }, [searchParams, isNearMe, userLocation, isRequestingLocation, locationError, requestLocation]);
 
+  // Update URL params whenever state changes
+  const updateUrlParams = (newFilter: string, newCity: string, newSearch: string, newPage: number) => {
+    const params: Record<string, string> = {};
+    if (newFilter !== 'All') params.category = newFilter;
+    if (newCity !== CITIES_LIST_KEY) params.city = newCity;
+    if (newSearch) params.search = newSearch;
+    if (newPage > 1) params.page = String(newPage);
+    if (isNearMe) params.nearMe = 'true';
+    setSearchParams(params, { replace: true });
+  };
+
   useEffect(() => {
     setCurrentPage(1);
+    updateUrlParams(filter, cityFilter, searchTerm, 1);
   }, [searchTerm, filter, cityFilter]);
 
   const filteredPlaces = placesData.filter(place => {
@@ -101,6 +119,7 @@ const Explore: React.FC = () => {
 
   const goToPage = (page: number) => {
     setCurrentPage(page);
+    updateUrlParams(filter, cityFilter, searchTerm, page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
