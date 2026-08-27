@@ -20,6 +20,18 @@ import { PlacesProvider } from './contexts/PlacesContext';
 import { Loader2 } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
+/** Returns true when the browser viewport is phone-sized (< 768px) */
+const useIsMobileViewport = () => {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+  return isMobile;
+};
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -58,8 +70,11 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
   const { dir } = useLanguage();
   const location = useLocation();
   const isAndroid = Capacitor.getPlatform() === 'android';
+  const isMobileViewport = useIsMobileViewport();
+  // Treat phone-viewport web browsers the same as native Android
+  const isMobileLike = isAndroid || isMobileViewport;
   const isPlaceDetail = location.pathname.startsWith('/place/');
-  const hideNavs = isAndroid && isPlaceDetail;
+  const hideNavs = isMobileLike && isPlaceDetail;
 
   return (
     <>
@@ -68,15 +83,15 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
       {showSplash && <LanguageSplash onSelect={onLanguageSelect} />}
       <div className={`flex flex-col min-h-screen font-sans w-full overflow-x-clip ${showSplash ? 'hidden' : ''}`} dir={dir}>
         <OfflineBanner />
-        {!(isAndroid && location.pathname === '/') && !hideNavs && <Navbar />}
-        <main className={`flex-grow overflow-hidden ${isAndroid && !hideNavs ? 'pb-20' : ''}`}>
+        {!(isMobileLike && location.pathname === '/') && !hideNavs && <Navbar />}
+        <main className={`flex-grow overflow-hidden ${isMobileLike && !hideNavs ? 'pb-[100px]' : ''}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={isAndroid ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
+              initial={isMobileLike ? { opacity: 0, x: dir === 'rtl' ? -20 : 20 } : { opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={isAndroid ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-              transition={{ duration: isAndroid ? 0 : 0.3 }}
+              exit={isMobileLike ? { opacity: 0, x: dir === 'rtl' ? 20 : -20 } : { opacity: 0, x: -20 }}
+              transition={{ duration: 0.22, ease: [0.32, 0, 0.67, 0] }}
             >
               <Suspense fallback={<PageLoader />}>
                 <Routes location={location}>
@@ -109,8 +124,8 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
           </AnimatePresence>
           <CookieConsent />
         </main>
-        {!isAndroid && !hideNavs && <Footer />}
-        {isAndroid && !hideNavs && <AndroidBottomNav />}
+        {!isMobileLike && !hideNavs && <Footer />}
+        {isMobileLike && !hideNavs && <AndroidBottomNav />}
         <DonationButton />
       </div>
     </>
