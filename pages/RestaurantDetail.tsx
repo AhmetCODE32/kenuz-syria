@@ -20,6 +20,7 @@ import Skeleton from '../components/Skeleton';
 import Reviews from '../components/Reviews';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import ShareCardModal from '../components/ShareCardModal';
 
 const RestaurantDetail: React.FC = () => {
@@ -96,15 +97,42 @@ const RestaurantDetail: React.FC = () => {
     ? `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`
     : `https://www.google.com/maps/search/${encodeURIComponent(place.name + ' ' + place.location)}`;
 
+  const restaurantLocation = language === 'ar' ? place.location : language === 'tr' ? place.locationTr : place.locationEn;
+  const restaurantSchema = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": place.name,
+    "image": place.imageUrl,
+    "url": `https://kenuzsyria.com/restaurant/${id}`,
+    "description": place.fullDescription || place.description || `Traditional Syrian Restaurant ${place.name}`,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": restaurantLocation || "Syria",
+      "addressCountry": "SY"
+    },
+    ...(place.rating ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": place.rating,
+        "reviewCount": place.reviewsCount || 1
+      }
+    } : {}),
+    "servesCuisine": "Syrian, Middle Eastern"
+  };
+
   return (
     <div 
       className={`bg-stone-50 dark:bg-stone-950 min-h-screen pb-24 ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
-      <Helmet>
-        <title>{place.name} | {t.nav_restaurants}</title>
-        <meta name="description" content={place.fullDescription ? place.fullDescription.substring(0, 150) + '...' : 'Discover Syrian Gastronomy'} />
-      </Helmet>
+      <SEO
+        path={`/restaurant/${id}`}
+        title={`${place.name} - ${restaurantLocation} | Kenuz Syria`}
+        description={place.fullDescription ? place.fullDescription.substring(0, 160) : (place.description || `Discover ${place.name}`)}
+        image={place.imageUrl}
+        type="restaurant"
+        schema={restaurantSchema}
+      />
 
       <AnimatePresence>
         {isShareModalOpen && (

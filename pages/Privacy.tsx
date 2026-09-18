@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import { Shield, Database, Server, Cookie, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -19,10 +20,11 @@ const Privacy: React.FC = () => {
             className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen pb-20 ${language === 'ar' ? "font-['Cairo']" : ""}`}
             dir={dir}
         >
-            <Helmet>
-                <title>{t.privacy_hero_title} | Kenuz Syria</title>
-                <meta name="description" content={t.privacy_hero_desc} />
-            </Helmet>
+            <SEO
+                path="/privacy"
+                title={`${t.privacy_hero_title} | Kenuz Syria`}
+                description={t.privacy_hero_desc || 'Kenuz Syria Gizlilik Politikası ve Kullanıcı Hakları'}
+            />
             {/* Hero Header */}
             <div className="relative bg-stone-900 text-stone-50 py-20 overflow-hidden rounded-b-[3rem] shadow-xl mb-12">
                 {/* Decorative Background */}

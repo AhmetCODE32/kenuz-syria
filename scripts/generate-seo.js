@@ -6,19 +6,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const distDir = path.resolve(__dirname, '../dist');
+const publicDir = path.resolve(__dirname, '../public');
 const dataDir = path.resolve(__dirname, '../data');
 
-// Regular expressions to extract basic information
-// Looking for patterns like: id: 'p1', name: '...', description: '...', imageUrl: '...'
-function extractDataFromTS(filePath) {
+function extractDataFromTS(filePath, defaultType = 'place') {
+  if (!fs.existsSync(filePath)) return [];
   const content = fs.readFileSync(filePath, 'utf-8');
   const items = [];
   
-  // We'll split the file by "{" to find objects and then extract their properties
   const objects = content.split('{');
   
   for (let i = 1; i < objects.length; i++) {
-    const objText = objects[i].split('}')[0]; // Simple block extraction
+    const objText = objects[i].split('}')[0];
     
     // Extract ID
     const idMatch = objText.match(/id:\s*['"]([^'"]+)['"]/);
@@ -27,56 +26,46 @@ function extractDataFromTS(filePath) {
     
     // Extract Name
     const nameMatch = objText.match(/name:\s*['"]([^'"]+)['"]/);
-    const name = nameMatch ? nameMatch[1] : `Place ${id}`;
+    const name = nameMatch ? nameMatch[1] : `${defaultType} ${id}`;
     
     // Extract Description
-    // We use a broader regex since description can be long or have newlines (though usually it doesn't)
     const descMatch = objText.match(/description:\s*['"]([^'"]+)['"]/);
-    const description = descMatch ? descMatch[1] : 'Discover this amazing place in Syria.';
+    const description = descMatch ? descMatch[1] : 'Discover this amazing Syrian heritage on Kenuz Syria.';
     
     // Extract ImageUrl
     const imgMatch = objText.match(/imageUrl:\s*['"]([^'"]+)['"]/);
-    const imageUrl = imgMatch ? imgMatch[1] : '/images/hero-1.jpg';
+    let imageUrl = imgMatch ? imgMatch[1] : '';
+    if (!imageUrl || imageUrl.trim() === '') {
+      imageUrl = 'https://raw.githubusercontent.com/AhmetCODE32/kenuz-syria-images/main/p1.jpg';
+    }
     
-    items.push({ id, name, description, imageUrl });
+    items.push({ id, name, description, imageUrl, type: defaultType });
   }
   
   return items;
 }
 
 async function run() {
-  console.log('🚀 Starting SEO & Sitemap Generation...');
+  console.log('🚀 Starting Unified SEO & Sitemap Generation...');
   
-  if (!fs.existsSync(distDir)) {
-    console.error('❌ dist directory not found! Please run "npm run build" first.');
-    return;
-  }
-  
-  const indexHtmlPath = path.join(distDir, 'index.html');
-  if (!fs.existsSync(indexHtmlPath)) {
-    console.error('❌ dist/index.html not found!');
-    return;
-  }
-  
-  const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-  
-  // 1. Extract Places
+  // 1. Extract All Items
   let allItems = [];
   
+  // A. Places
   try {
     const placesPath = path.join(dataDir, 'placesData.ts');
-    const places = extractDataFromTS(placesPath);
+    const places = extractDataFromTS(placesPath, 'place');
     console.log(`✅ Extracted ${places.length} places from placesData.ts`);
     allItems.push(...places.map(p => ({ ...p, route: `/place/${p.id}` })));
   } catch (err) {
     console.error('Error reading placesData.ts', err);
   }
 
-  // Extract Restaurants (using Arabic as base for SEO)
+  // B. Restaurants
   try {
     const restPath = path.join(dataDir, 'seed/restaurants/ar.ts');
     if (fs.existsSync(restPath)) {
-      const rests = extractDataFromTS(restPath);
+      const rests = extractDataFromTS(restPath, 'restaurant');
       console.log(`✅ Extracted ${rests.length} restaurants from ar.ts`);
       allItems.push(...rests.map(p => ({ ...p, route: `/restaurant/${p.id}` })));
     }
@@ -84,81 +73,170 @@ async function run() {
     console.error('Error reading restaurants', err);
   }
 
-  // 2. Generate Static SEO Pages
-  let generatedPages = 0;
-  for (const item of allItems) {
-    // Determine target directory: dist/place/p1
-    const targetDir = path.join(distDir, item.route.substring(1));
-    fs.mkdirSync(targetDir, { recursive: true });
-    
-    const targetHtmlPath = path.join(targetDir, 'index.html');
-    
-    // Replace meta tags in HTML
-    // We are looking for <title> and Open Graph tags. Since Vite default doesn't have all OG tags, we'll inject them before </head>
-    const title = `${item.name} | كنوز سوريا - Kenuz Syria`;
-    const fullImageUrl = item.imageUrl.startsWith('http') ? item.imageUrl : `https://kenuzsyria.com${item.imageUrl}`;
-    
-    const metaTags = `
+  // C. Food Items
+  try {
+    const foodPath = path.join(dataDir, 'foodData.ts');
+    if (fs.existsSync(foodPath)) {
+      const foods = extractDataFromTS(foodPath, 'food');
+      console.log(`✅ Extracted ${foods.length} foods from foodData.ts`);
+      allItems.push(...foods.map(f => ({ ...f, route: `/food/${f.id}` })));
+    }
+  } catch (err) {
+    console.error('Error reading foodData.ts', err);
+  }
+
+  // 2. Generate Static SEO Pages (if dist exists)
+  if (fs.existsSync(distDir)) {
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    if (fs.existsSync(indexHtmlPath)) {
+      const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+      let generatedPages = 0;
+
+      for (const item of allItems) {
+        const targetDir = path.join(distDir, item.route.substring(1));
+        fs.mkdirSync(targetDir, { recursive: true });
+        
+        const targetHtmlPath = path.join(targetDir, 'index.html');
+        const title = `${item.name} | كنوز سوريا - Kenuz Syria`;
+        const canonicalUrl = `https://kenuzsyria.com${item.route}`;
+        const fullImageUrl = item.imageUrl.startsWith('http') ? item.imageUrl : `https://kenuzsyria.com${item.imageUrl.startsWith('/') ? '' : '/'}${item.imageUrl}`;
+        
+        // Schema.org structured data based on item type
+        let schemaType = 'TouristAttraction';
+        if (item.type === 'restaurant') schemaType = 'Restaurant';
+        if (item.type === 'food') schemaType = 'Recipe';
+
+        const jsonLd = {
+          "@context": "https://schema.org",
+          "@type": schemaType,
+          "name": item.name,
+          "description": item.description,
+          "image": fullImageUrl,
+          "url": canonicalUrl
+        };
+
+        const metaTags = `
     <title>${title}</title>
     <meta name="description" content="${item.description}" />
+    <link rel="canonical" href="${canonicalUrl}" />
     
+    <!-- Multi-language SEO (hreflang) -->
+    <link rel="alternate" hreflang="ar" href="${canonicalUrl}?lang=ar" />
+    <link rel="alternate" hreflang="tr" href="${canonicalUrl}?lang=tr" />
+    <link rel="alternate" hreflang="en" href="${canonicalUrl}?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
+
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kenuzsyria.com${item.route}" />
+    <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${item.description}" />
     <meta property="og:image" content="${fullImageUrl}" />
+    <meta property="og:site_name" content="كنوز سوريا - Kenuz Syria" />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://kenuzsyria.com${item.route}" />
+    <meta property="twitter:url" content="${canonicalUrl}" />
     <meta property="twitter:title" content="${title}" />
     <meta property="twitter:description" content="${item.description}" />
     <meta property="twitter:image" content="${fullImageUrl}" />
-    `;
-    
-    // Replace existing title and inject our meta tags
-    let newHtml = baseHtml.replace(/<title>.*?<\/title>/, '');
-    newHtml = newHtml.replace('</head>', `${metaTags}\n  </head>`);
-    
-    // Inject content directly into the body for Googlebot to read without JS
-    const seoContent = `
-      <div id="seo-content" style="display: none;">
-        <h1>${title}</h1>
-        <p>${item.description}</p>
-        <img src="${fullImageUrl}" alt="${title}" />
-      </div>
-    `;
-    newHtml = newHtml.replace('<div id="root"></div>', `<div id="root">${seoContent}</div>`);
-    
-    fs.writeFileSync(targetHtmlPath, newHtml);
-    generatedPages++;
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    ${JSON.stringify(jsonLd)}
+    </script>
+        `;
+        
+        let newHtml = baseHtml
+          .replace(/<title>.*?<\/title>/gi, '')
+          .replace(/<meta\s+name=["']description["'][^>]*>/gi, '')
+          .replace(/<meta\s+name=["']title["'][^>]*>/gi, '')
+          .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, '')
+          .replace(/<link\s+rel=["']alternate["'][^>]*>/gi, '')
+          .replace(/<meta\s+property=["']og:[^"']*["'][^>]*>/gi, '')
+          .replace(/<meta\s+property=["']twitter:[^"']*["'][^>]*>/gi, '')
+          .replace(/<script\s+type=["']application\/ld\+json["']>[\s\S]*?<\/script>/gi, '');
+
+        newHtml = newHtml.replace('</head>', `${metaTags}\n  </head>`);
+        
+        fs.writeFileSync(targetHtmlPath, newHtml);
+        generatedPages++;
+      }
+      console.log(`✅ Generated ${generatedPages} static SEO prerendered pages with canonical tags!`);
+    }
   }
-  
-  console.log(`✅ Generated ${generatedPages} static SEO pages for WhatsApp/Facebook previews!`);
-  
-  // 3. Generate Sitemap
-  const sitemapPath = path.join(distDir, 'sitemap.xml');
+
+  // 3. Generate Complete Sitemap
   const dateStr = new Date().toISOString().split('T')[0];
   
   let sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kenuzsyria.com/</loc><lastmod>${dateStr}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://kenuzsyria.com/explore</loc><lastmod>${dateStr}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://kenuzsyria.com/restaurants</loc><lastmod>${dateStr}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://kenuzsyria.com/gastronomy</loc><lastmod>${dateStr}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kenuzsyria.com/plan</loc><lastmod>${dateStr}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://kenuzsyria.com/about</loc><lastmod>${dateStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://kenuzsyria.com/</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/explore</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/restaurants</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/gastronomy</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/plan</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/about</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kenuzsyria.com/privacy</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 `;
 
   for (const item of allItems) {
-    sitemapContent += `  <url><loc>https://kenuzsyria.com${item.route}</loc><lastmod>${dateStr}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
+    const priority = item.type === 'place' ? '0.8' : item.type === 'restaurant' ? '0.7' : '0.6';
+    sitemapContent += `  <url>
+    <loc>https://kenuzsyria.com${item.route}</loc>
+    <lastmod>${dateStr}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${priority}</priority>
+  </url>\n`;
   }
   
   sitemapContent += `</urlset>`;
   
-  fs.writeFileSync(sitemapPath, sitemapContent);
-  console.log(`✅ Generated comprehensive sitemap.xml with ${allItems.length + 6} URLs!`);
+  // Write sitemap to both public and dist
+  const publicSitemapPath = path.join(publicDir, 'sitemap.xml');
+  fs.writeFileSync(publicSitemapPath, sitemapContent);
+
+  if (fs.existsSync(distDir)) {
+    const distSitemapPath = path.join(distDir, 'sitemap.xml');
+    fs.writeFileSync(distSitemapPath, sitemapContent);
+  }
+
+  console.log(`✅ Generated comprehensive sitemap.xml with ${allItems.length + 7} URLs!`);
   console.log('🎉 SEO Optimization Complete!');
 }
 

@@ -7,6 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { placesData } from '../data/placesData';
 import { Place } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
+import SEO from '../components/SEO';
 
 import Skeleton from '../components/Skeleton';
 
@@ -197,6 +198,11 @@ const PlanTrip: React.FC = () => {
       className={`flex flex-col items-center justify-center h-[calc(100vh-80px)] bg-gradient-to-br from-[#FAF9F6] to-stone-100 dark:from-stone-950 dark:to-stone-900 relative overflow-hidden px-6 text-center ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
+      <SEO
+        path="/plan"
+        title={`${language === 'ar' ? 'تخطيط الرحلة' : language === 'tr' ? 'Gezi Planlayıcı' : 'Trip Planner'} | Kenuz Syria`}
+        description={language === 'ar' ? 'خطط لرحلتك القادمة إلى سوريا مع مرشد الذكاء الاصطناعي الذكي.' : language === 'tr' ? 'Yapay zeka tur rehberi ile Suriye seyahatinizi planlayın.' : 'Plan your upcoming trip to Syria with our AI guide.'}
+      />
       <div className="absolute top-10 right-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-10 left-10 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl"></div>
       

@@ -2,11 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import { Utensils, History, MapPin, X, Info, Search, ChevronRight, ChevronLeft } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import { foodData, Food } from '../data/foodData';
-import { useNavigate } from 'react-router-dom';
-import { Capacitor } from '@capacitor/core';
 
 const Gastronomy: React.FC = () => {
   const { language, t, dir } = useLanguage();
@@ -58,12 +55,17 @@ const Gastronomy: React.FC = () => {
     return { name: food.name, desc: food.description, history: food.history };
   };
 
+  const pageTitle = language === 'ar' ? 'فن الطهي السوري - المأكولات الشعبية والحلويات' : language === 'tr' ? 'Suriye Gastronomisi ve Geleneksel Mutfağı' : 'Syrian Gastronomy & Traditional Food';
+  const pageDesc = language === 'ar' ? 'المطبخ السوري هو سجل حي للحضارات. اكتشف أشهى المأكولات والحلويات الشامية والحلبية.' : language === 'tr' ? 'Suriye mutfağının geleneksel lezzetleri, Halep ve Şam yemekleri, tatlıları ve tarifleri.' : 'Discover traditional Syrian food, Aleppo and Damascus specialties and sweets.';
+
   return (
     <div className={`min-h-screen bg-[#FAF9F6] dark:bg-stone-950 pt-32 pb-20 ${language === 'ar' ? "font-['Cairo']" : ""}`} dir={dir}>
-      <Helmet>
-        <title>{language === 'ar' ? 'فن الطهي السوري' : language === 'tr' ? 'Suriye Gastronomisi' : 'Syrian Gastronomy'} | Kenuz Syria</title>
-        <meta name="description" content={language === 'ar' ? 'رحلة في المذاق والتاريخ' : language === 'tr' ? 'Lezzet ve Tarih Yolculuğu' : 'A Journey of Taste & History'} />
-      </Helmet>
+      <SEO 
+        path="/gastronomy" 
+        title={`${pageTitle} | Kenuz Syria`} 
+        description={pageDesc} 
+        type="website"
+      />
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Hero Section */}

@@ -14,13 +14,41 @@ import HomeWeatherWidget from '../components/HomeWeatherWidget';
 import { useLanguage } from '../contexts/LanguageContext';
 import { placesData } from '../data/placesData';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 
 const Home: React.FC = () => {
   const isNative = Capacitor.isNativePlatform();
   const { t, language, dir } = useLanguage();
 
+  const homeTitle = language === 'ar' 
+    ? 'كنوز سوريا | دليل سوريا السياحي والتاريخي الأول' 
+    : language === 'tr' 
+    ? 'Kenuz Syria | Suriye Gezi Rehberi ve Tarihi Mekanları' 
+    : 'Kenuz Syria | Syria Tourism & Historical Guide';
+
+  const homeDescription = language === 'ar'
+    ? 'اكتشف معالم سوريا التاريخية، القلاع، المتاحف وأشهر المأكولات والمطاعم مع دليل كنوز سوريا الذكي.'
+    : language === 'tr'
+    ? 'Suriye’nin binlerce yıllık tarihi mekanlarını, antik kentlerini, kalelerini ve geleneksel lezzetlerini keşfedin.'
+    : 'Discover historical landmarks, citadels, museums and traditional cuisine of Syria with Kenuz Syria smart guide.';
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "كنوز سوريا",
+    "alternateName": ["Kenuz Syria", "موقع كنوز سوريا"],
+    "url": "https://kenuzsyria.com/",
+    "description": homeDescription,
+    "inLanguage": ["ar", "tr", "en"]
+  };
+
   if (isNative) {
-    return <MobileHome />;
+    return (
+      <>
+        <SEO path="/" title={homeTitle} description={homeDescription} schema={websiteSchema} />
+        <MobileHome />
+      </>
+    );
   }
 
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
@@ -54,9 +82,9 @@ const Home: React.FC = () => {
 
     const nodes: { id: number; x: number; y: number; r: number; color: string }[] = [];
     // Performans için node sayısını azalttık (Özellikle mobil cihazlarda kasmayı önlemek için)
-    const numNodes = 40; 
+    const numNodes = 40;
     const colors = ['rgba(251, 146, 60, 0.7)', 'rgba(52, 211, 153, 0.5)', 'rgba(255, 255, 255, 0.3)'];
-    
+
     for (let i = 0; i < numNodes; i++) {
       nodes.push({
         id: i,
@@ -72,9 +100,9 @@ const Home: React.FC = () => {
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x;
         // Adjust dy distance because the height is much larger than width (200% vh)
-        const dy = (nodes[i].y - nodes[j].y) * 2; 
+        const dy = (nodes[i].y - nodes[j].y) * 2;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        
+
         // Connect if close enough
         if (dist < 12) {
           edges.push({
@@ -99,54 +127,51 @@ const Home: React.FC = () => {
       className={`flex flex-col min-h-screen relative bg-stone-100 dark:bg-gradient-to-br dark:from-[#120d0a] dark:via-[#09120e] dark:to-[#050b10] text-stone-900 dark:text-white transition-colors duration-300 ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
-      <Helmet>
-        <title>{language === 'ar' ? 'الرئيسية | كنوز سوريا' : language === 'tr' ? 'Ana Sayfa | Kenuz Syria' : 'Home | Kenuz Syria'}</title>
-        <meta name="description" content={t.hero_subtitle} />
-      </Helmet>
+      <SEO path="/" title={homeTitle} description={homeDescription} schema={websiteSchema} />
 
       {/* Global Constellation Network Background (Fixed) - Mobilde gizlendi */}
-      <motion.div 
+      <motion.div
         className="fixed inset-0 z-0 opacity-20 dark:opacity-60 pointer-events-none hidden md:block"
         style={{ y: backgroundY, willChange: 'transform' }}
       >
         <svg className="absolute w-full h-[200%]" xmlns="http://www.w3.org/2000/svg">
           {constellationData.edges.map(edge => (
-            <line 
-              key={edge.id} 
-              x1={`${edge.x1}%`} 
-              y1={`${edge.y1}%`} 
-              x2={`${edge.x2}%`} 
-              y2={`${edge.y2}%`} 
-              stroke={edge.color} 
-              strokeWidth="1" 
+            <line
+              key={edge.id}
+              x1={`${edge.x1}%`}
+              y1={`${edge.y1}%`}
+              x2={`${edge.x2}%`}
+              y2={`${edge.y2}%`}
+              stroke={edge.color}
+              strokeWidth="1"
             />
           ))}
           {constellationData.nodes.map(node => (
-            <circle 
-              key={node.id} 
-              cx={`${node.x}%`} 
-              cy={`${node.y}%`} 
-              r={node.r} 
-              fill={node.color} 
+            <circle
+              key={node.id}
+              cx={`${node.x}%`}
+              cy={`${node.y}%`}
+              r={node.r}
+              fill={node.color}
             />
           ))}
         </svg>
 
         {/* 4-Pointed Stars (Diamond Sparkles) */}
-        <motion.div 
+        <motion.div
           className="absolute top-[80vh] right-[10%] w-24 h-24 text-stone-500/20 animate-pulse"
           style={{ y: starsY, willChange: 'transform' }}
         >
           <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
+            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z" />
           </svg>
         </motion.div>
-        <motion.div 
+        <motion.div
           className="absolute top-[25vh] right-[5%] w-12 h-12 text-orange-400/20"
           style={{ y: starsY, willChange: 'transform' }}
         >
           <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z"/>
+            <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z" />
           </svg>
         </motion.div>
       </motion.div>
@@ -392,7 +417,7 @@ const Home: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent md:from-black/90 md:via-black/20" />
 
                 <div className="relative z-20 p-6 md:p-8 flex flex-col items-start h-full justify-end">
-                  
+
                   <h3 className="text-3xl md:text-5xl font-black text-white mb-2 tracking-tight leading-none transform group-hover:-translate-y-2 transition-transform duration-500">
                     {cat.title}
                   </h3>
@@ -401,7 +426,7 @@ const Home: React.FC = () => {
                     <p className="text-stone-300 text-sm md:text-base mb-6 mt-2 line-clamp-2 md:line-clamp-3">
                       {cat.desc}
                     </p>
-                    
+
                     {/* Small Icon Badges at the bottom */}
                     <div className="flex items-center gap-3 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 delay-100">
                       <div className="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center">
@@ -433,7 +458,7 @@ const Home: React.FC = () => {
       <section id="section-restaurants" className="py-24 md:py-32 relative bg-stone-50 dark:bg-black/50 overflow-hidden">
         {/* Subtle Background Glow for the Section */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/5 dark:bg-orange-500/10 rounded-full blur-[120px] pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
             <div className="max-w-3xl">
@@ -450,7 +475,7 @@ const Home: React.FC = () => {
                   {t.cat_restaurant}
                 </span>
               </motion.div>
-              
+
               <motion.h2
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -460,7 +485,7 @@ const Home: React.FC = () => {
               >
                 {t.home_food_title}
               </motion.h2>
-              <motion.div 
+              <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: "200px" }}
                 viewport={{ once: true }}
@@ -559,12 +584,12 @@ const Home: React.FC = () => {
       <section className="py-12 bg-emerald-600 dark:bg-emerald-900 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full blur-2xl translate-y-1/2 -translate-x-1/3"></div>
-        
+
         <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6">
             <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center shrink-0 border border-white/20 shadow-lg">
               <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.523 15.3414C17.3061 15.3414 17.1303 15.1656 17.1303 14.9487C17.1303 14.7317 17.3061 14.556 17.523 14.556C17.74 14.556 17.9157 14.7317 17.9157 14.9487C17.9157 15.1656 17.74 15.3414 17.523 15.3414ZM6.477 15.3414C6.26006 15.3414 6.08432 15.1656 6.08432 14.9487C6.08432 14.7317 6.26006 14.556 6.477 14.556C6.69394 14.556 6.86968 14.7317 6.86968 14.9487C6.86968 15.1656 6.69394 15.3414 6.477 15.3414ZM17.726 10.3703L19.3402 7.57502C19.421 7.43534 19.3732 7.25624 19.2335 7.1755C19.0938 7.09476 18.9147 7.14251 18.834 7.28221L17.1895 10.1304C15.6563 9.43403 13.8887 9.03052 12 9.03052C10.1113 9.03052 8.34371 9.43403 6.81052 10.1304L5.16595 7.28221C5.08523 7.14251 4.90614 7.09476 4.76646 7.1755C4.62675 7.25624 4.57899 7.43534 4.65975 7.57502L6.27398 10.3703C2.7145 12.3364 0.316886 16.0375 0 20.4079H24C23.6831 16.0375 21.2855 12.3364 17.726 10.3703Z"/>
+                <path d="M17.523 15.3414C17.3061 15.3414 17.1303 15.1656 17.1303 14.9487C17.1303 14.7317 17.3061 14.556 17.523 14.556C17.74 14.556 17.9157 14.7317 17.9157 14.9487C17.9157 15.1656 17.74 15.3414 17.523 15.3414ZM6.477 15.3414C6.26006 15.3414 6.08432 15.1656 6.08432 14.9487C6.08432 14.7317 6.26006 14.556 6.477 14.556C6.69394 14.556 6.86968 14.7317 6.86968 14.9487C6.86968 15.1656 6.69394 15.3414 6.477 15.3414ZM17.726 10.3703L19.3402 7.57502C19.421 7.43534 19.3732 7.25624 19.2335 7.1755C19.0938 7.09476 18.9147 7.14251 18.834 7.28221L17.1895 10.1304C15.6563 9.43403 13.8887 9.03052 12 9.03052C10.1113 9.03052 8.34371 9.43403 6.81052 10.1304L5.16595 7.28221C5.08523 7.14251 4.90614 7.09476 4.76646 7.1755C4.62675 7.25624 4.57899 7.43534 4.65975 7.57502L6.27398 10.3703C2.7145 12.3364 0.316886 16.0375 0 20.4079H24C23.6831 16.0375 21.2855 12.3364 17.726 10.3703Z" />
               </svg>
             </div>
             <div className={dir === 'rtl' ? 'text-right' : 'text-left'}>

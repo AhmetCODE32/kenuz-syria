@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import {
    User, Target, Lightbulb, Code2, Globe, Heart, ShieldCheck, Mail, ArrowLeft, ArrowRight,
    Sparkles, BookOpen, Crown
@@ -22,10 +23,11 @@ const About: React.FC = () => {
          className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen pb-20 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
          dir={dir}
       >
-         <Helmet>
-            <title>{t.about_me_title} - Ahmet Seyceri | Kenuz Syria</title>
-            <meta name="description" content={t.about_me_desc} />
-         </Helmet>
+         <SEO
+            path="/about"
+            title={`${t.about_me_title} - Ahmet Seyceri | Kenuz Syria`}
+            description={t.about_me_desc || 'Kenuz Syria kurucusu ve geliştiricisi Ahmet Seyceri hakkında bilgiler.'}
+         />
 
          {/* Hero Header with Profile */}
          <div className="relative pt-32 pb-20 overflow-hidden">

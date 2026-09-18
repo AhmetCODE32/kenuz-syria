@@ -3,6 +3,7 @@ import { Search, MapPin, Map as MapIcon, LayoutGrid, ChevronRight, ChevronLeft, 
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import PlaceCard from '../components/PlaceCard';
 import InteractiveMap from '../components/InteractiveMap';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -140,10 +141,11 @@ const Explore: React.FC = () => {
       className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen py-12 px-4 pb-24 animate-fade-in ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
-      <Helmet>
-        <title>{t.explore} | Kenuz Syria</title>
-        <meta name="description" content={`${t.explore_subtitle_p1} ${placesData.length} ${t.explore_subtitle_p2}`} />
-      </Helmet>
+      <SEO 
+        path="/explore" 
+        title={`${t.explore} - ${t.explore_title} | Kenuz Syria`} 
+        description={`${t.explore_subtitle_p1} ${placesData.length} ${t.explore_subtitle_p2}`} 
+      />
       <div className="max-w-7xl mx-auto pt-20">
         <div className={`mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}>
           <div>

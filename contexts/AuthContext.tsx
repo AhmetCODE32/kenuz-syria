@@ -99,7 +99,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const updateProfile = async (data: Partial<UserProfile>) => {
     if (!user) return;
     const updatedUser = { ...user, ...data };
-    
+
     try {
       const userRef = doc(db, 'users', user.id);
       await setDoc(userRef, data, { merge: true });
@@ -115,7 +115,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const statsRef = doc(db, 'place_stats', placeId);
     const isFav = user.favorites?.includes(placeId);
     let newFavs = [];
-    
+
     try {
       // 1. Update Global Stats
       const statsSnap = await getDoc(statsRef);
@@ -138,7 +138,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       await setDoc(userRef, { favorites: newFavs }, { merge: true });
       setUser({ ...user, favorites: newFavs });
-      
+
       // Dispatch event for any legacy listeners
       window.dispatchEvent(new Event('favoritesUpdated'));
       return !isFav;

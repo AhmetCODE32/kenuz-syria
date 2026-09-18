@@ -7,6 +7,7 @@ import MapView from '../components/MapView';
 import { Utensils, Search, MapPin, Star, Filter, ChevronLeft, ChevronRight, LayoutGrid, Map as MapIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 
 const Restaurants: React.FC = () => {
   const { t, dir } = useLanguage();
@@ -51,10 +52,12 @@ const Restaurants: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-stone-50 dark:bg-stone-950 pt-32 pb-20">
-      <Helmet>
-        <title>{t.cat_restaurant} | Kenuz Syria</title>
-        <meta name="description" content={t.cat_restaurant_desc} />
-      </Helmet>
+      <SEO 
+        path="/restaurants" 
+        title={`${t.cat_restaurant} - أفضل مطاعم سوريا | Kenuz Syria`} 
+        description={t.cat_restaurant_desc || "Suriye'nin en meşhur restoranları ve lezzet durakları"} 
+        type="website"
+      />
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header Section */}

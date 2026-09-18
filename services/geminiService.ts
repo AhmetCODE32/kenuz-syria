@@ -7,7 +7,7 @@ import { trRestaurantsData } from "../data/seed/restaurants/tr";
 import { db } from "./firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
-const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY || "AIzaSyDummyGeminiKeyForDevOnly1234567";
 const ai = new GoogleGenAI({ apiKey });
 
 const showLandmarkDetailsFunction: FunctionDeclaration = {

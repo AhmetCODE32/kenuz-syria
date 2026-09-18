@@ -16,6 +16,7 @@ import ShareCardModal from '../components/ShareCardModal';
 import PlaceWeather from '../components/PlaceWeather';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
+import SEO from '../components/SEO';
 import { getCityTheme } from '../utils/themeUtils';
 import { Capacitor } from '@capacitor/core';
 import MobilePlaceDetail from '../components/MobilePlaceDetail';
@@ -146,8 +147,32 @@ const PlaceDetail: React.FC = () => {
   const isAndroid = Capacitor.getPlatform() === 'android';
 
   if (isAndroid) {
+    const placeSchema = {
+      "@context": "https://schema.org",
+      "@type": "TouristAttraction",
+      "name": place.name,
+      "description": place.fullDescription || place.description || `Discover ${place.name} in Syria`,
+      "image": getHeaderImage(),
+      "url": `https://kenuzsyria.com/place/${id || place.id}`,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": displayLocation || place.location || "Syria",
+        "addressCountry": "SY"
+      },
+      "isAccessibleForFree": true,
+      "touristType": place.category || "Historical Landmark"
+    };
+
     return (
       <>
+        <SEO
+          path={`/place/${id || place.id}`}
+          title={`${place.name} - ${displayLocation} | Kenuz Syria`}
+          description={place.fullDescription ? place.fullDescription.substring(0, 160) : (place.description || `Discover ${place.name} in Syria`)}
+          image={getHeaderImage()}
+          type="place"
+          schema={placeSchema}
+        />
         <AnimatePresence>
           {isStoryOpen && (
             <PlaceStory place={place} language={language} onClose={() => setIsStoryOpen(false)} />
@@ -156,9 +181,6 @@ const PlaceDetail: React.FC = () => {
             <ShareCardModal placeName={place.name} location={displayLocation} imageUrl={getHeaderImage()} onClose={() => setIsShareModalOpen(false)} />
           )}
         </AnimatePresence>
-        <Helmet>
-          <title>{place.name} | Kenuz Syria</title>
-        </Helmet>
         <MobilePlaceDetail 
           place={place}
           headerImage={getHeaderImage()}
@@ -179,11 +201,35 @@ const PlaceDetail: React.FC = () => {
     );
   }
 
+  const placeSchema = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    "name": place.name,
+    "description": place.fullDescription || place.description || `Discover ${place.name} in Syria`,
+    "image": getHeaderImage(),
+    "url": `https://kenuzsyria.com/place/${id || place.id}`,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": displayLocation || place.location || "Syria",
+      "addressCountry": "SY"
+    },
+    "isAccessibleForFree": true,
+    "touristType": place.category || "Historical Landmark"
+  };
+
   return (
     <div
       className={`bg-[#FAF9F6] dark:bg-stone-950 min-h-screen pb-24 ${language === 'ar' ? "font-['Cairo']" : ""}`}
       dir={dir}
     >
+      <SEO
+        path={`/place/${id || place.id}`}
+        title={`${place.name} - ${displayLocation} | Kenuz Syria`}
+        description={place.fullDescription ? place.fullDescription.substring(0, 160) : (place.description || `Discover ${place.name} in Syria`)}
+        image={getHeaderImage()}
+        type="place"
+        schema={placeSchema}
+      />
       <AnimatePresence>
         {isStoryOpen && (
           <PlaceStory
@@ -201,10 +247,6 @@ const PlaceDetail: React.FC = () => {
           />
         )}
       </AnimatePresence>
-      <Helmet>
-        <title>{place.name} | Kenuz Syria</title>
-        <meta name="description" content={place.fullDescription ? place.fullDescription.substring(0, 150) + '...' : 'Discover Kenuz Syria'} />
-      </Helmet>
 
       <div className="relative h-[60vh] md:h-[70vh] bg-stone-900 overflow-hidden">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${getHeaderImage()}')` }} role="img" aria-label={place.name || "Hero Image"}></div>

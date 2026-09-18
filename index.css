@@ -10,8 +10,9 @@
         -webkit-touch-callout: none;
         overscroll-behavior-y: none;
     }
-    
-    [dir="rtl"], [dir="rtl"] * {
+
+    [dir="rtl"],
+    [dir="rtl"] * {
         letter-spacing: normal !important;
     }
 
@@ -55,6 +56,7 @@
     .no-scrollbar::-webkit-scrollbar {
         display: none;
     }
+
     .no-scrollbar {
         -ms-overflow-style: none;
         scrollbar-width: none;
@@ -64,9 +66,11 @@
         height: 4px;
         display: block;
     }
+
     .emerald-scrollbar::-webkit-scrollbar-track {
         @apply bg-emerald-50 dark:bg-emerald-950/20 rounded-full;
     }
+
     .emerald-scrollbar::-webkit-scrollbar-thumb {
         @apply bg-emerald-500/50 hover:bg-emerald-500 rounded-full transition-colors;
     }
@@ -75,9 +79,11 @@
         height: 4px;
         display: block;
     }
+
     .orange-scrollbar::-webkit-scrollbar-track {
         @apply bg-orange-50 dark:bg-orange-950/20 rounded-full;
     }
+
     .orange-scrollbar::-webkit-scrollbar-thumb {
         @apply bg-orange-500/50 hover:bg-orange-500 rounded-full transition-colors;
     }
@@ -86,33 +92,55 @@
     .pb-safe {
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     .pt-safe {
         padding-top: env(safe-area-inset-top, 0px);
     }
+
     .px-safe {
         padding-left: env(safe-area-inset-left, 0px);
         padding-right: env(safe-area-inset-right, 0px);
     }
+
     .mb-safe {
         margin-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     /* Combined: padding-bottom includes home indicator */
     .bottom-nav-safe {
         padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
     }
 
     /* ── Stagger animation for lists ── */
-    .stagger-child:nth-child(1) { animation-delay: 0ms; }
-    .stagger-child:nth-child(2) { animation-delay: 60ms; }
-    .stagger-child:nth-child(3) { animation-delay: 120ms; }
-    .stagger-child:nth-child(4) { animation-delay: 180ms; }
-    .stagger-child:nth-child(5) { animation-delay: 240ms; }
-    .stagger-child:nth-child(6) { animation-delay: 300ms; }
+    .stagger-child:nth-child(1) {
+        animation-delay: 0ms;
+    }
+
+    .stagger-child:nth-child(2) {
+        animation-delay: 60ms;
+    }
+
+    .stagger-child:nth-child(3) {
+        animation-delay: 120ms;
+    }
+
+    .stagger-child:nth-child(4) {
+        animation-delay: 180ms;
+    }
+
+    .stagger-child:nth-child(5) {
+        animation-delay: 240ms;
+    }
+
+    .stagger-child:nth-child(6) {
+        animation-delay: 300ms;
+    }
 
     /* ── Card press effect ── */
     .active-press {
         transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
     .active-press:active {
         transform: scale(0.96);
     }
@@ -155,14 +183,17 @@
     background: transparent;
     box-shadow: none;
 }
+
 .custom-popup .leaflet-popup-content {
     margin: 0 !important;
     width: auto !important;
     line-height: normal;
 }
+
 .custom-popup .leaflet-popup-tip-container {
     display: none;
 }
+
 .leaflet-container a.leaflet-popup-close-button {
     color: white;
     padding: 8px;
@@ -170,6 +201,7 @@
     font-size: 20px;
     font-weight: 900;
 }
+
 .leaflet-container a.leaflet-popup-close-button:hover {
     color: #10b981;
 }
