@@ -21,19 +21,24 @@ const MobileFoodDetail: React.FC<MobileFoodDetailProps> = ({ food }) => {
 
   const { name, desc, history } = getTranslated(food);
 
-  const DEFAULT_FOOD_IMAGE = 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=800';
-  const foodImageUrl = food.imageUrl && food.imageUrl.trim() ? food.imageUrl : DEFAULT_FOOD_IMAGE;
-
   return (
     <div className={`bg-stone-50 dark:bg-stone-950 min-h-screen pb-28 font-sans ${language === 'ar' ? "font-['Cairo']" : ""}`} dir={dir}>
       
-      {/* Header Image Gallery */}
-      <div className="relative h-[45vh] w-full bg-stone-900 z-0 overflow-hidden">
-        <div className="w-full h-full relative">
-          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${foodImageUrl}')` }}></div>
-          {/* Gradient Overlay for Top Nav & Bottom gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-stone-900/60 via-transparent to-stone-900/80"></div>
-        </div>
+      {/* Header */}
+      <div className="relative h-[38vh] w-full bg-stone-900 z-0 overflow-hidden flex items-center justify-center">
+        {food.imageUrl && food.imageUrl.trim() ? (
+          <div className="w-full h-full relative">
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${food.imageUrl}')` }}></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-stone-900/60 via-transparent to-stone-900/80"></div>
+          </div>
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-amber-600/20 via-orange-500/30 to-stone-950 flex items-center justify-center">
+            <div className="w-24 h-24 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 shadow-xl">
+              <Utensils size={44} />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-stone-950"></div>
+          </div>
+        )}
 
         {/* Top Floating Actions */}
         <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-start z-20">

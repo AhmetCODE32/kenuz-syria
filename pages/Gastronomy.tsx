@@ -9,9 +9,6 @@ import { foodData, Food } from '../data/foodData';
 import { useNavigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 
-const DEFAULT_FOOD_IMAGE = 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=800';
-const getFoodImage = (url?: string) => (url && url.trim() ? url : DEFAULT_FOOD_IMAGE);
-
 const Gastronomy: React.FC = () => {
   const { language, t, dir } = useLanguage();
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
@@ -137,20 +134,34 @@ const Gastronomy: React.FC = () => {
                 onClick={() => handleFoodClick(food)}
                 className="group cursor-pointer bg-white dark:bg-stone-900 rounded-[3rem] overflow-hidden border border-stone-100 dark:border-stone-800 shadow-xl shadow-stone-200/50 dark:shadow-black/20 hover:shadow-2xl transition-all"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img 
-                    src={getFoodImage(food.imageUrl)} 
-                    alt={name} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-transparent to-transparent opacity-60" />
-                  <div className="absolute top-6 right-6">
-                    <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
-                      <MapPin size={14} className="text-orange-500" />
-                      <span className="text-[10px] font-black text-stone-900 uppercase">{(t.cities as any)[food.city]}</span>
+                {food.imageUrl && food.imageUrl.trim() ? (
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img 
+                      src={food.imageUrl} 
+                      alt={name} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-transparent to-transparent opacity-60" />
+                    <div className="absolute top-6 right-6">
+                      <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+                        <MapPin size={14} className="text-orange-500" />
+                        <span className="text-[10px] font-black text-stone-900 uppercase">{(t.cities as any)[food.city]}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-amber-500/10 via-orange-500/20 to-stone-900/40 dark:from-stone-900 dark:to-orange-950/40 flex items-center justify-center p-8 border-b border-stone-100 dark:border-stone-800">
+                    <div className="w-20 h-20 rounded-3xl bg-orange-500/10 dark:bg-orange-500/20 flex items-center justify-center text-orange-500 group-hover:scale-110 transition-transform shadow-inner">
+                      <Utensils size={36} />
+                    </div>
+                    <div className="absolute top-6 right-6">
+                      <div className="bg-white/90 dark:bg-stone-800/90 backdrop-blur-md px-4 py-2 rounded-full flex items-center gap-2 shadow-lg border border-stone-100 dark:border-stone-700">
+                        <MapPin size={14} className="text-orange-500" />
+                        <span className="text-[10px] font-black text-stone-900 dark:text-white uppercase">{(t.cities as any)[food.city]}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="p-8">
                   <h3 className="text-2xl font-black text-stone-900 dark:text-white mb-3 group-hover:text-orange-500 transition-colors">{name}</h3>
                   <p className="text-stone-500 dark:text-stone-400 text-sm leading-relaxed mb-6 line-clamp-2">{desc}</p>
@@ -222,25 +233,27 @@ const Gastronomy: React.FC = () => {
               />
               <motion.div
                 layoutId={`food-${selectedFood.id}`}
-                className="relative w-full max-w-5xl bg-white dark:bg-stone-900 rounded-[4rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row"
+                className={`relative w-full ${selectedFood.imageUrl && selectedFood.imageUrl.trim() ? 'max-w-5xl flex flex-col lg:flex-row' : 'max-w-2xl flex flex-col'} bg-white dark:bg-stone-900 rounded-[4rem] overflow-hidden shadow-2xl`}
               >
                 <button 
                   onClick={() => setSelectedFood(null)}
-                  className="absolute top-8 right-8 z-10 p-4 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white transition-all"
+                  className="absolute top-8 right-8 z-10 p-4 bg-stone-100 dark:bg-white/20 hover:bg-stone-200 dark:hover:bg-white/40 backdrop-blur-md rounded-full text-stone-800 dark:text-white transition-all shadow-md"
                 >
                   <X size={24} />
                 </button>
 
-                <div className="lg:w-1/2 h-[400px] lg:h-auto relative">
-                  <img 
-                    src={getFoodImage(selectedFood.imageUrl)} 
-                    alt={selectedFood.name} 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/40 to-transparent" />
-                </div>
+                {selectedFood.imageUrl && selectedFood.imageUrl.trim() && (
+                  <div className="lg:w-1/2 h-[400px] lg:h-auto relative">
+                    <img 
+                      src={selectedFood.imageUrl} 
+                      alt={selectedFood.name} 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/40 to-transparent" />
+                  </div>
+                )}
 
-                <div className="lg:w-1/2 p-8 md:p-16 overflow-y-auto max-h-[80vh] lg:max-h-none">
+                <div className={`${selectedFood.imageUrl && selectedFood.imageUrl.trim() ? 'lg:w-1/2' : 'w-full'} p-8 md:p-16 overflow-y-auto max-h-[80vh] lg:max-h-none`}>
                   <div className="flex items-center gap-3 text-orange-500 mb-6">
                     <History size={24} />
                     <span className="text-xs font-black uppercase tracking-[0.3em]">{language === 'ar' ? 'حكاية الطبق' : language === 'tr' ? 'Yemeğin Hikayesi' : 'The Dish\'s Story'}</span>
