@@ -9,6 +9,9 @@ import { foodData, Food } from '../data/foodData';
 import { useNavigate } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 
+const DEFAULT_FOOD_IMAGE = 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?q=80&w=800';
+const getFoodImage = (url?: string) => (url && url.trim() ? url : DEFAULT_FOOD_IMAGE);
+
 const Gastronomy: React.FC = () => {
   const { language, t, dir } = useLanguage();
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
@@ -136,7 +139,7 @@ const Gastronomy: React.FC = () => {
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img 
-                    src={food.imageUrl} 
+                    src={getFoodImage(food.imageUrl)} 
                     alt={name} 
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
@@ -230,7 +233,7 @@ const Gastronomy: React.FC = () => {
 
                 <div className="lg:w-1/2 h-[400px] lg:h-auto relative">
                   <img 
-                    src={selectedFood.imageUrl} 
+                    src={getFoodImage(selectedFood.imageUrl)} 
                     alt={selectedFood.name} 
                     className="w-full h-full object-cover"
                   />
