@@ -25,13 +25,13 @@ const FoodDetail: React.FC = () => {
     );
   }
 
-  const foodName = language === 'ar' ? food.nameAr : language === 'tr' ? food.nameTr : food.nameEn;
-  const foodDesc = language === 'ar' ? food.descriptionAr : language === 'tr' ? food.descriptionTr : food.descriptionEn;
+  const foodName = language === 'ar' ? food.name : language === 'tr' ? food.nameTr : food.nameEn;
+  const foodDesc = language === 'ar' ? food.description : language === 'tr' ? food.descriptionTr : food.descriptionEn;
 
   const foodSchema = {
     "@context": "https://schema.org",
     "@type": "Recipe",
-    "name": foodName || food.nameAr,
+    "name": foodName || food.name,
     "image": food.imageUrl,
     "description": foodDesc || "Traditional Syrian Cuisine",
     "recipeCuisine": "Syrian",

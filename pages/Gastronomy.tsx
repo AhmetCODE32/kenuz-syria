@@ -4,6 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../components/SEO';
 import { Utensils, History, MapPin, X, Info, Search, ChevronRight, ChevronLeft } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { foodData, Food } from '../data/foodData';
+import { useNavigate } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 
 const Gastronomy: React.FC = () => {
   const { language, t, dir } = useLanguage();

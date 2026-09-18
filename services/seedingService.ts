@@ -8,47 +8,48 @@ import { trSeedData } from '../data/seed/tr';
 
 export const syncPlacesToFirebase = async () => {
   const enrichedPlaces = placesData.map((place) => {
+    const p = place as any;
     const ar = arSeedData[place.id] || {};
     const en = enSeedData[place.id] || {};
     const tr = trSeedData[place.id] || {};
 
     return {
       ...place,
-      fullDescription: ar.fullDescription || place.description,
-      history: ar.history || place.history,
-      architecture: ar.architecture || place.architecture,
-      culturalSignificance: ar.culturalSignificance || place.culturalHeritage,
-      legendOrSecret: ar.legendOrSecret || place.legends,
+      fullDescription: ar.fullDescription || p.description,
+      history: ar.history || p.history || '',
+      architecture: ar.architecture || p.architecture || '',
+      culturalSignificance: ar.culturalSignificance || p.culturalHeritage || '',
+      legendOrSecret: ar.legendOrSecret || p.legends || '',
       tips: ar.tips || [],
       localFoodDescription: ar.localFoodDescription || '',
       translations: {
         ar: {
-          name: ar.name || place.name,
-          fullDescription: ar.fullDescription || place.description,
-          history: ar.history || place.history,
-          architecture: ar.architecture || place.architecture,
-          culturalSignificance: ar.culturalSignificance || place.culturalHeritage,
-          legendOrSecret: ar.legendOrSecret || place.legends,
+          name: ar.name || p.name,
+          fullDescription: ar.fullDescription || p.description,
+          history: ar.history || p.history || '',
+          architecture: ar.architecture || p.architecture || '',
+          culturalSignificance: ar.culturalSignificance || p.culturalHeritage || '',
+          legendOrSecret: ar.legendOrSecret || p.legends || '',
           tips: ar.tips || [],
           localFoodDescription: ar.localFoodDescription || '',
         },
         en: {
-          name: en.name || place.nameEn,
-          fullDescription: en.fullDescription || place.descriptionEn,
-          history: en.history || place.historyEn,
-          architecture: en.architecture || place.architectureEn,
-          culturalSignificance: en.culturalSignificance || place.culturalHeritageEn,
-          legendOrSecret: en.legendOrSecret || place.legendsEn,
+          name: en.name || p.nameEn,
+          fullDescription: en.fullDescription || p.descriptionEn,
+          history: en.history || p.historyEn || '',
+          architecture: en.architecture || p.architectureEn || '',
+          culturalSignificance: en.culturalSignificance || p.culturalHeritageEn || '',
+          legendOrSecret: en.legendOrSecret || p.legendsEn || '',
           tips: en.tips || [],
           localFoodDescription: en.localFoodDescription || '',
         },
         tr: {
-          name: tr.name || place.nameTr,
-          fullDescription: tr.fullDescription || place.descriptionTr,
-          history: tr.history || place.historyTr,
-          architecture: tr.architecture || place.architectureTr,
-          culturalSignificance: tr.culturalSignificance || place.culturalHeritageTr,
-          legendOrSecret: tr.legendOrSecret || place.legendsTr,
+          name: tr.name || p.nameTr,
+          fullDescription: tr.fullDescription || p.descriptionTr,
+          history: tr.history || p.historyTr || '',
+          architecture: tr.architecture || p.architectureTr || '',
+          culturalSignificance: tr.culturalSignificance || p.culturalHeritageTr || '',
+          legendOrSecret: tr.legendOrSecret || p.legendsTr || '',
           tips: tr.tips || [],
           localFoodDescription: tr.localFoodDescription || '',
         },
