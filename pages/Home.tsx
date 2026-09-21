@@ -11,6 +11,7 @@ import {
 import { Capacitor } from '@capacitor/core';
 import MobileHome from '../components/MobileHome';
 import HomeWeatherWidget from '../components/HomeWeatherWidget';
+import FAQSection from '../components/FAQSection';
 import { useLanguage } from '../contexts/LanguageContext';
 import { placesData } from '../data/placesData';
 import { Helmet } from 'react-helmet-async';
@@ -579,6 +580,9 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 6.5 Sıkça Sorulan Sorular (Google FAQPage Schema Rich Results) */}
+      <FAQSection />
 
       {/* 7. Android App Teaser */}
       <section className="py-12 bg-emerald-600 dark:bg-emerald-900 text-white relative overflow-hidden">

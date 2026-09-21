@@ -13,9 +13,29 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const STORAGE_KEY = 'kenuz_lang';
 
+const getBrowserLanguage = (): Language => {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return 'en';
+  
+  const navLangs = navigator.languages && navigator.languages.length > 0 
+    ? navigator.languages 
+    : [navigator.language || 'en'];
+
+  for (const lang of navLangs) {
+    if (!lang) continue;
+    const l = lang.toLowerCase();
+    if (l.startsWith('tr')) return 'tr';
+    if (l.startsWith('ar')) return 'ar';
+    if (l.startsWith('en')) return 'en';
+  }
+
+  // Default fallback is English
+  return 'en';
+};
+
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLangState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
+      // 1. URL parameter override (?lang=tr / ?lang=ar / ?lang=en)
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get('lang') as Language;
       if (urlLang && (urlLang === 'ar' || urlLang === 'en' || urlLang === 'tr')) {
@@ -23,12 +43,16 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
         return urlLang;
       }
 
+      // 2. Previously saved user choice
       const saved = localStorage.getItem(STORAGE_KEY) as Language;
       if (saved && (saved === 'ar' || saved === 'en' || saved === 'tr')) {
         return saved;
       }
+
+      // 3. Automatic browser language detection with English default
+      return getBrowserLanguage();
     }
-    return 'ar';
+    return 'en';
   });
 
   const setLanguage = (lang: Language) => {

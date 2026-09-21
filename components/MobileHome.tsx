@@ -9,6 +9,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { placesData } from '../data/placesData';
 import PlaceWeather from './PlaceWeather';
 import HomeWeatherWidget from './HomeWeatherWidget';
+import FAQSection from './FAQSection';
 
 const MobileHome: React.FC = () => {
   const { t, language, dir } = useLanguage();
@@ -346,6 +347,9 @@ const MobileHome: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* Sıkça Sorulan Sorular (Google FAQPage Schema) */}
+      <FAQSection />
 
     </div>
   );

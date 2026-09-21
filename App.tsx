@@ -5,7 +5,6 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import OfflineBanner from './components/OfflineBanner';
-import LanguageSplash from './components/LanguageSplash';
 import ScrollToTop from './components/ScrollToTop';
 import BackButtonHandler from './components/BackButtonHandler';
 import AndroidBottomNav from './components/AndroidBottomNav';
@@ -66,7 +65,7 @@ const PageLoader = () => (
   </div>
 );
 
-const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }> = ({ showSplash, onLanguageSelect }) => {
+const AppContent: React.FC = () => {
   const { dir } = useLanguage();
   const location = useLocation();
   const isAndroid = Capacitor.getPlatform() === 'android';
@@ -80,8 +79,7 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
     <>
       <ScrollToTop />
       <BackButtonHandler />
-      {showSplash && <LanguageSplash onSelect={onLanguageSelect} />}
-      <div className={`flex flex-col min-h-screen font-sans w-full overflow-x-clip ${showSplash ? 'hidden' : ''}`} dir={dir}>
+      <div className="flex flex-col min-h-screen font-sans w-full overflow-x-clip" dir={dir}>
         <OfflineBanner />
         {!(isMobileLike && location.pathname === '/') && !hideNavs && <Navbar />}
         <main className={`flex-grow overflow-hidden ${isMobileLike && !hideNavs ? 'pb-[100px]' : ''}`}>
@@ -135,14 +133,7 @@ const AppContent: React.FC<{ showSplash: boolean, onLanguageSelect: () => void }
 import ErrorBoundary from './components/ErrorBoundary';
 
 const App: React.FC = () => {
-  const [showSplash, setShowSplash] = useState(true);
-
   useEffect(() => {
-    const visited = localStorage.getItem('kenuz_visited');
-    if (visited) {
-      setShowSplash(false);
-    }
-
     if (Capacitor.isNativePlatform()) {
       PushNotifications.addListener('registration', (token) => {
         console.log('Push registration success, token: ' + token.value);
@@ -158,11 +149,6 @@ const App: React.FC = () => {
       });
     }
   }, []);
-
-  const handleLanguageSelect = () => {
-    localStorage.setItem('kenuz_visited', 'true');
-    setShowSplash(false);
-  };
 
   const AppRouter = Capacitor.getPlatform() === 'web' ? BrowserRouter : HashRouter;
 
@@ -182,7 +168,7 @@ const App: React.FC = () => {
               <ThemeProvider>
                 <PlacesProvider>
                   <AuthProvider>
-                    <AppContent showSplash={showSplash} onLanguageSelect={handleLanguageSelect} />
+                    <AppContent />
                   </AuthProvider>
                 </PlacesProvider>
               </ThemeProvider>
