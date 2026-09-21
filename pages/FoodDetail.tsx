@@ -30,11 +30,21 @@ const FoodDetail: React.FC = () => {
 
   const foodSchema = {
     "@context": "https://schema.org",
-    "@type": "Recipe",
+    "@type": "Article",
+    "headline": `${foodName} - ${language === 'ar' ? 'المطبخ السوري' : language === 'tr' ? 'Suriye Mutfağı' : 'Syrian Cuisine'}`,
     "name": foodName || food.name,
-    "image": food.imageUrl,
-    "description": foodDesc || "Traditional Syrian Cuisine",
-    "recipeCuisine": "Syrian",
+    "image": food.imageUrl && food.imageUrl.trim() ? food.imageUrl : "https://kenuzsyria.com/logo.png",
+    "description": foodDesc || "Traditional Syrian Cuisine and Gastronomy Heritage",
+    "articleSection": "Syrian Gastronomy",
+    "author": {
+      "@type": "Organization",
+      "name": "Kenuz Syria"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kenuz Syria",
+      "url": "https://kenuzsyria.com"
+    },
     "url": `https://kenuzsyria.com/food/${id}`
   };
 

@@ -104,15 +104,25 @@ async function run() {
         // Schema.org structured data based on item type
         let schemaType = 'TouristAttraction';
         if (item.type === 'restaurant') schemaType = 'Restaurant';
-        if (item.type === 'food') schemaType = 'Recipe';
+        if (item.type === 'food') schemaType = 'Article';
 
         const jsonLd = {
           "@context": "https://schema.org",
           "@type": schemaType,
           "name": item.name,
+          "headline": item.name,
           "description": item.description,
-          "image": fullImageUrl,
-          "url": canonicalUrl
+          "image": fullImageUrl && !fullImageUrl.endsWith('/') ? fullImageUrl : 'https://kenuzsyria.com/logo.png',
+          "url": canonicalUrl,
+          "author": {
+            "@type": "Organization",
+            "name": "Kenuz Syria"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Kenuz Syria",
+            "url": "https://kenuzsyria.com"
+          }
         };
 
         const metaTags = `
