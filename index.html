@@ -36,16 +36,56 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "كنوز سوريا",
-      "alternateName": ["Kenuz Syria", "موقع كنوز سوريا", "كنوز سورية"],
-      "url": "https://kenuzsyria.com/",
-      "description": "الموقع الرسمي لكنوز سوريا (Kenuz Syria) - الدليل السياحي والتاريخي الشامل لمعالم سوريا وأثارها ومتاحفها ومأكولاتها الشعبية.",
-      "inLanguage": ["ar", "en", "tr"],
-      "author": {
-        "@type": "Person",
-        "name": "أحمد سيجري - Ahmet Seyceri"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://kenuzsyria.com/#website",
+          "name": "كنوز سوريا",
+          "alternateName": ["Kenuz Syria", "موقع كنوز سوريا", "كنوز سورية"],
+          "url": "https://kenuzsyria.com/",
+          "description": "الموقع الرسمي لكنوز سوريا (Kenuz Syria) - الدليل السياحي والتاريخي الشامل لمعالم سوريا وأثارها ومتاحفها ومأكولاتها الشعبية.",
+          "inLanguage": ["ar", "en", "tr"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://kenuzsyria.com/explore?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "أحمد سيجري - Ahmet Seyceri"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kenuzsyria.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "ما هي أهم المعالم التاريخية التي يجب زيارتها في دمشق القديمة؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "تضم دمشق القديمة الجامع الأموي الكبير، قصر العظم التاريخي، سوق الحميدية، والشارع المستقيم وحي القيمرية التراثي."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ما هي مواقع التراث العالمي لليونسكو في سوريا؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "تضم سوريا 6 مواقع لليونسكو: دمشق القديمة، حلب القديمة، تدمر، بصرى الشام، قلعة الحصن وصلاح الدين، والقرى الأثرية في الشمال."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ما هي أشهر الأكلات والحلويات في المطبخ السوري؟",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "يشتهر المطبخ السوري بالكباب الحلبي، الكبة الشامية، الشاورما، الفلافل، والحلويات كالبقلاوة بالفستق والبوظة الشامية."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 

@@ -141,6 +141,7 @@ const Navbar: React.FC = () => {
                     return (
                       <div className="relative" key="places-dropdown" ref={placesMenuRef} onMouseEnter={() => setShowPlacesMenu(true)} onMouseLeave={() => setShowPlacesMenu(false)}>
                         <button
+                          aria-label={language === 'ar' ? 'استكشف المعالم' : (language === 'tr' ? 'Yerler Menüsü' : 'Places Menu')}
                           className={`flex items-center gap-1 px-2 lg:px-3 xl:px-4 py-2 rounded-xl text-[11px] lg:text-xs xl:text-sm font-black transition-all text-slate-500 dark:text-stone-400 hover:text-slate-900 dark:hover:text-white`}
                         >
                           {link.name}
@@ -235,6 +236,7 @@ const Navbar: React.FC = () => {
               {/* Language Dropdown */}
               <div className="relative hidden lg:block" ref={langMenuRef}>
                 <button
+                  aria-label="Language Selector"
                   onClick={() => setShowLangMenu(!showLangMenu)}
                   className="p-3 bg-white/50 dark:bg-white/5 backdrop-blur-sm border border-stone-100 dark:border-white/10 rounded-2xl text-slate-700 dark:text-stone-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-2 font-black text-sm group"
                 >
@@ -268,7 +270,7 @@ const Navbar: React.FC = () => {
                 )}
               </div>
 
-              <Link to="/explore" className="p-3 text-slate-500 dark:text-stone-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors hidden md:block">
+              <Link to="/explore" aria-label={t.explore} className="p-3 text-slate-500 dark:text-stone-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors hidden md:block">
                 <Search size={24} />
               </Link>
 
@@ -277,6 +279,7 @@ const Navbar: React.FC = () => {
                   {user ? (
                     <div className="relative" ref={userMenuRef}>
                       <button
+                        aria-label="User Profile Menu"
                         onClick={() => setShowUserMenu(!showUserMenu)}
                         className="flex items-center gap-3 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 pl-4 pr-2 py-1.5 rounded-full hover:shadow-md transition-all"
                       >
@@ -331,7 +334,11 @@ const Navbar: React.FC = () => {
               )}
 
               {!isAndroid && (
-                <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden p-3 bg-slate-100 dark:bg-stone-800 rounded-xl dark:text-white">
+                <button
+                  aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="lg:hidden p-3 bg-slate-100 dark:bg-stone-800 rounded-xl dark:text-white"
+                >
                   {isOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
               )}
