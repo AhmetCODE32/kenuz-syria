@@ -1,0 +1,44 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Kenuz Syria",
+    "identifier": "urn:air:kenuzsyria.com:host:main"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kenuzsyria.com:web:places",
+      "displayName": "Syrian Heritage and Landmarks",
+      "description": "Comprehensive guide to 140+ historical places, UNESCO World Heritage sites, citadels, and cultural monuments in Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/explore"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:web:gastronomy",
+      "displayName": "Syrian Gastronomy and Traditional Recipes",
+      "description": "Authentic recipes, culinary history, and traditional Syrian cuisine encyclopedia.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/gastronomy"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:web:restaurants",
+      "displayName": "Syrian Restaurant Directory",
+      "description": "Curated directory of popular food spots and restaurants in Damascus, Aleppo, Latakia, and across Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/restaurants"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:web:planner",
+      "displayName": "Syria Trip Planner",
+      "description": "Smart itinerary generator and travel planning tool for visitors to Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/plan"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:doc:llms-txt",
+      "displayName": "Kenuz Syria LLMs Context",
+      "description": "Structured plain-text summary and navigation guide optimized for Large Language Models and AI agents.",
+      "type": "text/plain",
+      "url": "https://kenuzsyria.com/llms.txt"
+    }
+  ]
+}

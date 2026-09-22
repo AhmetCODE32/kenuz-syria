@@ -1,27 +1,44 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "Kenuz Syria AI Catalog",
-  "description": "Machine-readable catalog of historical sites, cultural landmarks, and traditional recipes of Syria for AI agents and web crawlers.",
-  "version": "1.0.0",
-  "homepage": "https://kenuzsyria.com/",
-  "resources": [
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Kenuz Syria",
+    "identifier": "urn:air:kenuzsyria.com:host:main"
+  },
+  "entries": [
     {
-      "name": "Places and Landmarks",
-      "type": "dataset",
-      "url": "https://kenuzsyria.com/explore",
-      "description": "140+ historical landmarks including UNESCO World Heritage Sites in Syria."
+      "identifier": "urn:air:kenuzsyria.com:web:places",
+      "displayName": "Syrian Heritage and Landmarks",
+      "description": "Comprehensive guide to 140+ historical places, UNESCO World Heritage sites, citadels, and cultural monuments in Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/explore"
     },
     {
-      "name": "Syrian Gastronomy",
-      "type": "dataset",
-      "url": "https://kenuzsyria.com/gastronomy",
-      "description": "50+ authentic Syrian recipes, cuisine traditions, and specialties."
+      "identifier": "urn:air:kenuzsyria.com:web:gastronomy",
+      "displayName": "Syrian Gastronomy and Traditional Recipes",
+      "description": "Authentic recipes, culinary history, and traditional Syrian cuisine encyclopedia.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/gastronomy"
     },
     {
-      "name": "Restaurants Directory",
-      "type": "dataset",
-      "url": "https://kenuzsyria.com/restaurants",
-      "description": "Curated directory of popular food spots and restaurants in Syria."
+      "identifier": "urn:air:kenuzsyria.com:web:restaurants",
+      "displayName": "Syrian Restaurant Directory",
+      "description": "Curated directory of popular food spots and restaurants in Damascus, Aleppo, Latakia, and across Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/restaurants"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:web:planner",
+      "displayName": "Syria Trip Planner",
+      "description": "Smart itinerary generator and travel planning tool for visitors to Syria.",
+      "type": "text/html",
+      "url": "https://kenuzsyria.com/plan"
+    },
+    {
+      "identifier": "urn:air:kenuzsyria.com:doc:llms-txt",
+      "displayName": "Kenuz Syria LLMs Context",
+      "description": "Structured plain-text summary and navigation guide optimized for Large Language Models and AI agents.",
+      "type": "text/plain",
+      "url": "https://kenuzsyria.com/llms.txt"
     }
   ]
 }
