@@ -12,11 +12,22 @@ const CookieConsent: React.FC = () => {
     // Check if user has already accepted cookies
     const hasAccepted = localStorage.getItem('kenuz_cookies_accepted');
     if (!hasAccepted) {
-      // Show the banner after a short delay
-      const timer = setTimeout(() => {
+      const showConsent = () => {
         setIsVisible(true);
-      }, 2000);
-      return () => clearTimeout(timer);
+        cleanup();
+      };
+
+      const cleanup = () => {
+        window.removeEventListener('scroll', showConsent);
+        window.removeEventListener('pointerdown', showConsent);
+        clearTimeout(timer);
+      };
+
+      window.addEventListener('scroll', showConsent, { passive: true, once: true });
+      window.addEventListener('pointerdown', showConsent, { passive: true, once: true });
+      const timer = setTimeout(showConsent, 5000);
+
+      return cleanup;
     }
   }, []);
 
