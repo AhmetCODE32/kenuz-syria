@@ -35,8 +35,8 @@ const Footer: React.FC = () => {
           <div className="w-12 h-12 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl flex items-center justify-center mb-4 shadow-2xl">
             <Landmark size={24} className="text-emerald-500" />
           </div>
-          <h2 className="text-2xl font-black text-white mb-2">{language === 'ar' ? 'كنوز سوريا' : 'Kenuz Syria'}</h2>
-          <p className="text-stone-500 font-medium mb-6">{t.footer_subtitle}</p>
+          <p className="text-2xl font-black text-white mb-2">{language === 'ar' ? 'كنوز سوريا' : 'Kenuz Syria'}</p>
+          <p className="text-stone-400 font-medium mb-6">{t.footer_subtitle}</p>
           
           <button 
             onClick={() => setIsModalOpen(true)}

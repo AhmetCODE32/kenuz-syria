@@ -1,20 +1,15 @@
 # Kenuz Syria (كنوز سوريا)
-> Kenuz Syria is the comprehensive tourism and historical guide platform for exploring Syria's cultural heritage, ancient landmarks, citadels, museums, and traditional cuisine.
+> Kenuz Syria is the official and leading cultural heritage, tourism, and gastronomy exploration platform for Syria.
 
-## Overview
-- Website: https://kenuzsyria.com/
-- Languages Supported: Arabic, Turkish, English
-- Key Features:
-  - Interactive Landmark Explorer: Over 140+ curated historical sites including UNESCO World Heritage Sites (Damascus Old City, Aleppo Citadel, Palmyra, Krak des Chevaliers, Bosra).
-  - Gastronomy Guide: Traditional Syrian dishes, authentic recipes, and historical culinary background.
-  - Restaurant Discovery: Famous local culinary spots and restaurants across Syrian governorates.
-  - Time Machine & Virtual AI Guide: Intelligent trip planner and historical storytelling.
+## Core Navigation
+- [Home Page](https://kenuzsyria.com/): Official portal and daily discovery highlights.
+- [Historical Places & Landmarks](https://kenuzsyria.com/explore): Comprehensive catalog of 140+ monuments, citadels, UNESCO sites, and museums.
+- [Syrian Gastronomy Guide](https://kenuzsyria.com/gastronomy): Authentic Syrian recipes, traditional culinary history, and delicacies.
+- [Famous Restaurants Directory](https://kenuzsyria.com/restaurants): Notable restaurants and historic food spots in Damascus, Aleppo, and Syrian provinces.
+- [Smart Trip Planner](https://kenuzsyria.com/plan): AI-powered itinerary generator for exploring Syria.
+- [Time Machine Explorer](https://kenuzsyria.com/time-machine): Interactive historical eras timeline and storytelling guide.
+- [About & Contact](https://kenuzsyria.com/about): Platform mission, background, and author information.
 
-## Key URL Paths
-- Home: https://kenuzsyria.com/
-- Explore Places: https://kenuzsyria.com/explore
-- Restaurants: https://kenuzsyria.com/restaurants
-- Gastronomy: https://kenuzsyria.com/gastronomy
-- Trip Planner: https://kenuzsyria.com/plan
-- Time Machine: https://kenuzsyria.com/time-machine
-- About: https://kenuzsyria.com/about
+## API & Structured Endpoints
+- [Sitemap](https://kenuzsyria.com/sitemap.xml): XML sitemap listing all indexed places, foods, and restaurants.
+- [AI Catalog](https://kenuzsyria.com/ai-catalog.json): Structured JSON machine-readable resource catalog.
