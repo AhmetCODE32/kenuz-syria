@@ -197,37 +197,28 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
           <div className="flex flex-col items-center text-center">
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
+            <div
               className="inline-flex items-center gap-2 glass dark:glass-dark px-4 py-2 rounded-full mb-8 shadow-sm group hover:scale-105 transition-transform"
             >
               <Zap size={16} className="text-orange-500 fill-orange-500 animate-pulse" />
               <span className="text-xs font-black uppercase tracking-[0.2em] text-emerald-800 dark:text-emerald-400">
                 {t.presents}
               </span>
-            </motion.div>
+            </div>
 
             <h1 className="text-6xl md:text-[110px] font-black leading-[0.9] text-slate-900 dark:text-white mb-8 tracking-tighter animate-fade-in-up">
               {t.hero_title_p1} <span className="text-gradient-emerald">{t.hero_title_p2}</span> <br />
               {t.hero_title_p3} <span className="text-orange-500 dark:text-orange-400 font-serif italic font-normal">{t.hero_title_p4}</span>
             </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="text-xl md:text-2xl text-slate-500 dark:text-stone-400 max-w-3xl mb-12 font-medium leading-relaxed"
+            <p
+              className="text-xl md:text-2xl text-slate-500 dark:text-stone-400 max-w-3xl mb-12 font-medium leading-relaxed animate-fade-in-up"
             >
               {t.hero_subtitle}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="flex flex-col sm:flex-row gap-6 mb-20"
+            <div
+              className="flex flex-col sm:flex-row gap-6 mb-20 animate-fade-in-up"
             >
               <Link to="/explore" className="group relative bg-emerald-600 text-white px-10 py-5 md:px-14 md:py-6 rounded-2xl font-black text-xl hover:bg-emerald-500 transition-all shadow-[0_0_40px_rgba(16,185,129,0.4)] flex items-center justify-center gap-3 overflow-hidden border border-emerald-400/30">
                 <span className="relative z-10 flex items-center gap-3">
@@ -247,7 +238,7 @@ const Home: React.FC = () => {
                 <Compass size={24} className="text-orange-500" />
                 {t.plan}
               </Link>
-            </motion.div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
