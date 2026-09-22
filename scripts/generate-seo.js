@@ -102,28 +102,48 @@ async function run() {
         const fullImageUrl = item.imageUrl.startsWith('http') ? item.imageUrl : `https://kenuzsyria.com${item.imageUrl.startsWith('/') ? '' : '/'}${item.imageUrl}`;
         
         // Schema.org structured data based on item type
-        let schemaType = 'TouristAttraction';
-        if (item.type === 'restaurant') schemaType = 'Restaurant';
-        if (item.type === 'food') schemaType = 'Article';
-
-        const jsonLd = {
-          "@context": "https://schema.org",
-          "@type": schemaType,
-          "name": item.name,
-          "headline": item.name,
-          "description": item.description,
-          "image": fullImageUrl && !fullImageUrl.endsWith('/') ? fullImageUrl : 'https://kenuzsyria.com/logo.png',
-          "url": canonicalUrl,
-          "author": {
-            "@type": "Organization",
-            "name": "Kenuz Syria"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Kenuz Syria",
-            "url": "https://kenuzsyria.com"
-          }
-        };
+        let jsonLd;
+        if (item.type === 'restaurant') {
+          jsonLd = {
+            "@context": "https://schema.org",
+            "@type": "Restaurant",
+            "name": item.name,
+            "description": item.description,
+            "image": fullImageUrl && !fullImageUrl.endsWith('/') ? fullImageUrl : 'https://kenuzsyria.com/logo.png',
+            "url": canonicalUrl,
+            "servesCuisine": "Syrian",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "SY"
+            }
+          };
+        } else if (item.type === 'food') {
+          jsonLd = {
+            "@context": "https://schema.org",
+            "@type": "Recipe",
+            "name": item.name,
+            "headline": item.name,
+            "description": item.description,
+            "image": fullImageUrl && !fullImageUrl.endsWith('/') ? fullImageUrl : 'https://kenuzsyria.com/logo.png',
+            "url": canonicalUrl,
+            "recipeCuisine": "Syrian",
+            "author": {
+              "@type": "Organization",
+              "name": "Kenuz Syria"
+            }
+          };
+        } else {
+          jsonLd = {
+            "@context": "https://schema.org",
+            "@type": "TouristAttraction",
+            "name": item.name,
+            "description": item.description,
+            "image": fullImageUrl && !fullImageUrl.endsWith('/') ? fullImageUrl : 'https://kenuzsyria.com/logo.png',
+            "url": canonicalUrl,
+            "isAccessibleForFree": true,
+            "publicAccess": true
+          };
+        }
 
         const metaTags = `
     <title>${title}</title>
