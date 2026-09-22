@@ -177,19 +177,11 @@ const Home: React.FC = () => {
         </motion.div>
       </motion.div>
 
-      {/* Global Ambient Glowing Orbs - Mobilde Ağır Efektler Kapatıldı */}
+      {/* Global Ambient Glowing Orbs - Zero CLS */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] hidden md:block transform-gpu will-change-transform"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 15, repeat: Infinity, delay: 2, ease: "easeInOut" }}
-          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px] hidden md:block transform-gpu will-change-transform"
-        />
-        <div className="absolute bottom-10 right-1/4 w-[200px] h-[200px] bg-amber-500/10 rounded-full blur-[60px] md:w-[400px] md:h-[400px] md:blur-[120px] transform-gpu" />
+        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] hidden md:block opacity-60" />
+        <div className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px] hidden md:block opacity-50" />
+        <div className="absolute bottom-10 right-1/4 w-[200px] h-[200px] bg-amber-500/10 rounded-full blur-[60px] md:w-[400px] md:h-[400px] md:blur-[120px] opacity-40" />
       </div>
 
       {/* 1. Immersive Hero Section (Gemini Premium Constellation Design) */}
@@ -365,7 +357,7 @@ const Home: React.FC = () => {
                 icon: History,
                 color: 'text-emerald-400',
                 bg: 'bg-emerald-500/20',
-                img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1200'
+                img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=75'
               },
               {
                 id: 'Museum',
@@ -374,7 +366,7 @@ const Home: React.FC = () => {
                 icon: Landmark,
                 color: 'text-orange-400',
                 bg: 'bg-orange-500/20',
-                img: 'https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=800'
+                img: 'https://images.unsplash.com/photo-1544928147-79a2dbc1f389?auto=format&fit=crop&w=600&q=75'
               },
               {
                 id: 'Nature',
@@ -383,7 +375,7 @@ const Home: React.FC = () => {
                 icon: Globe,
                 color: 'text-blue-400',
                 bg: 'bg-blue-500/20',
-                img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=800'
+                img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=600&q=75'
               },
               {
                 id: 'City',
@@ -392,7 +384,7 @@ const Home: React.FC = () => {
                 icon: MapPin,
                 color: 'text-amber-400',
                 bg: 'bg-amber-500/20',
-                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800'
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=75'
               }
             ].map((cat, idx) => (
               <Link
