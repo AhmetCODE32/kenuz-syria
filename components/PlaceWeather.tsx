@@ -123,7 +123,7 @@ const PlaceWeather: React.FC<PlaceWeatherProps> = ({ locationName, variant = 'pi
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+      <div className="flex items-center justify-center gap-2 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 w-[95px] h-[38px]">
         <Loader2 size={16} className="text-white animate-spin" />
       </div>
     );
