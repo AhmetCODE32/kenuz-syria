@@ -104,6 +104,10 @@ const MobileHome: React.FC = () => {
           alt={getPlaceName(heroPlace)}
           loading="eager"
           decoding="async"
+          // @ts-ignore
+          fetchpriority="high"
+          width="400"
+          height="600"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ transform: 'scale(1.04)' }}
         />
@@ -273,10 +277,12 @@ const MobileHome: React.FC = () => {
                 className="flex-shrink-0 bg-white dark:bg-stone-900 rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.07)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-stone-100 dark:border-white/5 active-press"
                 style={{ width: 'min(60vw, 235px)' }}
               >
-                <div className="relative" style={{ height: 155 }}>
+                <div className="relative bg-stone-200 dark:bg-stone-800" style={{ height: 155 }}>
                   <img
                     src={place.imageUrl}
                     alt={name}
+                    width="235"
+                    height="155"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"
@@ -325,10 +331,12 @@ const MobileHome: React.FC = () => {
                 className="flex-shrink-0 bg-white dark:bg-stone-900 rounded-2xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.07)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.4)] border border-stone-100 dark:border-white/5 active-press"
                 style={{ width: 'min(44vw, 170px)' }}
               >
-                <div className="relative" style={{ height: 110 }}>
+                <div className="relative bg-stone-200 dark:bg-stone-800" style={{ height: 110 }}>
                   <img
                     src={place.imageUrl}
                     alt={name}
+                    width="170"
+                    height="110"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"

@@ -182,14 +182,14 @@ const Home: React.FC = () => {
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] hidden md:block"
+          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[130px] hidden md:block transform-gpu will-change-transform"
         />
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
           transition={{ duration: 15, repeat: Infinity, delay: 2, ease: "easeInOut" }}
-          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px] hidden md:block"
+          className="absolute top-1/3 -left-40 w-[700px] h-[700px] bg-orange-500/10 rounded-full blur-[150px] hidden md:block transform-gpu will-change-transform"
         />
-        <div className="absolute bottom-10 right-1/4 w-[200px] h-[200px] bg-amber-500/10 rounded-full blur-[60px] md:w-[400px] md:h-[400px] md:blur-[120px]" />
+        <div className="absolute bottom-10 right-1/4 w-[200px] h-[200px] bg-amber-500/10 rounded-full blur-[60px] md:w-[400px] md:h-[400px] md:blur-[120px] transform-gpu" />
       </div>
 
       {/* 1. Immersive Hero Section (Gemini Premium Constellation Design) */}
@@ -304,11 +304,15 @@ const Home: React.FC = () => {
               viewport={{ once: true }}
               className="w-full lg:w-1/2 relative"
             >
-              <div className="relative z-10">
+              <div className="relative z-10 aspect-[4/5] bg-stone-200 dark:bg-stone-900 rounded-[3rem] overflow-hidden">
                 <img
                   src={treasureOfTheDay.imageUrl}
                   alt={treasureOfTheDay.name}
-                  className="w-full aspect-[4/5] object-cover rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] border-4 border-white/5 dark:border-stone-800/50"
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] border-4 border-white/5 dark:border-stone-800/50"
                 />
                 <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-orange-500/20 rounded-full blur-[80px] -z-10" />
               </div>
@@ -413,6 +417,10 @@ const Home: React.FC = () => {
                 <img
                   src={cat.img}
                   alt={cat.title}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[2s] ease-out opacity-70 group-hover:opacity-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent md:from-black/90 md:via-black/20" />
@@ -516,11 +524,15 @@ const Home: React.FC = () => {
               <Link
                 key={restaurant.id}
                 to={`/restaurant/${restaurant.id}`}
-                className="group relative h-[450px] rounded-[3.5rem] overflow-hidden shadow-2xl border border-white dark:border-stone-800"
+                className="group relative h-[450px] rounded-[3.5rem] overflow-hidden shadow-2xl border border-white dark:border-stone-800 bg-stone-900"
               >
                 <img
                   src={restaurant.imageUrl}
                   alt={restaurant.name}
+                  width="600"
+                  height="450"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />

@@ -43,7 +43,7 @@ const queryClient = new QueryClient({
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
 const Explore = lazy(() => import('./pages/Explore'));
-import PlaceDetail from './pages/PlaceDetail';
+const PlaceDetail = lazy(() => import('./pages/PlaceDetail'));
 const PlanTrip = lazy(() => import('./pages/PlanTrip'));
 const About = lazy(() => import('./pages/About'));
 const Favorites = lazy(() => import('./pages/Favorites'));
@@ -51,8 +51,8 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Restaurants = lazy(() => import('./pages/Restaurants'));
-import RestaurantDetail from './pages/RestaurantDetail';
-import FoodDetail from './pages/FoodDetail';
+const RestaurantDetail = lazy(() => import('./pages/RestaurantDetail'));
+const FoodDetail = lazy(() => import('./pages/FoodDetail'));
 const Gastronomy = lazy(() => import('./pages/Gastronomy'));
 const TimeMachine = lazy(() => import('./pages/TimeMachine'));
 const NotFound = lazy(() => import('./pages/NotFound'));

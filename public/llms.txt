@@ -1,0 +1,20 @@
+# Kenuz Syria (كنوز سوريا)
+> Kenuz Syria is the comprehensive tourism and historical guide platform for exploring Syria's cultural heritage, ancient landmarks, citadels, museums, and traditional cuisine.
+
+## Overview
+- Website: https://kenuzsyria.com/
+- Languages Supported: Arabic, Turkish, English
+- Key Features:
+  - Interactive Landmark Explorer: Over 140+ curated historical sites including UNESCO World Heritage Sites (Damascus Old City, Aleppo Citadel, Palmyra, Krak des Chevaliers, Bosra).
+  - Gastronomy Guide: Traditional Syrian dishes, authentic recipes, and historical culinary background.
+  - Restaurant Discovery: Famous local culinary spots and restaurants across Syrian governorates.
+  - Time Machine & Virtual AI Guide: Intelligent trip planner and historical storytelling.
+
+## Key URL Paths
+- Home: https://kenuzsyria.com/
+- Explore Places: https://kenuzsyria.com/explore
+- Restaurants: https://kenuzsyria.com/restaurants
+- Gastronomy: https://kenuzsyria.com/gastronomy
+- Trip Planner: https://kenuzsyria.com/plan
+- Time Machine: https://kenuzsyria.com/time-machine
+- About: https://kenuzsyria.com/about
