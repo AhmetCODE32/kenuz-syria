@@ -184,7 +184,7 @@ const HomeWeatherWidget: React.FC<HomeWeatherWidgetProps> = ({ variant = 'mobile
 
         {/* Main Weather Information Display */}
         {loading ? (
-          <div className="flex items-center justify-center py-12">
+          <div className="relative z-10 flex items-center justify-center py-16 min-h-[140px]">
             <Loader2 size={32} className="text-white animate-spin" />
           </div>
         ) : weather ? (
@@ -281,7 +281,7 @@ const HomeWeatherWidget: React.FC<HomeWeatherWidgetProps> = ({ variant = 'mobile
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-10">
+        <div className="relative z-10 flex items-center justify-center py-12 min-h-[170px]">
           <Loader2 size={28} className="text-white animate-spin" />
         </div>
       ) : weather ? (

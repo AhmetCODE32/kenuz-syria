@@ -258,12 +258,12 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6 }}
-              className="flex justify-center w-full mt-12"
+              className="flex justify-center w-full mt-12 min-h-[240px]"
             >
-              <div className="w-full hidden md:block">
+              <div className="w-full hidden md:block min-h-[240px]">
                 <HomeWeatherWidget variant="web" />
               </div>
-              <div className="w-full md:hidden">
+              <div className="w-full md:hidden min-h-[260px]">
                 <HomeWeatherWidget variant="mobile" />
               </div>
             </motion.div>
