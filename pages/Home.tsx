@@ -209,15 +209,10 @@ const Home: React.FC = () => {
               </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-6xl md:text-[110px] font-black leading-[0.9] text-slate-900 dark:text-white mb-8 tracking-tighter"
-            >
+            <h1 className="text-6xl md:text-[110px] font-black leading-[0.9] text-slate-900 dark:text-white mb-8 tracking-tighter animate-fade-in-up">
               {t.hero_title_p1} <span className="text-gradient-emerald">{t.hero_title_p2}</span> <br />
               {t.hero_title_p3} <span className="text-orange-500 dark:text-orange-400 font-serif italic font-normal">{t.hero_title_p4}</span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}

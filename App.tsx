@@ -40,8 +40,8 @@ const queryClient = new QueryClient({
   },
 });
 
-// Lazy load pages for better performance
-const Home = lazy(() => import('./pages/Home'));
+// Direct load Home for zero CLS on landing page, lazy load sub-pages
+import Home from './pages/Home';
 const Explore = lazy(() => import('./pages/Explore'));
 const PlaceDetail = lazy(() => import('./pages/PlaceDetail'));
 const PlanTrip = lazy(() => import('./pages/PlanTrip'));
