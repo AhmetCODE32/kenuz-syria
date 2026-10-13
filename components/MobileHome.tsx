@@ -2,10 +2,11 @@ import React, { useMemo, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search, MapPin, History, Landmark, Globe, Utensils,
-  Compass, ArrowRight, Play, Camera, Navigation, ChevronRight
+  Compass, ArrowRight, Play, Camera, Navigation, ChevronRight, Eye
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { usePlaces } from '../contexts/PlacesContext';
 import { placesData } from '../data/placesData';
 import PlaceWeather from './PlaceWeather';
 import HomeWeatherWidget from './HomeWeatherWidget';
@@ -14,6 +15,7 @@ import FAQSection from './FAQSection';
 const MobileHome: React.FC = () => {
   const { t, language, dir } = useLanguage();
   const { theme } = useTheme();
+  const { stats, getPlaceViewCount } = usePlaces();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -295,9 +297,15 @@ const MobileHome: React.FC = () => {
                 </div>
                 <div className="p-4">
                   <h4 className="font-black text-stone-900 dark:text-white text-[15px] line-clamp-1 mb-1.5">{name}</h4>
-                  <div className="flex items-center gap-1 text-stone-400 dark:text-stone-500 text-xs font-semibold">
-                    <MapPin size={11} className="text-emerald-500 flex-shrink-0" />
-                    <span className="truncate">{(t.cities as any)[place.location] || place.location}</span>
+                  <div className="flex items-center justify-between gap-1 text-stone-400 dark:text-stone-500 text-xs font-semibold">
+                    <div className="flex items-center gap-1 min-w-0">
+                      <MapPin size={11} className="text-emerald-500 flex-shrink-0" />
+                      <span className="truncate">{(t.cities as any)[place.location] || place.location}</span>
+                    </div>
+                    <div className="flex items-center gap-1 text-[11px] font-bold text-stone-500 dark:text-stone-400 shrink-0">
+                      <Eye size={12} className="text-emerald-500" />
+                      <span>{getPlaceViewCount(place.id, place.viewCount).toLocaleString()}</span>
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -345,9 +353,15 @@ const MobileHome: React.FC = () => {
                 </div>
                 <div className="p-3">
                   <h4 className="font-black text-stone-900 dark:text-white text-[13px] line-clamp-2 leading-tight mb-1">{name}</h4>
-                  <div className="flex items-center gap-1 text-stone-400 dark:text-stone-500 text-[10px] font-semibold">
-                    <MapPin size={9} className="text-emerald-500 flex-shrink-0" />
-                    <span className="truncate">{(t.cities as any)[place.location] || place.location}</span>
+                  <div className="flex items-center justify-between text-stone-400 dark:text-stone-500 text-[10px] font-semibold">
+                    <div className="flex items-center gap-1 min-w-0">
+                      <MapPin size={9} className="text-emerald-500 flex-shrink-0" />
+                      <span className="truncate">{(t.cities as any)[place.location] || place.location}</span>
+                    </div>
+                    <div className="flex items-center gap-0.5 text-stone-500 dark:text-stone-400 shrink-0">
+                      <Eye size={10} className="text-emerald-500" />
+                      <span>{getPlaceViewCount(place.id, place.viewCount).toLocaleString()}</span>
+                    </div>
                   </div>
                 </div>
               </Link>

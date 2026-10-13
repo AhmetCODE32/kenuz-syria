@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from 'react';
 import { PlaceDetails } from '../types';
 import {
   MapPin, Heart, Share2, Sparkles, Map as MapIcon, Clock,
-  Tag, Landmark, BookOpen, ScrollText, Soup, ChevronLeft, ChevronRight
+  Tag, Landmark, BookOpen, ScrollText, Soup, ChevronLeft, ChevronRight, Eye
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Reviews from './Reviews';
@@ -23,6 +23,7 @@ interface MobilePlaceDetailProps {
   language: string;
   dir: string;
   stats: any;
+  getPlaceViewCount?: (placeId: string, fallback?: number) => number;
 }
 
 const GALLERY_FALLBACKS = [
@@ -32,7 +33,7 @@ const GALLERY_FALLBACKS = [
 
 const MobilePlaceDetail: React.FC<MobilePlaceDetailProps> = ({
   place, headerImage, isFavorite, onToggleFavorite, onOpenStory, onOpenShare,
-  formatAiContent, displayLocation, googleMapsUrl, cityTheme, t, language, dir, stats
+  formatAiContent, displayLocation, googleMapsUrl, cityTheme, t, language, dir, stats, getPlaceViewCount
 }) => {
   const navigate = useNavigate();
 
@@ -161,10 +162,14 @@ const MobilePlaceDetail: React.FC<MobilePlaceDetailProps> = ({
             {place.name}
           </h1>
 
-          <div className="flex items-center gap-3 text-stone-400 dark:text-stone-500 text-sm font-semibold">
-            <span className="flex items-center gap-1">
+          <div className="flex items-center gap-4 text-stone-400 dark:text-stone-500 text-sm font-semibold">
+            <span className="flex items-center gap-1.5">
               <Heart size={13} className="text-red-500 fill-red-500" />
-              {stats[place.id]?.favoriteCount || 0} {t.favorites}
+              {stats[place.id]?.favoriteCount ?? place.favoriteCount ?? 0} {t.favorites}
+            </span>
+            <span className="flex items-center gap-1.5 text-stone-600 dark:text-stone-300">
+              <Eye size={13} className="text-emerald-500" />
+              {(getPlaceViewCount ? getPlaceViewCount(place.id, place.viewCount) : (stats[place.id]?.viewCount || 0)).toLocaleString()} {(t as any).views || 'Görüntülenme'}
             </span>
           </div>
         </div>

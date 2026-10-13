@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, MapPin, Map as MapIcon, LayoutGrid, ChevronRight, ChevronLeft, Database } from 'lucide-react';
+import { Search, MapPin, Map as MapIcon, LayoutGrid, ChevronRight, ChevronLeft, Database, Eye } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
@@ -15,12 +15,13 @@ const ITEMS_PER_PAGE = 12;
 
 const Explore: React.FC = () => {
   const { t, language, dir } = useLanguage();
-  const { userLocation, requestLocation, isRequestingLocation, calculateDistance, locationError } = usePlaces();
+  const { userLocation, requestLocation, isRequestingLocation, calculateDistance, locationError, stats, getPlaceViewCount } = usePlaces();
   const [searchParams, setSearchParams] = useSearchParams();
   const scrollRefCats = React.useRef<HTMLDivElement>(null);
   const scrollRefCities = React.useRef<HTMLDivElement>(null);
 
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
+  const [sortBy, setSortBy] = useState<'default' | 'views'>('default');
   const scroll = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
     if (ref.current) {
       const scrollAmount = 300;
@@ -111,6 +112,12 @@ const Explore: React.FC = () => {
       const distA = calculateDistance(userLocation.latitude, userLocation.longitude, latA, lngA);
       const distB = calculateDistance(userLocation.latitude, userLocation.longitude, latB, lngB);
       return distA - distB;
+    });
+  } else if (sortBy === 'views') {
+    filteredPlaces.sort((a, b) => {
+      const viewsA = getPlaceViewCount(a.id, a.viewCount);
+      const viewsB = getPlaceViewCount(b.id, b.viewCount);
+      return viewsB - viewsA;
     });
   }
 
@@ -245,6 +252,23 @@ const Explore: React.FC = () => {
               </button>
             </div>
             
+            {/* Sort by Most Viewed */}
+            <button
+              onClick={() => {
+                setSortBy(prev => prev === 'views' ? 'default' : 'views');
+                setCurrentPage(1);
+              }}
+              className={`px-5 py-3.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all uppercase tracking-wider flex items-center gap-2 shrink-0 border ${
+                sortBy === 'views'
+                  ? 'bg-amber-500 border-amber-500 text-white shadow-lg shadow-amber-500/25'
+                  : 'bg-stone-50 dark:bg-stone-950 border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:border-amber-400'
+              }`}
+              title={language === 'tr' ? 'En çok görüntülenen yerlere göre sırala' : language === 'ar' ? 'ترتيب حسب الأكثر مشاهدة' : 'Sort by most viewed'}
+            >
+              <Eye size={16} className={sortBy === 'views' ? 'text-white' : 'text-amber-500'} />
+              <span className="hidden sm:inline">{(t as any).most_viewed || 'En Çok Görüntülenenler'}</span>
+            </button>
+
             {/* View Mode Toggle */}
             <div className="flex bg-stone-100 dark:bg-stone-950 p-1.5 rounded-2xl shrink-0">
               <button

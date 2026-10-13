@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Heart, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { MapPin, Heart, ChevronLeft, ChevronRight, Sparkles, Eye } from 'lucide-react';
 import { Place } from '../types';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -16,7 +16,7 @@ interface PlaceCardProps {
 const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
   const { t, language, dir } = useLanguage();
   const { user, toggleFavoritePlace } = useAuth();
-  const { stats } = usePlaces();
+  const { stats, getPlaceViewCount } = usePlaces();
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const isFavorite = user?.favorites?.includes(place.id) || false;
@@ -107,11 +107,11 @@ const PlaceCard: React.FC<PlaceCardProps> = ({ place, onRemove }) => {
         <h3 className="text-sm md:text-2xl font-black text-stone-900 dark:text-white mb-1.5 md:mb-2 line-clamp-1 tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{displayName}</h3>
         <p className="text-stone-500 dark:text-stone-400 text-xs md:text-sm leading-snug md:leading-relaxed mb-3 md:mb-6 line-clamp-2 font-medium">{displayDescription}</p>
         <div className="mt-auto pt-4 border-t border-stone-100 dark:border-stone-800/50 flex items-center justify-between group-hover:border-emerald-100 dark:group-hover:border-emerald-900/30 transition-colors">
-          <div className="hidden md:flex items-center gap-1 text-emerald-600 dark:text-emerald-500">
-            <Sparkles size={12} />
-            <span className="text-[9px] font-black uppercase tracking-widest">{t.recommended}</span>
+          <div className="flex items-center gap-1.5 text-stone-500 dark:text-stone-400 text-[10px] md:text-xs font-bold">
+            <Eye size={13} className="text-emerald-500 shrink-0" />
+            <span>{getPlaceViewCount(place.id, place.viewCount).toLocaleString()} {(t as any).views || 'Görüntülenme'}</span>
           </div>
-          <div className="flex items-center gap-1 text-stone-900 dark:text-stone-300 font-bold text-[9px] md:text-[10px] uppercase w-full md:w-auto justify-end">
+          <div className="flex items-center gap-1 text-stone-900 dark:text-stone-300 font-bold text-[9px] md:text-[10px] uppercase justify-end">
             {t.details} <Arrow size={14} />
           </div>
         </div>

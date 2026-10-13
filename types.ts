@@ -14,6 +14,7 @@ export interface Place {
   lat?: number;
   lng?: number;
   favoriteCount?: number;
+  viewCount?: number;
   rating?: number;
   reviewsCount?: number;
   cuisine?: string;

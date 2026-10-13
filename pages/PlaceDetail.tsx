@@ -3,7 +3,7 @@ import { useParams, useSearchParams, Link, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query';
 import { getPlaceDetails } from '../services/geminiService';
 import { PlaceDetails, LoadingState } from '../types';
-import { Clock, Calendar, Info, MapPin, Tag, ArrowRight, ArrowLeft, Loader2, AlertCircle, Sparkles, Zap, Map as MapIcon, Landmark, BookOpen, ScrollText, Heart, Star, Utensils, Soup, Share2 } from 'lucide-react';
+import { Clock, Calendar, Info, MapPin, Tag, ArrowRight, ArrowLeft, Loader2, AlertCircle, Sparkles, Zap, Map as MapIcon, Landmark, BookOpen, ScrollText, Heart, Star, Utensils, Soup, Share2, Eye } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 import { usePlaces } from '../contexts/PlacesContext';
@@ -27,7 +27,7 @@ const PlaceDetail: React.FC = () => {
   const locationState = useLocation();
   const { t, language, dir } = useLanguage();
   const { user, toggleFavoritePlace } = useAuth();
-  const { stats } = usePlaces();
+  const { stats, incrementPlaceView, getPlaceViewCount } = usePlaces();
   const { recordPlaceView } = useTravelStats();
 
   const nameFromUrl = searchParams.get('name');
@@ -49,12 +49,21 @@ const PlaceDetail: React.FC = () => {
   const [isStoryOpen, setIsStoryOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
-  // Record place view for analytics
+  // Immediately increment view count on mount
+  useEffect(() => {
+    const targetId = id || basePlace?.id;
+    if (targetId) {
+      const baseline = basePlace?.viewCount || ((basePlace?.favoriteCount || 0) * 3);
+      incrementPlaceView(targetId, baseline);
+    }
+  }, [id, basePlace?.id, incrementPlaceView]);
+
+  // Record place view for personal stats
   useEffect(() => {
     if (place) {
       recordPlaceView(place.id, place.category);
     }
-  }, [place]);
+  }, [place?.id]);
 
   const handleToggleFavorite = async () => {
     if (!user) {
@@ -196,6 +205,7 @@ const PlaceDetail: React.FC = () => {
           language={language}
           dir={dir}
           stats={stats}
+          getPlaceViewCount={getPlaceViewCount}
         />
       </>
     );
@@ -277,6 +287,14 @@ const PlaceDetail: React.FC = () => {
               <Heart size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} ${isFavorite ? 'fill-red-500 text-red-500' : 'text-stone-400 dark:text-stone-400'}`} />
               {stats[place.id]?.favoriteCount || 0}
             </button>
+            <div 
+              className="flex items-center text-stone-900 dark:text-white text-xl font-black bg-white/90 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg"
+              title={`${place.name} - ${getPlaceViewCount(place.id, (place as any).viewCount || basePlace?.viewCount).toLocaleString()} ${(t as any).views || 'Görüntülenme'}`}
+            >
+              <Eye size={24} className={`${dir === 'rtl' ? 'ml-2' : 'mr-2'} text-emerald-500`} />
+              <span>{getPlaceViewCount(place.id, (place as any).viewCount || basePlace?.viewCount).toLocaleString()}</span>
+              <span className="text-xs font-bold text-stone-400 ms-2">{(t as any).views || 'Görüntülenme'}</span>
+            </div>
             <button
               onClick={() => setIsShareModalOpen(true)}
               className="flex items-center text-stone-900 dark:text-white text-xl font-black bg-white/90 dark:bg-black/60 backdrop-blur-md px-6 py-4 rounded-3xl border border-white/40 dark:border-stone-800 shadow-lg hover:scale-105 transition-transform"

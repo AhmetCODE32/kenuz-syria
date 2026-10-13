@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { User, MapPin, Mail, Camera, Save, ArrowLeft, Star, Award, Trophy, Medal, LogOut, PieChart, Settings, Navigation, MessageSquare, ShieldCheck, Database, Loader2 } from 'lucide-react';
+import { User, MapPin, Mail, Camera, Save, ArrowLeft, Star, Award, Trophy, Medal, LogOut, PieChart, Settings, Navigation, MessageSquare, ShieldCheck, Database, Loader2, Eye } from 'lucide-react';
 import { collection, query, where, orderBy, getDocs } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { Review } from '../types';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTravelStats } from '../hooks/useTravelStats';
+import { usePlaces } from '../contexts/PlacesContext';
+import { placesData } from '../data/placesData';
 
 type TabType = 'journey' | 'reviews' | 'settings';
 
@@ -26,6 +28,17 @@ const Profile: React.FC = () => {
    });
    const [isSaving, setIsSaving] = useState(false);
    const { stats, totalViews, getPersona } = useTravelStats();
+   const { stats: globalStats, getPlaceViewCount } = usePlaces();
+
+   const topViewedPlaces = React.useMemo(() => {
+      return [...placesData]
+         .map(p => ({
+            ...p,
+            totalViews: getPlaceViewCount(p.id, p.viewCount)
+         }))
+         .sort((a, b) => b.totalViews - a.totalViews)
+         .slice(0, 8);
+   }, [globalStats, getPlaceViewCount]);
    
    const [userReviews, setUserReviews] = useState<Review[]>([]);
    const [reviewsLoading, setReviewsLoading] = useState(false);
@@ -342,6 +355,55 @@ const Profile: React.FC = () => {
                                  </div>
                               </div>
                            </div>
+                        </div>
+                     </div>
+
+                     {/* Top Viewed Landmarks (Global Stats) */}
+                     <div className="bg-white dark:bg-stone-900 rounded-[2.5rem] p-8 shadow-xl border border-stone-100 dark:border-stone-800">
+                        <div className="flex items-center justify-between mb-6">
+                           <div className="flex items-center gap-3">
+                              <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-2xl flex items-center justify-center">
+                                 <Eye size={24} className="text-amber-600 dark:text-amber-400" />
+                              </div>
+                              <div>
+                                 <p className="text-[10px] font-black uppercase text-stone-400 tracking-widest">
+                                    {language === 'ar' ? 'إحصائيات المعالم' : language === 'tr' ? 'Mekan İstatistikleri' : 'Landmark Analytics'}
+                                 </p>
+                                 <h3 className="text-2xl font-black text-stone-900 dark:text-white">
+                                    {language === 'ar' ? 'المعالم الأكثر مشاهدة' : language === 'tr' ? 'En Çok Görüntülenen Yerler' : 'Most Viewed Landmarks'}
+                                 </h3>
+                              </div>
+                           </div>
+                           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                              {language === 'ar' ? 'مباشر' : language === 'tr' ? 'Canlı' : 'Live'}
+                           </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                           {topViewedPlaces.map((p, idx) => {
+                              const pName = language === 'tr' ? (p.nameTr || p.name) : language === 'en' ? (p.nameEn || p.name) : p.name;
+                              return (
+                                 <button
+                                    key={p.id}
+                                    onClick={() => navigate(`/place/${p.id}`)}
+                                    className="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 border border-stone-100 dark:border-stone-800 transition-all text-start group cursor-pointer"
+                                 >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                       <span className="w-6 h-6 rounded-full bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs font-black flex items-center justify-center shrink-0">
+                                          {idx + 1}
+                                       </span>
+                                       <span className="font-bold text-sm text-stone-800 dark:text-stone-200 truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                                          {pName}
+                                       </span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5 text-xs font-black text-emerald-600 dark:text-emerald-400 shrink-0 ms-2">
+                                       <Eye size={13} />
+                                       <span>{p.totalViews.toLocaleString()}</span>
+                                    </div>
+                                 </button>
+                              );
+                           })}
                         </div>
                      </div>
                   </motion.div>
