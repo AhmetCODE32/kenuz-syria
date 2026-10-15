@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Home, Compass, Map, User, LogIn,
-  Landmark, Utensils, Coffee, Settings as SettingsIcon, X
+  Landmark, Utensils, Coffee, Settings as SettingsIcon, X, Camera
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -40,7 +40,7 @@ const AndroidBottomNav: React.FC = () => {
       name: language === 'ar' ? 'استكشف' : (language === 'tr' ? 'Keşfet' : 'Explore'),
       path: '/explore-menu',
       icon: Compass,
-      activePaths: ['/explore', '/restaurants', '/gastronomy'],
+      activePaths: ['/explore', '/restaurants', '/gastronomy', '/lens'],
     },
     {
       name: user ? t.profile : t.login,
@@ -139,6 +139,15 @@ const AndroidBottomNav: React.FC = () => {
                 title: language === 'ar' ? 'الأطباق المحلية' : language === 'tr' ? 'Yöresel Lezzetler' : 'Gastronomy',
                 desc: language === 'ar' ? 'تعرف على ثقافتنا الغذائية' : language === 'tr' ? 'Mutfak kültürünü keşfedin' : 'Explore culinary culture',
               },
+              {
+                to: '/lens',
+                icon: Camera,
+                iconBg: '#eff6ff',
+                iconBgDark: 'rgba(59,130,246,0.15)',
+                iconColor: '#2563eb',
+                title: (t as any).lens_nav || (language === 'ar' ? 'العدسة الذكية' : language === 'tr' ? 'Akıllı Lens' : 'Smart Lens'),
+                desc: language === 'ar' ? 'التعرف على المعالم عبر الكاميرا' : language === 'tr' ? 'Kamerayla tarihi yapıları keşfet' : 'Identify monuments with camera',
+              },
             ].map((item, i) => (
               <Link
                 key={item.to}
@@ -146,7 +155,7 @@ const AndroidBottomNav: React.FC = () => {
                 onClick={() => setShowExploreMenu(false)}
                 className="flex items-center gap-4 px-5 py-4 active-press"
                 style={{
-                  borderBottom: i < 2 ? '1px solid' : 'none',
+                  borderBottom: i < 3 ? '1px solid' : 'none',
                   borderColor: 'rgba(0,0,0,0.05)',
                 }}
               >

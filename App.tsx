@@ -55,6 +55,8 @@ const RestaurantDetail = lazy(() => import('./pages/RestaurantDetail'));
 const FoodDetail = lazy(() => import('./pages/FoodDetail'));
 const Gastronomy = lazy(() => import('./pages/Gastronomy'));
 const TimeMachine = lazy(() => import('./pages/TimeMachine'));
+const SmartLens = lazy(() => import('./pages/SmartLens'));
+const Updates = lazy(() => import('./pages/Updates'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -73,7 +75,8 @@ const AppContent: React.FC = () => {
   // Treat phone-viewport web browsers the same as native Android
   const isMobileLike = isAndroid || isMobileViewport;
   const isPlaceDetail = location.pathname.startsWith('/place/');
-  const hideNavs = isMobileLike && isPlaceDetail;
+  const isLensPage = location.pathname === '/lens';
+  const hideNavs = (isMobileLike && isPlaceDetail) || isLensPage;
 
   return (
     <>
@@ -98,6 +101,7 @@ const AppContent: React.FC = () => {
                   <Route path="/restaurants" element={<Restaurants />} />
                   <Route path="/gastronomy" element={<Gastronomy />} />
                   <Route path="/time-machine" element={<TimeMachine />} />
+                  <Route path="/lens" element={<SmartLens />} />
                   <Route path="/restaurant/:id" element={<RestaurantDetail />} />
                   <Route path="/place/:id" element={<PlaceDetail />} />
                   <Route path="/food/:id" element={<FoodDetail />} />
@@ -108,6 +112,7 @@ const AppContent: React.FC = () => {
                     </ProtectedRoute>
                   } />
                   <Route path="/about" element={<About />} />
+                  <Route path="/updates" element={<Updates />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/profile" element={

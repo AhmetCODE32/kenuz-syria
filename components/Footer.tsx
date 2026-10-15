@@ -57,6 +57,7 @@ const Footer: React.FC = () => {
           <Link to="/" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{t.home}</Link>
           <Link to="/explore" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{t.explore}</Link>
           <Link to="/about" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{t.about}</Link>
+          <Link to="/updates" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{(t as any).updates_nav || 'Yenilikler'}</Link>
           <a href="mailto:abilisimsin9@gmail.com" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{t.contact_us}</a>
           <Link to="/privacy" className="hover:text-emerald-400 transition-colors uppercase tracking-widest">{t.privacy}</Link>
         </div>

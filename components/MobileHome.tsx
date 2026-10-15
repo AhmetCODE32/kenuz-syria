@@ -199,7 +199,10 @@ const MobileHome: React.FC = () => {
       {/* ── 4. Quick Actions ── */}
       <div className="px-4 mb-8 flex gap-3" style={sectionStyle(100)}>
         {/* Smart Scan */}
-        <div className="flex-1 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-5 shadow-[0_8px_24px_rgba(16,185,129,0.25)] text-white relative overflow-hidden active-press cursor-pointer">
+        <Link
+          to="/lens"
+          className="flex-1 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-5 shadow-[0_8px_24px_rgba(16,185,129,0.25)] text-white relative overflow-hidden active-press block"
+        >
           <div className="absolute -right-5 -bottom-5 w-24 h-24 bg-white/10 rounded-full" />
           <div className="absolute -right-2 top-3 w-12 h-12 bg-white/5 rounded-full" />
           <Camera size={22} className="mb-3 opacity-95 relative z-10" />
@@ -209,7 +212,7 @@ const MobileHome: React.FC = () => {
           <p className="text-[10px] text-white/75 font-semibold relative z-10">
             {language === 'ar' ? 'امسح الآثار بالكاميرا' : language === 'tr' ? 'Kamerayla tanı' : 'Scan via camera'}
           </p>
-        </div>
+        </Link>
 
         {/* My Map */}
         <Link

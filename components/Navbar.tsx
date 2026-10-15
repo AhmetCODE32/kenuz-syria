@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Search, Landmark, Compass, User, LogOut, ChevronDown, Loader2, Languages, Check, Sun, Moon, Monitor } from 'lucide-react';
+import { Menu, X, Search, Landmark, Compass, User, LogOut, ChevronDown, Loader2, Languages, Check, Sun, Moon, Monitor, Camera } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -83,6 +83,7 @@ const Navbar: React.FC = () => {
     },
     { name: t.plan, path: '/plan' },
     { name: t.about, path: '/about' },
+    { name: (t as any).updates_nav || (language === 'ar' ? 'سجل التحديثات' : language === 'tr' ? 'Yenilikler' : 'Updates'), path: '/updates' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
