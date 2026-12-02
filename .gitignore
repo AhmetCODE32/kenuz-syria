@@ -44,3 +44,6 @@ android/app/google-services.json
 # Large Media Files
 *.mp4
 sonunda.mp4
+
+# OBS / Local Streaming Assets
+obs/

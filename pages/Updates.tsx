@@ -342,18 +342,22 @@ const RELEASES: Release[] = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 4-POINT SYRIAN DIAMOND STAR
-// ─────────────────────────────────────────────────────────────────────────────
+// Geleneksel Şam yıldızı motifi
 const SyrianDiamondStar: React.FC<{
   className?: string;
   size?: number;
   glow?: boolean;
 }> = ({ className = '', size = 24, glow = true }) => (
-  <div className={`relative inline-flex items-center justify-center ${className}`}>
+  <motion.div
+    whileHover={{ scale: 1.15, rotate: 90 }}
+    transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+    className={`relative inline-flex items-center justify-center cursor-pointer ${className}`}
+  >
     {glow && (
-      <div
-        className="absolute inset-0 rounded-full blur-sm opacity-60 bg-amber-400"
+      <motion.div
+        animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0 rounded-full blur-sm bg-amber-400"
         style={{ width: size, height: size }}
       />
     )}
@@ -366,22 +370,32 @@ const SyrianDiamondStar: React.FC<{
     >
       <path d="M12 0C12 11.0457 22.9543 12 24 12C12.9543 12 12 12.9543 12 24C12 12.9543 1.04569 12 0 12C1.04569 12 12 11.0457 12 0Z" />
     </svg>
-  </div>
+  </motion.div>
 );
 
-// ─────────────────────────────────────────────────────────────────────────────
-// RADAR POINT / WAYPOINT NODE
-// ─────────────────────────────────────────────────────────────────────────────
-const RadarPoint: React.FC<{
+// Zaman çizelgesi üzerindeki radar noktası
+interface RadarPointProps {
   color: string;
   pingColor: string;
   isLatest?: boolean;
   isUpcoming?: boolean;
   version: string;
   index: number;
-}> = ({ color, pingColor, isLatest, isUpcoming, version, index }) => {
+}
+
+const RadarPoint: React.FC<RadarPointProps> = ({
+  color,
+  pingColor,
+  isLatest,
+  isUpcoming,
+  version,
+}) => {
   return (
-    <div className="relative flex flex-col items-center group">
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+      className="relative flex flex-col items-center group cursor-pointer"
+    >
       <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center">
         {(isLatest || isUpcoming) && (
           <span
@@ -389,38 +403,45 @@ const RadarPoint: React.FC<{
             style={{ animationDuration: isUpcoming ? '2.4s' : '3s' }}
           />
         )}
-        <div
-          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 flex items-center justify-center shadow-md glass dark:glass-dark"
+        <motion.div
+          whileHover={{ scale: 1.15 }}
+          whileTap={{ scale: 0.92 }}
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 flex items-center justify-center shadow-md glass dark:glass-dark transition-colors"
           style={{ borderColor: color }}
         >
-          <div
+          <motion.div
+            animate={isLatest || isUpcoming ? { scale: [1, 1.35, 1] } : {}}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             className="w-3.5 h-3.5 rounded-full"
             style={{ backgroundColor: color }}
           />
-        </div>
+        </motion.div>
       </div>
 
-      <span
-        className="mt-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border glass dark:glass-dark"
+      <motion.span
+        whileHover={{ scale: 1.08 }}
+        className="mt-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border glass dark:glass-dark transition-shadow"
         style={{ color }}
       >
         {version}
-      </span>
-    </div>
+      </motion.span>
+    </motion.div>
   );
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// WAYPOINT CARD
-// ─────────────────────────────────────────────────────────────────────────────
-const WaypointCard: React.FC<{
+interface WaypointCardProps {
   release: Release;
   index: number;
   lang: 'tr' | 'ar' | 'en';
   isRtl: boolean;
-}> = ({ release, index, lang, isRtl }) => {
+}
+
+// Sürüm detay kartı - akordeon yapısı ve geçiş animasyonları
+const WaypointCard: React.FC<WaypointCardProps> = ({ release, index, lang, isRtl }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const inView = useInView(cardRef, { once: true, amount: 0.15 });
+
+  // En son veya gelecek sürüm varsayılan olarak açık gelsin
   const [expanded, setExpanded] = useState(release.isLatest || release.isUpcoming);
   const Icon = release.icon;
 
@@ -431,16 +452,19 @@ const WaypointCard: React.FC<{
       initial={{ opacity: 0, y: 35, scale: 0.98 }}
       animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
       exit={{ opacity: 0, scale: 0.96 }}
+      whileHover={{ y: -4, transition: { duration: 0.25 } }}
       transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
       className="relative w-full"
     >
       <div
-        className="relative overflow-hidden rounded-[2.5rem] border glass dark:glass-dark transition-all duration-300 hover:shadow-xl"
+        className="relative overflow-hidden rounded-[2.5rem] border glass dark:glass-dark transition-all duration-300 hover:shadow-2xl"
         style={{
           borderColor: inView ? `${release.color}35` : 'rgba(255,255,255,0.08)',
         }}
       >
-        <div
+        <motion.div
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-0 left-0 right-0 h-1"
           style={{
             background: `linear-gradient(90deg, transparent, ${release.color}, transparent)`,
@@ -450,22 +474,25 @@ const WaypointCard: React.FC<{
         <div className="p-6 sm:p-9 relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-5 pb-5 border-b border-stone-200/50 dark:border-stone-800/50">
             <div className="flex items-center gap-3">
-              <div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center border shadow-sm"
+              <motion.div
+                whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                transition={{ duration: 0.35 }}
+                className="w-12 h-12 rounded-2xl flex items-center justify-center border shadow-sm cursor-pointer"
                 style={{
                   backgroundColor: `${release.color}15`,
                   borderColor: `${release.color}30`,
                 }}
               >
                 <Icon size={22} style={{ color: release.color }} />
-              </div>
+              </motion.div>
 
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xl sm:text-2xl font-black font-mono text-stone-900 dark:text-white">
                     {release.version}
                   </span>
-                  <span
+                  <motion.span
+                    whileHover={{ scale: 1.05 }}
                     className="text-xs font-bold px-3 py-0.5 rounded-full border shadow-sm"
                     style={{
                       backgroundColor: `${release.color}15`,
@@ -474,7 +501,7 @@ const WaypointCard: React.FC<{
                     }}
                   >
                     {release.label[lang]}
-                  </span>
+                  </motion.span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-stone-400 dark:text-stone-500 font-medium mt-0.5">
                   <Navigation size={12} className="text-orange-500" />
@@ -487,9 +514,11 @@ const WaypointCard: React.FC<{
 
             <div className="flex items-center gap-2 flex-wrap">
               {release.metrics.map((m, mi) => (
-                <div
+                <motion.div
                   key={mi}
-                  className="px-3 py-1.5 rounded-xl border glass dark:glass-dark text-center min-w-[70px]"
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  transition={{ type: 'spring', stiffness: 350, damping: 20 }}
+                  className="px-3 py-1.5 rounded-xl border glass dark:glass-dark text-center min-w-[70px] cursor-default"
                   style={{ borderColor: `${release.color}20` }}
                 >
                   <div
@@ -502,7 +531,7 @@ const WaypointCard: React.FC<{
                   <div className="text-[10px] text-stone-400 dark:text-stone-500 font-medium mt-0.5">
                     {m.label[lang]}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -526,8 +555,12 @@ const WaypointCard: React.FC<{
               >
                 <div className="pt-2 pb-2 grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {release.features[lang].map((feature, fi) => (
-                    <div
+                    <motion.div
                       key={fi}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: fi * 0.04 }}
+                      whileHover={{ x: isRtl ? -4 : 4, transition: { duration: 0.15 } }}
                       className="flex items-start gap-2.5 p-3 rounded-2xl border glass dark:glass-dark"
                     >
                       <CheckCircle2
@@ -538,7 +571,7 @@ const WaypointCard: React.FC<{
                       <span className="text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 leading-relaxed">
                         {feature}
                       </span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
@@ -546,7 +579,9 @@ const WaypointCard: React.FC<{
           </AnimatePresence>
 
           <div className="flex items-center justify-between pt-4 mt-3 border-t border-stone-200/40 dark:border-stone-800/40">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => setExpanded(!expanded)}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors"
             >
@@ -555,18 +590,21 @@ const WaypointCard: React.FC<{
                   ? lang === 'ar'
                     ? 'إخفاء التفاصيل'
                     : lang === 'tr'
-                    ? 'Detayları Gizle'
-                    : 'Hide Details'
+                      ? 'Detayları Gizle'
+                      : 'Hide Details'
                   : lang === 'ar'
-                  ? 'عرض تفاصيل التحديث'
-                  : lang === 'tr'
-                  ? 'Detayları Gör'
-                  : 'View Details'}
+                    ? 'عرض تفاصيل التحديث'
+                    : lang === 'tr'
+                      ? 'Detayları Gör'
+                      : 'View Details'}
               </span>
-              <motion.div animate={{ rotate: expanded ? 180 : 0 }}>
+              <motion.div
+                animate={{ rotate: expanded ? 180 : 0 }}
+                transition={{ duration: 0.25 }}
+              >
                 <ChevronDown size={15} />
               </motion.div>
-            </button>
+            </motion.button>
 
             <span className="text-xs font-medium text-stone-400 dark:text-stone-500">
               {release.date[lang]}
@@ -578,9 +616,7 @@ const WaypointCard: React.FC<{
   );
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// FEATURE REQUEST FORM & COMMUNITY WISHLIST (Only Real User Requests)
-// ─────────────────────────────────────────────────────────────────────────────
+// Topluluk istek ve öneri formu
 interface UserRequestItem {
   id: string;
   title: string;
@@ -678,8 +714,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
         lang === 'ar'
           ? 'يرجى كتابة طلب واضح مكون من 4 أحرف على الأقل.'
           : lang === 'tr'
-          ? 'Lütfen en az 4 karakterden oluşan geçerli bir istek yazın.'
-          : 'Please enter a valid request with at least 4 characters.';
+            ? 'Lütfen en az 4 karakterden oluşan geçerli bir istek yazın.'
+            : 'Please enter a valid request with at least 4 characters.';
       setSpamError(err);
       return;
     }
@@ -696,8 +732,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
           lang === 'ar'
             ? `يرجى الانتظار ${remaining} ثانية قبل إرسال طلب جديد (حماية من التكرار).`
             : lang === 'tr'
-            ? `Spam koruması: Yeni bir istek eklemeden önce lütfen ${remaining} saniye bekleyin.`
-            : `Anti-spam: Please wait ${remaining}s before submitting another request.`;
+              ? `Spam koruması: Yeni bir istek eklemeden önce lütfen ${remaining} saniye bekleyin.`
+              : `Anti-spam: Please wait ${remaining}s before submitting another request.`;
         setSpamError(err);
         return;
       }
@@ -712,8 +748,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
         lang === 'ar'
           ? 'هذا الطلب موجود بالفعل في القائمة أدناه! يمكنك التصويت له عبر زر الإعجاب.'
           : lang === 'tr'
-          ? 'Bu istek zaten listede mevcut! Beğeni butonuna basarak oy verebilirsiniz.'
-          : 'This request is already on the list! You can upvote it below.';
+            ? 'Bu istek zaten listede mevcut! Beğeni butonuna basarak oy verebilirsiniz.'
+            : 'This request is already on the list! You can upvote it below.';
       setSpamError(err);
       return;
     }
@@ -721,9 +757,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
     setLoading(true);
 
     const now = new Date();
-    const dateStr = `${now.getDate()} ${
-      lang === 'ar' ? 'أكتوبر' : lang === 'tr' ? 'Eki' : 'Oct'
-    } 2026`;
+    const dateStr = `${now.getDate()} ${lang === 'ar' ? 'أكتوبر' : lang === 'tr' ? 'Eki' : 'Oct'
+      } 2026`;
 
     const newItem: UserRequestItem = {
       id: `local-${Date.now()}`,
@@ -780,16 +815,16 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
             {lang === 'ar'
               ? 'ماذا تود أن ترى في التحديث القادم؟'
               : lang === 'tr'
-              ? 'Gelecek Güncellemede Ne Görmek İstersiniz?'
-              : 'What Would You Like to See Next?'}
+                ? 'Gelecek Güncellemede Ne Görmek İstersiniz?'
+                : 'What Would You Like to See Next?'}
           </h3>
 
           <p className="text-stone-500 dark:text-stone-400 text-sm mb-6">
             {lang === 'ar'
               ? 'اكتب طلبك أو فكرتك وسوف تظهر مباشرة في قائمة طلبات المجتمع بالأسفل!'
               : lang === 'tr'
-              ? 'Aklınızdaki fikri yazın; isteğiniz doğrudan alttaki Topluluk İstekleri kutusuna eklensin.'
-              : 'Submit your idea and it will appear directly in the wishlist below!'}
+                ? 'Aklınızdaki fikri yazın; isteğiniz doğrudan alttaki Topluluk İstekleri kutusuna eklensin.'
+                : 'Submit your idea and it will appear directly in the wishlist below!'}
           </p>
 
           {/* Quick Idea Chips */}
@@ -822,8 +857,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
                 lang === 'ar'
                   ? 'اكتب اقتراحك هنا...'
                   : lang === 'tr'
-                  ? 'Fikrinizi veya isteğinizi buraya yazın...'
-                  : 'Write your request here...'
+                    ? 'Fikrinizi veya isteğinizi buraya yazın...'
+                    : 'Write your request here...'
               }
               className="flex-1 px-4 py-3.5 rounded-2xl border border-stone-200 dark:border-stone-700 bg-white/80 dark:bg-stone-900/80 text-stone-900 dark:text-white placeholder:text-stone-400 outline-none focus:ring-2 focus:ring-amber-500 font-medium text-sm"
             />
@@ -876,15 +911,15 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
                 {lang === 'ar'
                   ? 'طلبات واقتراحات المجتمع'
                   : lang === 'tr'
-                  ? 'Topluluk İstekleri & Beklenenler'
-                  : 'Community Wishlist & Requests'}
+                    ? 'Topluluk İstekleri & Beklenenler'
+                    : 'Community Wishlist & Requests'}
               </h4>
               <p className="text-xs text-stone-400 dark:text-stone-500">
                 {lang === 'ar'
                   ? 'قائمة بالأفكار التي طلبها الزوار والتي نعمل على إضافتها'
                   : lang === 'tr'
-                  ? 'Ziyaretçilerden gelen ve değerlendirmeye alınan tüm istekler'
-                  : 'Features requested by visitors currently under review'}
+                    ? 'Ziyaretçilerden gelen ve değerlendirmeye alınan tüm istekler'
+                    : 'Features requested by visitors currently under review'}
               </p>
             </div>
           </div>
@@ -904,8 +939,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
                 {lang === 'ar'
                   ? 'لم تتم إضافة أي طلبات بعد. كن أول من يضيف طلباً من النموذج أعلاه!'
                   : lang === 'tr'
-                  ? 'Henüz bir istek bulunmuyor. İlk isteği yukarıdaki formdan siz ekleyin!'
-                  : 'No requests submitted yet. Be the first to add one from the form above!'}
+                    ? 'Henüz bir istek bulunmuyor. İlk isteği yukarıdaki formdan siz ekleyin!'
+                    : 'No requests submitted yet. Be the first to add one from the form above!'}
               </p>
             </div>
           ) : (
@@ -915,8 +950,8 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
                 item.status === 'planned'
                   ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                   : item.status === 'review'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
-                  : 'bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30';
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                    : 'bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30';
 
               return (
                 <motion.div
@@ -946,11 +981,10 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
                     type="button"
                     onClick={() => handleVote(item.id)}
                     disabled={hasVoted}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all active:scale-95 ${
-                      hasVoted
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all active:scale-95 ${hasVoted
                         ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
                         : 'glass dark:glass-dark hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300'
-                    }`}
+                      }`}
                     title={lang === 'ar' ? 'أوافق على هذا الاقتراح' : lang === 'tr' ? 'Ben de istiyorum' : 'Upvote'}
                   >
                     <ThumbsUp size={13} className={hasVoted ? 'fill-white' : ''} />
@@ -969,9 +1003,7 @@ const FeatureRequestsSection: React.FC<{ lang: 'tr' | 'ar' | 'en' }> = ({ lang }
   );
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// MAIN UPDATES PAGE
-// ─────────────────────────────────────────────────────────────────────────────
+// Ana güncellemeler sayfası
 const Updates: React.FC = () => {
   const { language, dir } = useLanguage();
   const lang = language as 'tr' | 'ar' | 'en';
@@ -1125,19 +1157,17 @@ const Updates: React.FC = () => {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id as Category)}
-                  className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all ${
-                    active
+                  className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all ${active
                       ? 'bg-stone-900 dark:bg-white text-white dark:text-stone-900 shadow-md'
                       : 'border glass dark:glass-dark text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white'
-                  }`}
+                    }`}
                 >
                   <span>{cat.label[lang]}</span>
                   <span
-                    className={`ms-1.5 text-[10px] px-1.5 py-0.5 rounded-full ${
-                      active
+                    className={`ms-1.5 text-[10px] px-1.5 py-0.5 rounded-full ${active
                         ? 'bg-stone-700 dark:bg-stone-200 text-white dark:text-stone-900'
                         : 'bg-stone-200 dark:bg-stone-800 text-stone-500'
-                    }`}
+                      }`}
                   >
                     {cat.count}
                   </span>
@@ -1152,9 +1182,8 @@ const Updates: React.FC = () => {
           <div className="relative">
             {/* Guide line */}
             <div
-              className={`hidden md:block absolute top-8 bottom-8 w-0.5 ${
-                isRtl ? 'right-[3.5rem]' : 'left-[3.5rem]'
-              } bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden`}
+              className={`hidden md:block absolute top-8 bottom-8 w-0.5 ${isRtl ? 'right-[3.5rem]' : 'left-[3.5rem]'
+                } bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden`}
             >
               <motion.div
                 style={{ height: pathHeight }}
@@ -1172,9 +1201,8 @@ const Updates: React.FC = () => {
                   >
                     {/* Node */}
                     <div
-                      className={`flex-shrink-0 z-20 ${
-                        isRtl ? 'md:order-1' : 'md:order-1'
-                      } flex justify-center md:justify-start w-full md:w-auto`}
+                      className={`flex-shrink-0 z-20 ${isRtl ? 'md:order-1' : 'md:order-1'
+                        } flex justify-center md:justify-start w-full md:w-auto`}
                     >
                       <RadarPoint
                         color={release.color}
